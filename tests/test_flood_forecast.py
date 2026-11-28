@@ -275,3 +275,11 @@ def test_fracao_de_estacoes_sem_porcento():
     assert FX._label("N_frac_wet_60", 0.66)[0].endswith("7 em cada 10")
     assert FX._label("net_valid_frac", 0.0)[0].endswith("nenhuma")
     assert all("%" not in FX._label(f, 0.5)[0] for f in ("r15_40_frac_wet_60", "S_frac_wet_60", "net_valid_frac"))
+
+
+@needs_rain
+def test_reproducao_usa_o_instante_simulado():
+    """ADR 0034: com issued_at e now no instante simulado, a previsão sai naquele instante e a leitura não fica 'velha'."""
+    out = client.post("/v1/flood/forecast", json=body(3.0, issued_at=T.isoformat(), now=T.isoformat())).json()
+    assert out["issued_at"].startswith("2025-05-10T12:00")
+    assert out["latest_reading_age_minutes"] <= 10
