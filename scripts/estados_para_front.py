@@ -64,7 +64,19 @@ def explanation(e):
                                "outflowFactor": d.get("outflow_factor")} for d in e["decomposition"]],
             "capacityM3H": e["capacity_m3_h"], "factors": factors(e.get("factors")),
             "capacity": capacity(e.get("capacity")), "servedCapacity": e.get("served_capacity"),
-            "profileMethod": (e.get("profile") or {}).get("method")}
+            "profileMethod": (e.get("profile") or {}).get("method"),
+            "shapBaseMm": e["shap"].get("base_mm"), "shapPredictionMm": e["shap"].get("raw_prediction_mm"),
+            "tornado": tornado(e.get("tornado"))}
+
+
+def tornado(t):
+    """Mesmas regras de FloodForecastMapper.tornado (onda 16, Fase 8.5)."""
+    if not t:
+        return None
+    return {"deltaPct": t.get("delta_pct"), "rain1hMm": t.get("rain_1h_mm"), "centralCm": t.get("central_cm"),
+            "heaviest": t.get("heaviest"), "text": t.get("text"),
+            "bars": [{"parameter": b["parameter"], "label": b["label"], "minus20Cm": b["minus20_cm"],
+                      "plus20Cm": b["plus20_cm"], "swingCm": b["swing_cm"]} for b in t.get("bars", [])]}
 
 
 def main(src: pathlib.Path, dst: pathlib.Path):
