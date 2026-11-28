@@ -264,7 +264,8 @@ def tornado_pm20(observed: np.ndarray, terr: B10.Terreno, p: B10.Params10, rain_
     if top is None:
         text = f"{inicio}; nenhum parâmetro a ±20% muda a lâmina"
     elif empate:
-        nomes = " e ".join([top["label"]] + [b["label"] for b in empate])
+        ls = [top["label"]] + [b["label"] for b in empate]
+        nomes = ", ".join(ls[:-1]) + " e " + ls[-1]
         text = f"{inicio}; {nomes} mexem quase igual nela ({faixa(top)} com ±20%)"
     else:
         text = f"{inicio}; o que mais mexe nela é a {top['label']} ({faixa(top)} com ±20%)"
