@@ -218,8 +218,11 @@ TORNADO = (("capacidade", "capacidade da galeria"), ("C", "coeficiente de escoam
            ("area", "área contribuinte"), ("curva", "volume da depressão (curva cota-volume)"))
 
 
+EMPATE_REL = 0.10   # duas amplitudes a menos de 10% uma da outra: o texto diz que empatam
+
+
 def tornado_pm20(observed: np.ndarray, terr: B10.Terreno, p: B10.Params10, rain_1h_mm: float, f_obs=None, f_fut=None,
-                 perfil=None, delta: float = 0.2) -> dict:
+                 perfil=None, delta: float = 0.2, alcanca_limiar: bool = True) -> dict:
     """
     Tornado do balde (Fase 8.5): lâmina máxima em 1 h, no cenário provável, com cada parâmetro a -20% e a +20%, um por vez,
     a partir da configuração servida no ALERTA (p = capacidade máxima da faixa). A chuva é a do contrafactual (a que leva a
@@ -254,9 +257,18 @@ def tornado_pm20(observed: np.ndarray, terr: B10.Terreno, p: B10.Params10, rain_
                      "swing_cm": round(abs(vals[1] - vals[0]), 1), "values": used})
     bars.sort(key=lambda b: -b["swing_cm"])
     top = bars[0] if bars and bars[0]["swing_cm"] > 0 else None
-    text = (f"com {_num(rain_1h_mm)} mm em 1 h a lâmina fica em {_num(central)} cm; o que mais mexe nela é a "
-            f"{top['label']} (de {_num(min(top['minus20_cm'], top['plus20_cm']))} a "
-            f"{_num(max(top['minus20_cm'], top['plus20_cm']))} cm com ±20%)" if top else
-            f"com {_num(rain_1h_mm)} mm em 1 h nenhum parâmetro a ±20% muda a lâmina ({_num(central)} cm)")
+    empate = [b for b in bars[1:] if top and b["swing_cm"] >= (1 - EMPATE_REL) * top["swing_cm"]]
+    faixa = lambda b: f"de {_num(min(b['minus20_cm'], b['plus20_cm']))} a {_num(max(b['minus20_cm'], b['plus20_cm']))} cm"
+    inicio = (f"com {_num(rain_1h_mm)} mm em 1 h a lâmina fica em {_num(central)} cm" if alcanca_limiar else
+              f"nem com {_num(rain_1h_mm)} mm em 1 h a lâmina chega a 15 cm ({_num(central)} cm)")
+    if top is None:
+        text = f"{inicio}; nenhum parâmetro a ±20% muda a lâmina"
+    elif empate:
+        nomes = " e ".join([top["label"]] + [b["label"] for b in empate])
+        text = f"{inicio}; {nomes} mexem quase igual nela ({faixa(top)} com ±20%)"
+    else:
+        text = f"{inicio}; o que mais mexe nela é a {top['label']} ({faixa(top)} com ±20%)"
     return {"delta_pct": int(round(100 * delta)), "rain_1h_mm": round(float(rain_1h_mm), 2), "central_cm": round(central, 1),
-            "bars": bars, "heaviest": top["parameter"] if top else None, "text": text}
+            "bars": bars, "heaviest": top["parameter"] if top and not empate else None,
+            "tied": [top["parameter"]] + [b["parameter"] for b in empate] if empate else [],
+            "reaches_threshold": bool(alcanca_limiar), "text": text}
