@@ -253,3 +253,11 @@ def test_resposta_traz_tornado():
     out = client.post("/v1/flood/forecast", json=body(3.0)).json()
     tor = out["explanation"]["tornado"]
     assert tor["delta_pct"] == 20 and len(tor["bars"]) == 4
+
+
+def test_fracao_de_estacoes_sem_porcento():
+    """Fase 8: fração de estações em "X em cada 10", nunca "%" (na tela se confundiria com chance de alagar)."""
+    assert FX._label("r5_15_frac_wet_60", 1.0)[0].endswith("todas")
+    assert FX._label("N_frac_wet_60", 0.66)[0].endswith("7 em cada 10")
+    assert FX._label("net_valid_frac", 0.0)[0].endswith("nenhuma")
+    assert all("%" not in FX._label(f, 0.5)[0] for f in ("r15_40_frac_wet_60", "S_frac_wet_60", "net_valid_frac"))

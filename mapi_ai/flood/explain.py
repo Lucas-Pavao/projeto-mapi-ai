@@ -28,6 +28,12 @@ def _num(v: float, casas: int = 1) -> str:
     return f"{v:.{casas}f}".replace(".", ",")
 
 
+def _em10(frac: float) -> str:
+    """Fração em linguagem simples, sem "%" (que na tela se confunde com chance de alagar): "7 em cada 10"."""
+    k = int(round(10 * frac))
+    return "todas" if k >= 10 else "nenhuma" if k <= 0 else f"{k} em cada 10"
+
+
 def _label(feat: str, v) -> tuple[str, str | None]:
     """(texto em unidade física, unidade) de uma entrada do rain_v1 com o valor desta previsão."""
     na = v is None or (isinstance(v, float) and math.isnan(v))
@@ -46,7 +52,7 @@ def _label(feat: str, v) -> tuple[str, str | None]:
                     + ("sem estação" if na else f"{_num(v)} mm"), "mm")
         if k == "frac_wet_60":
             return (f"estações {lado} (5–40 km) com chuva na última hora: "
-                    + ("sem estação" if na else f"{_num(100 * v, 0)}%"), "%")
+                    + ("sem estação" if na else _em10(v)), "fração")
         if k == "min_since_onset":
             return (f"desde que começou a chover na estação mais próxima {lado}: "
                     + ("não começou nas últimas 3 h" if na else f"{_num(v, 0)} min"), "min")
@@ -55,10 +61,10 @@ def _label(feat: str, v) -> tuple[str, str | None]:
             k = feat[len(r) + 1:]
             what = {"max_60": "maior chuva", "mean_60": "chuva média", "frac_wet_60": "fração com chuva"}[k]
             if k == "frac_wet_60":
-                return (f"estações {nome} com chuva na última hora: " + ("sem estação" if na else f"{_num(100 * v, 0)}%"), "%")
+                return (f"estações {nome} com chuva na última hora: " + ("sem estação" if na else _em10(v)), "fração")
             return (f"{what} nas estações {nome} na última hora: " + ("sem estação" if na else f"{_num(v)} mm"), "mm")
     if feat == "net_valid_frac":
-        return (f"estações da rede com leitura: {'sem dado' if na else _num(100 * v, 0) + '%'}", "%")
+        return (f"estações da rede com leitura: {'sem dado' if na else _em10(v)}", "fração")
     if feat == "n_near_valid":
         return (f"estações com leitura a até 5 km: {'0' if na else int(v)}", None)
     if feat.startswith("om_"):
