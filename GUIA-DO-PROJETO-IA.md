@@ -251,6 +251,21 @@ dia fica só com o INMET na tela. Números: `reports/day_risk/RELATORIO.md`. Rep
 `python -m mapi_ai.dayrisk.fetch --parse && python -m mapi_ai.dayrisk.evaluate`. Não há serviço
 `/v1/forecast/day-risk`, porque ele só existiria se o critério passasse.
 
+### 4.5 Onda 16 (22 a 28/11/2026): módulos novos, onde estão
+
+| Módulo | O que faz | Fase |
+|---|---|---|
+| `mapi_ai/flood/fatores.py` | maré (refluxo) e limpeza como fatores do alerta, com a contribuição de cada um | 2 |
+| `mapi_ai/flood/capacidade.py` | capacidade da galeria em faixa (Q_min, Q_max) e o perfil da chuva pelo pico previsto | 4 |
+| `mapi_ai/flood/reconstrucao.py` | reconstrução de 5 anos do alerta (só frequência) | 4 |
+| `mapi_ai/flood/explain.py` | SHAP local, contrafactual, sensibilidade e tornado (±20% em volta do limiar) | 8 |
+| `mapi_ai/rain/cqr.py` | intervalo conforme do rain_v1 (CQR de um lado) | 9 |
+| `mapi_ai/rain/v2_satelite.py` e `mapi_ai/satelite/` | rain_v2 com as caixas do GOES sobre o mar (só comparação) | 6 |
+| `scripts/cartoes_modelo.py` | cartões da página Modelo (confiabilidade e índice), gerados dos relatórios | 8 |
+
+Regra de ouro que continua: tudo que escolhe um número tem pré-registro em `projeto-mapi-api/docs/PRE-REGISTRO-*.md`
+**antes** de rodar; os dias de alagamento da Defesa Civil só calibram, nunca validam.
+
 ## 5. Comparação de algoritmos: por que usar, quando usar, por que (não) estamos usando
 
 Contexto do MAPI que pesa na escolha: **dados em tabela**, **muitas colunas (28)**, **relações que se combinam**
