@@ -1,0 +1,217 @@
+{
+  "modelo": "gb_rede_om_sat",
+  "amostra": "validação, 20000 linhas, semente 42",
+  "metodo": "contribuições de árvore do XGBoost (pred_contribs), média do módulo",
+  "horizons": {
+    "1h": {
+      "todas": {
+        "quantil_80_mm": {
+          "por_grupo_pct": {
+            "open_meteo": 2.700000047683716,
+            "ponto": 47.0,
+            "rede": 1.7000000476837158,
+            "relogio": 4.699999809265137,
+            "satelite": 6.699999809265137,
+            "vizinhas": 37.29999923706055
+          },
+          "satelite_top": {
+            "sat_C2_frac": 0.024000000208616257,
+            "sat_C2_p90": 0.019099999219179153,
+            "sat_C1_frac": 0.014999999664723873,
+            "sat_C2_frac_max60": 0.012500000186264515
+          }
+        },
+        "prob_FORTE_logit": {
+          "por_grupo_pct": {
+            "open_meteo": 3.4000000953674316,
+            "ponto": 11.5,
+            "rede": 6.800000190734863,
+            "relogio": 8.699999809265137,
+            "satelite": 32.900001525878906,
+            "vizinhas": 36.70000076293945
+          },
+          "satelite_top": {
+            "sat_C2_frac_max60": 0.6126999855041504,
+            "sat_C2_frac": 0.2840999960899353,
+            "sat_C2_p90": 0.17739999294281006,
+            "sat_C1_frac_max60": 0.17630000412464142
+          }
+        }
+      },
+      "ainda_nao_chove": {
+        "quantil_80_mm": {
+          "por_grupo_pct": {
+            "open_meteo": 2.4000000953674316,
+            "ponto": 46.400001525878906,
+            "rede": 1.600000023841858,
+            "relogio": 4.800000190734863,
+            "satelite": 5.5,
+            "vizinhas": 39.20000076293945
+          },
+          "satelite_top": {
+            "sat_C2_frac": 0.013100000098347664,
+            "sat_C2_p90": 0.010099999606609344,
+            "sat_C1_frac": 0.008899999782443047,
+            "sat_C2_frac_max60": 0.005799999926239252
+          }
+        },
+        "prob_FORTE_logit": {
+          "por_grupo_pct": {
+            "open_meteo": 3.4000000953674316,
+            "ponto": 11.5,
+            "rede": 7.0,
+            "relogio": 8.800000190734863,
+            "satelite": 32.400001525878906,
+            "vizinhas": 36.79999923706055
+          },
+          "satelite_top": {
+            "sat_C2_frac_max60": 0.5992000102996826,
+            "sat_C2_frac": 0.28139999508857727,
+            "sat_C2_p90": 0.1768999993801117,
+            "sat_C1_frac_max60": 0.17630000412464142
+          }
+        }
+      }
+    },
+    "3h": {
+      "todas": {
+        "quantil_80_mm": {
+          "por_grupo_pct": {
+            "open_meteo": 6.800000190734863,
+            "ponto": 19.600000381469727,
+            "rede": 3.5999999046325684,
+            "relogio": 11.600000381469727,
+            "satelite": 8.699999809265137,
+            "vizinhas": 49.70000076293945
+          },
+          "satelite_top": {
+            "sat_C2_p90": 0.05860000103712082,
+            "sat_C2_frac_max60": 0.05180000141263008,
+            "sat_C1_frac_max60": 0.04170000180602074,
+            "sat_C2_frac": 0.04170000180602074
+          }
+        },
+        "prob_FORTE_logit": {
+          "por_grupo_pct": {
+            "open_meteo": 18.700000762939453,
+            "ponto": 5.699999809265137,
+            "rede": 12.5,
+            "relogio": 15.300000190734863,
+            "satelite": 23.899999618530273,
+            "vizinhas": 23.799999237060547
+          },
+          "satelite_top": {
+            "sat_C2_frac_max60": 0.4507000148296356,
+            "sat_C3_frac_max60": 0.11840000003576279,
+            "sat_idade_min": 0.09309999644756317,
+            "sat_C1_frac_max60": 0.08630000054836273
+          }
+        }
+      },
+      "ainda_nao_chove": {
+        "quantil_80_mm": {
+          "por_grupo_pct": {
+            "open_meteo": 7.199999809265137,
+            "ponto": 18.200000762939453,
+            "rede": 2.9000000953674316,
+            "relogio": 12.800000190734863,
+            "satelite": 7.800000190734863,
+            "vizinhas": 51.20000076293945
+          },
+          "satelite_top": {
+            "sat_C2_p90": 0.03739999979734421,
+            "sat_C1_frac_max60": 0.03009999915957451,
+            "sat_C3_frac_max60": 0.02710000053048134,
+            "sat_C2_frac_max60": 0.026000000536441803
+          }
+        },
+        "prob_FORTE_logit": {
+          "por_grupo_pct": {
+            "open_meteo": 19.299999237060547,
+            "ponto": 5.599999904632568,
+            "rede": 12.5,
+            "relogio": 15.399999618530273,
+            "satelite": 23.5,
+            "vizinhas": 23.600000381469727
+          },
+          "satelite_top": {
+            "sat_C2_frac_max60": 0.439300000667572,
+            "sat_C3_frac_max60": 0.121799997985363,
+            "sat_idade_min": 0.09430000185966492,
+            "sat_C1_frac_max60": 0.08529999852180481
+          }
+        }
+      }
+    },
+    "6h": {
+      "todas": {
+        "quantil_80_mm": {
+          "por_grupo_pct": {
+            "open_meteo": 9.800000190734863,
+            "ponto": 16.399999618530273,
+            "rede": 5.199999809265137,
+            "relogio": 20.0,
+            "satelite": 9.100000381469727,
+            "vizinhas": 39.400001525878906
+          },
+          "satelite_top": {
+            "sat_C3_frac_max60": 0.1404000073671341,
+            "sat_C1_frac_max60": 0.13369999825954437,
+            "sat_C2_p90": 0.12030000239610672,
+            "sat_C3_frac": 0.07410000264644623
+          }
+        },
+        "prob_FORTE_logit": {
+          "por_grupo_pct": {
+            "open_meteo": 15.199999809265137,
+            "ponto": 4.099999904632568,
+            "rede": 8.600000381469727,
+            "relogio": 22.100000381469727,
+            "satelite": 28.100000381469727,
+            "vizinhas": 21.899999618530273
+          },
+          "satelite_top": {
+            "sat_C1_frac_max60": 0.2669000029563904,
+            "sat_C3_frac_max60": 0.1477999985218048,
+            "sat_idade_min": 0.09430000185966492,
+            "sat_C2_frac_max60": 0.05700000002980232
+          }
+        }
+      },
+      "ainda_nao_chove": {
+        "quantil_80_mm": {
+          "por_grupo_pct": {
+            "open_meteo": 10.699999809265137,
+            "ponto": 14.399999618530273,
+            "rede": 4.0,
+            "relogio": 23.299999237060547,
+            "satelite": 8.699999809265137,
+            "vizinhas": 38.900001525878906
+          },
+          "satelite_top": {
+            "sat_C3_frac_max60": 0.11230000108480453,
+            "sat_C1_frac_max60": 0.10189999639987946,
+            "sat_C2_p90": 0.0771000012755394,
+            "sat_C3_frac": 0.04919999837875366
+          }
+        },
+        "prob_FORTE_logit": {
+          "por_grupo_pct": {
+            "open_meteo": 15.699999809265137,
+            "ponto": 3.700000047683716,
+            "rede": 8.699999809265137,
+            "relogio": 22.700000762939453,
+            "satelite": 27.799999237060547,
+            "vizinhas": 21.399999618530273
+          },
+          "satelite_top": {
+            "sat_C1_frac_max60": 0.26260000467300415,
+            "sat_C3_frac_max60": 0.14869999885559082,
+            "sat_idade_min": 0.09839999675750732,
+            "sat_C2_frac_max60": 0.050999999046325684
+          }
+        }
+      }
+    }
+  }
+}
