@@ -88,6 +88,19 @@ def _entrada_capacidade(P: np.ndarray, A: float, C: float, dt_min: float, q_pass
     return np.maximum(0.0, qin - captado), qcap
 
 
+def fator_carga(fora_mdt_m: np.ndarray, soleira_mdt_m: float, rua_mdt_m: float) -> np.ndarray:
+    """
+    Saída afogada pela diferença de carga (onda 16, Fase 13, regra B): fração da capacidade livre por passo,
+    sqrt(clamp((rua - max(fora, soleira)) / (rua - soleira), 0, 1)), tudo no MDT. Pela fórmula de Manning (Q ∝ √S_f,
+    S_f = Δh/L) o comprimento se cancela na razão. A carga é a da água chegando à rua (simplificação declarada).
+    """
+    f = np.asarray(fora_mdt_m, dtype=float)
+    livre = float(rua_mdt_m) - float(soleira_mdt_m)
+    if livre <= 0:
+        raise ValueError("a rua precisa ficar acima da soleira")
+    return np.sqrt(np.clip((float(rua_mdt_m) - np.maximum(f, float(soleira_mdt_m))) / livre, 0.0, 1.0))
+
+
 def fator_refluxo(mare_nr_m: np.ndarray, soleira_nr_m: float, diametro_m: float) -> np.ndarray:
     """
     Refluxo de maré (variante M1b, ADR 0009 emenda 3): fração da capacidade da galeria livre por passo.

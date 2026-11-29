@@ -35,9 +35,20 @@ class Refluxo:
     delta_m: float | None = None           # NR <-> SGB (ADR 0009 emenda 1: 0,821 m)
     mdt_bias_m: float = 0.0                # MDT - RN no cenário central
     mdt_bias_scenario_m: float | None = C.MDT_BIAS_SCENARIO_M
+    regra: str = "LINEAR"                  # LINEAR (ADR 0009 emenda 3) ou CARGA (Fase 13, regra B)
+    street_mdt_m: float | None = None      # cota da rua no MDT (point_terrain.street_elevation_m); a regra CARGA precisa
 
     def sill_nr(self, bias: float) -> float:
         return float(self.sill_mdt_m) - float(bias) + float(self.delta_m)
+
+    def fora_mdt(self, tide_nr: np.ndarray, bias: float) -> np.ndarray:
+        """Maré do porto no referencial do MDT: maré_NR - Δ + viés (mesma conversão de sill_nr, ao contrário)."""
+        return np.asarray(tide_nr, dtype=float) - float(self.delta_m) + float(bias)
+
+    def fator(self, tide_nr: np.ndarray, bias: float) -> np.ndarray:
+        if self.regra == "CARGA":
+            return B10.fator_carga(self.fora_mdt(tide_nr, bias), float(self.sill_mdt_m), float(self.street_mdt_m))
+        return B10.fator_refluxo(tide_nr, self.sill_nr(bias), self.diameter_m)
 
 
 @dataclass(frozen=True)
@@ -57,6 +68,8 @@ def prepare_refluxo(r: Refluxo | None, n_obs: int) -> dict:
         return {"status": "DESLIGADO", "mode": "OFF" if r is None else r.mode, "reason": "fator desligado na configuração"}
     if r.sill_mdt_m is None or r.diameter_m is None or r.delta_m is None:
         return {"status": "NAO_SE_APLICA", "mode": r.mode, "reason": "ponto sem saída de galeria cadastrada (soleira e diâmetro)"}
+    if r.regra == "CARGA" and (r.street_mdt_m is None or r.street_mdt_m <= r.sill_mdt_m):
+        return {"status": "NAO_SE_APLICA", "mode": r.mode, "reason": "sem cota da rua acima da soleira (regra de carga)"}
     need = n_obs + C.HORIZON_STEPS
     tide = r.tide_nr_m
     if tide is None or len(tide) != need or any(v is None or not np.isfinite(v) for v in tide):
@@ -64,10 +77,10 @@ def prepare_refluxo(r: Refluxo | None, n_obs: int) -> dict:
         return {"status": "SEM_DADO", "mode": r.mode, "reason": "MARE_AUSENTE",
                 "reason_detail": f"maré prevista ausente em {faltam} de {need} passos"}
     m = np.asarray(tide, dtype=float)
-    f = B10.fator_refluxo(m, r.sill_nr(r.mdt_bias_m), r.diameter_m)
-    out = {"status": "OK", "mode": r.mode, "tide": m, "f_obs": f[:n_obs], "f_fut": f[n_obs:]}
+    f = r.fator(m, r.mdt_bias_m)
+    out = {"status": "OK", "mode": r.mode, "tide": m, "f_obs": f[:n_obs], "f_fut": f[n_obs:], "regra": r.regra}
     if r.mdt_bias_scenario_m is not None:
-        fb = B10.fator_refluxo(m, r.sill_nr(r.mdt_bias_scenario_m), r.diameter_m)
+        fb = r.fator(m, r.mdt_bias_scenario_m)
         out.update({"f_obs_bias": fb[:n_obs], "f_fut_bias": fb[n_obs:]})
     return out
 
