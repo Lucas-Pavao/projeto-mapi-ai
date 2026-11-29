@@ -222,6 +222,17 @@ class Ponto:
             lig |= cm >= FC.HCRIT_CM
         return lig
 
+    def flags(self, regras):
+        """(t, ALERTA, ATENÇÃO) por linha calculada, com as regras dadas (a mesma conta de rodada)."""
+        r = set(regras)
+        hi = self._nivel(Config(self.slug, self.ter, r, "hi", self.fx, self.cx, self.canal), "q50")
+        if "C" in r and self.slug in P_E:
+            clog = self._nivel(Config(self.slug, self.ter, r, "hi", self.fx, self.cx, self.canal, f_state=F_E), "q50")
+            pe = P_E[self.slug]
+            hi = ((1 - pe) * hi + pe * clog) >= PROB_ON
+        lo = self._nivel(Config(self.slug, self.ter, r, "lo", self.fx, self.cx, self.canal), "q95")
+        return self.rows.t.iloc[self.idx].reset_index(drop=True), hi, lo & ~hi
+
     def rodada(self, regras) -> dict:
         r = set(regras)
         hi = self._nivel(Config(self.slug, self.ter, r, "hi", self.fx, self.cx, self.canal), "q50")
