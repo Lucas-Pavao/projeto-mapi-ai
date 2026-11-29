@@ -61,6 +61,7 @@ class Terreno:
     z_curva_m: np.ndarray    # altura acima do fundo (m), crescente
     v_curva_m3: np.ndarray   # volume acumulado (m3), não decrescente
     rua_rel_m: float         # cota da rua - fundo (m)
+    captacao: "Captacao | None" = None   # regra A da Fase 13 (área por qualquer via e bocas a montante); None = como antes
 
 
 @dataclass(frozen=True)
@@ -124,6 +125,7 @@ def simular(P_mm_passo: np.ndarray, t: Terreno, p: Params10, i_cap_mm_h: float |
     if np.isnan(P).any():
         raise ValueError("P com NaN: a série precisa estar completa (ausente nunca vira zero)")
     i_cap = p.i_cap_mm_h if i_cap_mm_h is None else i_cap_mm_h
+    captacao = captacao if captacao is not None else t.captacao
     A = t.area_m2 if captacao is None else captacao.area_m2
     vc = t.v_curva_m3 * p.curve_scale
     vmax = float(vc[-1])
@@ -172,6 +174,7 @@ def simular_passos(P_mm_passo: np.ndarray, t: Terreno, p: Params10, V0: float = 
     P = np.asarray(P_mm_passo, dtype=float)
     if np.isnan(P).any():
         raise ValueError("P com NaN: a série precisa estar completa (ausente nunca vira zero)")
+    captacao = captacao if captacao is not None else t.captacao
     A = t.area_m2 if captacao is None else captacao.area_m2
     vc = t.v_curva_m3 * p.curve_scale
     vmax, zmax = float(vc[-1]), float(t.z_curva_m[-1])

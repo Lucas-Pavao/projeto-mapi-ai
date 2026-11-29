@@ -5,7 +5,8 @@ Caminho: chuva medida (rede Cemaden/PED) -> rain_v1 (quantis de chuva em 1, 3 e 
 (físico, sem treino, não calibrado) -> regra fixa sobre a lâmina. Nenhum artefato aqui é treinado com rótulo de
 alagamento, sintético ou real.
 """
-VERSION = "flood_reg_v2"   # v2 (onda 16, Fase 4): capacidade efetiva em faixa e pico de 10 min previsto
+VERSION = "flood_reg_v3"   # v3 (onda 16, Fase 13): canal, captação a montante, carga e assoreamento (modos por ponto)
+# v2 (onda 16, Fase 4): capacidade efetiva em faixa e pico de 10 min previsto
 
 # Lâmina que define alagamento no MAPi: 15 cm (docs/PARAMETROS-MODELO-FISICO.md do projeto-mapi-api, "h_crit = 15 cm",
 # faixa 10 a 30 só como sensibilidade). Definição física, congelada; não é ajustada para acertar frequência.
