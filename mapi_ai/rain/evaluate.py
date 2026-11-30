@@ -148,9 +148,12 @@ def lead_stats(rows, pred, h, thr_p, ev):
             "horas_de_aviso_por_ponto_ano": float(alert_slots / 6 / rows.slug.nunique() / years)}
 
 
-def run():
-    C.REPORTS_DIR.mkdir(parents=True, exist_ok=True)
-    blob = pd.read_pickle(PRED)
+def run(models=None, pred_path=None, reports_dir=None):
+    """Padrões = rain_v1 (config.MODELS, predictions.pkl.gz, reports/v4/rain). O rain_v2 passa os seus."""
+    models = list(models or C.MODELS)
+    pred_path, reports_dir = pred_path or PRED, reports_dir or C.REPORTS_DIR
+    reports_dir.mkdir(parents=True, exist_ok=True)
+    blob = pd.read_pickle(pred_path)
     rows, pred = blob["rows"].reset_index(drop=True), {k: v.reset_index(drop=True) for k, v in blob["pred"].items()}
     V, T = (rows.part == "valid").to_numpy(), (rows.part == "test").to_numpy()
     out = {"attribution": C.ATTRIBUTION, "selection_criterion": C.SELECTION, "alert_rule": C.ALERT_RULE,
@@ -158,20 +161,20 @@ def run():
     # ---------- validação: escolha
     rv, blocks = rows[V], day_blocks(rows[V])
     for h in C.HORIZONS:
-        loss = {m: row_loss(rv, pred[m][V], h) for m in C.MODELS}
+        loss = {m: row_loss(rv, pred[m][V], h) for m in models}
         mean = {m: float(np.nanmean(v)) for m, v in loss.items()}
         best = min(mean, key=mean.get)
         table, chosen = [], None
-        for m in C.MODELS:
+        for m in models:
             d, lo, hi = (0.0, 0.0, 0.0) if m == best else boot_diff(loss[m], loss[best], blocks)
             tied = lo <= 0.0
             if tied and chosen is None:
                 chosen = m
             table.append({"modelo": m, "pinball_validacao": mean[m], "diff_para_o_melhor": d, "ic95": [lo, hi], "empata_com_o_melhor": bool(tied)})
         thr = {m: dict(zip(("csi_validacao", "limiar"), best_csi_threshold(rv[f"ev_FORTE_{h}h"].to_numpy(dtype=float), pred[m][V][f"pFORTE_{h}h"].to_numpy())))
-               for m in C.MODELS}
+               for m in models}
         out["horizons"][f"{h}h"] = {"validacao": table, "melhor": best, "escolhido": chosen, "limiar_aviso_FORTE": thr}
-    (C.REPORTS_DIR / "selection.json").write_text(json.dumps(out, indent=2, ensure_ascii=False))
+    (reports_dir / "selection.json").write_text(json.dumps(out, indent=2, ensure_ascii=False))
     # ---------- teste: uma vez
     rt, tblocks = rows[T], day_blocks(rows[T])
     ev_t = events(rt, C.THRESHOLDS["FORTE"])
@@ -181,9 +184,9 @@ def run():
     for h in C.HORIZONS:
         H = out["horizons"][f"{h}h"]
         chosen = H["escolhido"]
-        loss = {m: row_loss(rt, pred[m][T], h) for m in C.MODELS}
+        loss = {m: row_loss(rt, pred[m][T], h) for m in models}
         H["teste"] = {}
-        for m in C.MODELS:
+        for m in models:
             pm = pred[m][T]
             r = {"todas": metrics(rt, pm, h), "ja_chove": metrics(rt, pm, h, rain_t), "ainda_nao_chove": metrics(rt, pm, h, dry_t)}
             d, lo, hi = (0.0, 0.0, 0.0) if m == chosen else boot_diff(loss[m], loss[chosen], tblocks)
@@ -198,8 +201,8 @@ def run():
                          "pinball_ja_chove": r["ja_chove"]["pinball"], "pinball_ainda_nao_chove": r["ainda_nao_chove"]["pinball"],
                          "diff_escolhido": d, "ic_lo": lo, "ic_hi": hi, **{f"FORTE_{k}": v for k, v in r["FORTE"]["todas"].items()},
                          **{f"ev_{k}": v for k, v in r["FORTE"]["eventos"].items() if not isinstance(v, list)}})
-    (C.REPORTS_DIR / "evaluation.json").write_text(json.dumps(out, indent=2, ensure_ascii=False))
-    pd.DataFrame(flat).to_csv(C.REPORTS_DIR / "metrics.csv", index=False)
+    (reports_dir / "evaluation.json").write_text(json.dumps(out, indent=2, ensure_ascii=False))
+    pd.DataFrame(flat).to_csv(reports_dir / "metrics.csv", index=False)
     return out
 
 
