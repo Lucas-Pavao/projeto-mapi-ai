@@ -61,3 +61,23 @@ def test_canal_step_com_bomba_pessimista_igual_ao_simular_canal():
             V, z = CF.canal_step(V, np.array([P[k]]), np.array([M[k]]), c, K.capacidade_m3s(c, cen) * 600.0,
                                  bomba_step=K.bomba_m3s(c, cen) * 600.0)
             assert z[0] == pytest.approx(ref["z_m"][k]) and V[0] == pytest.approx(ref["V_m3"][k])
+
+
+# ---- emenda 4: regras fixas por decisão do Lucas ----
+
+def _dias(tab):
+    return lambda regras: tab["".join(sorted(regras)) or "hoje"]
+
+
+def test_caminho_sem_fixas_igual_ao_procedimento():
+    tab = {"hoje": 0, "A": 0, "B": 20, "C": 0, "D": 50, "ABCD": 70, "ABC": 30, "AC": 0}
+    ativas, hist = CF.caminho_do_criterio(["A", "B", "C", "D"], (), _dias(tab), forte=12.0)
+    assert ativas == ["A", "C"]
+    assert [h["regras"] for h in hist] == ["ABCD", "ABC", "AC"]
+
+
+def test_caminho_nunca_tira_regra_fixa():
+    tab = {"hoje": 77, "B": 21, "C": 89, "BC": 40}
+    ativas, hist = CF.caminho_do_criterio(["B", "C"], ("B",), _dias(tab), forte=11.0)
+    assert ativas == ["B"]                                  # B fica por decisão, mesmo sem passar
+    assert hist[-1] == {"regras": "B", "dias_ALERTA_ano": 21, "passa": False, "fixas": ["B"]}

@@ -62,6 +62,30 @@ def dias_por_ano(flag: np.ndarray, t: pd.Series, anos: float) -> float:
     return float(pd.Index(pd.to_datetime(t[on], utc=True).dt.tz_convert(TZ).dt.date).nunique() / anos)
 
 
+# Emenda 4 do pré-registro: regras que não saem pelo critério. Ibura A e Mascarenhas B por decisão do Lucas (29/11, "pode
+# aplicar tudo"); Ibura C porque já passou na primeira rodada.
+FIXAS = {"AV_RECIFE_IBURA": ("A", "C"), "MASCARENHAS_IMBIRIBEIRA": ("B",)}
+
+
+def caminho_do_criterio(aplicaveis, fixas, dias, forte):
+    """Seção 5 do pré-registro: começa com todas as regras aplicáveis; enquanto os dias com ALERTA por ano passarem dos
+    dias de chuva FORTE, sai a regra (não fixa) que mais aumenta os dias com ALERTA na rodada isolada. dias(regras) devolve
+    os dias com ALERTA por ano. Devolve (regras que ficam, caminho)."""
+    ativas, hist, hoje = list(aplicaveis), [], dias(())
+    while ativas:
+        n = dias(tuple(ativas))
+        ok = adota(n, forte)
+        passo = {"regras": "".join(sorted(ativas)), "dias_ALERTA_ano": n, "passa": ok}
+        if fixas:
+            passo["fixas"] = sorted(fixas)
+        hist.append(passo)
+        removiveis = [r for r in ativas if r not in fixas]
+        if ok or not removiveis:
+            break
+        ativas.remove(max(removiveis, key=lambda x: dias((x,)) - hoje))
+    return ativas, hist
+
+
 def adota(dias_alerta_ano: float, dias_forte_ano: float) -> bool:
     return bool(dias_alerta_ano <= dias_forte_ano)
 
@@ -275,21 +299,17 @@ def run() -> dict:
         rod = {"hoje": pt.rodada(())}
         for r in apl:
             rod[r] = pt.rodada((r,))
-        ativas = list(apl)
-        historico = []
-        while ativas:
-            chave = "".join(sorted(ativas))
+        def dias(regras, pt=pt, rod=rod):
+            chave = "".join(sorted(regras)) or "hoje"
             if chave not in rod:
-                rod[chave] = pt.rodada(ativas)
-            ok = adota(rod[chave]["dias_ALERTA_ano"], forte)
-            historico.append({"regras": chave, "dias_ALERTA_ano": rod[chave]["dias_ALERTA_ano"], "passa": ok})
-            if ok:
-                break
-            pior = max(ativas, key=lambda x: rod[x]["dias_ALERTA_ano"] - rod["hoje"]["dias_ALERTA_ano"])
-            ativas.remove(pior)
+                rod[chave] = pt.rodada(regras)
+            return rod[chave]["dias_ALERTA_ano"]
+
+        fixas = tuple(r for r in FIXAS.get(slug, ()) if r in apl)
+        ativas, historico = caminho_do_criterio(apl, fixas, dias, forte)
         res["pontos"][slug] = {"status_terreno": t["status"], "anos_calculados": round(pt.anos, 2),
                                "dias_FORTE_ano": round(forte, 2), "regras_aplicaveis": apl, "rodadas": rod,
-                               "caminho_do_criterio": historico, "adotadas": sorted(ativas),
+                               "caminho_do_criterio": historico, "adotadas": sorted(ativas), "fixas_emenda4": list(fixas),
                                "ficam_INFO": sorted(set(apl) - set(ativas))}
         print(slug, "FORTE/ano", round(forte, 2), "| hoje", rod["hoje"]["dias_ALERTA_ano"], "| adotadas", sorted(ativas),
               "| caminho", historico, flush=True)

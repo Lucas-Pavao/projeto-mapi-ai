@@ -89,23 +89,23 @@
     },
     "D": {
      "regras": "D",
-     "dias_ALERTA_ano": 51.3,
-     "dias_ALERTA_ou_ATENCAO_ano": 252.23,
-     "horas_ALERTA": 954.8,
-     "horas_ATENCAO": 8239.2,
-     "episodios_ALERTA_ponto_mes": 5.3,
-     "episodios_ALERTA_ou_ATENCAO_ponto_mes": 48.8,
-     "fracao_do_tempo_ligado_pct": 22.32
+     "dias_ALERTA_ano": 23.41,
+     "dias_ALERTA_ou_ATENCAO_ano": 154.1,
+     "horas_ALERTA": 201.5,
+     "horas_ATENCAO": 3460.3,
+     "episodios_ALERTA_ponto_mes": 2.15,
+     "episodios_ALERTA_ou_ATENCAO_ponto_mes": 34.39,
+     "fracao_do_tempo_ligado_pct": 8.89
     },
     "ABCD": {
      "regras": "ABCD",
-     "dias_ALERTA_ano": 75.99,
-     "dias_ALERTA_ou_ATENCAO_ano": 375.47,
-     "horas_ALERTA": 1337.7,
-     "horas_ATENCAO": 26002.5,
-     "episodios_ALERTA_ponto_mes": 9.42,
-     "episodios_ALERTA_ou_ATENCAO_ponto_mes": 53.53,
-     "fracao_do_tempo_ligado_pct": 66.39
+     "dias_ALERTA_ano": 38.95,
+     "dias_ALERTA_ou_ATENCAO_ano": 362.7,
+     "horas_ALERTA": 331.5,
+     "horas_ATENCAO": 23950.8,
+     "episodios_ALERTA_ponto_mes": 4.2,
+     "episodios_ALERTA_ou_ATENCAO_ponto_mes": 58.52,
+     "fracao_do_tempo_ligado_pct": 58.96
     },
     "ABC": {
      "regras": "ABC",
@@ -131,21 +131,37 @@
    "caminho_do_criterio": [
     {
      "regras": "ABCD",
-     "dias_ALERTA_ano": 75.99,
-     "passa": false
+     "dias_ALERTA_ano": 38.95,
+     "passa": false,
+     "fixas": [
+      "A",
+      "C"
+     ]
     },
     {
      "regras": "ABC",
      "dias_ALERTA_ano": 112.6,
-     "passa": false
+     "passa": false,
+     "fixas": [
+      "A",
+      "C"
+     ]
     },
     {
      "regras": "AC",
      "dias_ALERTA_ano": 0.0,
-     "passa": true
+     "passa": true,
+     "fixas": [
+      "A",
+      "C"
+     ]
     }
    ],
    "adotadas": [
+    "A",
+    "C"
+   ],
+   "fixas_emenda4": [
     "A",
     "C"
    ],
@@ -215,6 +231,7 @@
     "A",
     "C"
    ],
+   "fixas_emenda4": [],
    "ficam_INFO": []
   },
   "AGAMENON_DERBY": {
@@ -270,29 +287,29 @@
     },
     "D": {
      "regras": "D",
-     "dias_ALERTA_ano": 3.36,
-     "dias_ALERTA_ou_ATENCAO_ano": 8.29,
-     "horas_ALERTA": 91.8,
-     "horas_ATENCAO": 46.8,
-     "episodios_ALERTA_ponto_mes": 0.26,
-     "episodios_ALERTA_ou_ATENCAO_ponto_mes": 0.91,
-     "fracao_do_tempo_ligado_pct": 0.31
+     "dias_ALERTA_ano": 9.68,
+     "dias_ALERTA_ou_ATENCAO_ano": 21.53,
+     "horas_ALERTA": 235.8,
+     "horas_ATENCAO": 152.5,
+     "episodios_ALERTA_ponto_mes": 0.87,
+     "episodios_ALERTA_ou_ATENCAO_ponto_mes": 2.81,
+     "fracao_do_tempo_ligado_pct": 0.87
     },
     "ABCD": {
      "regras": "ABCD",
-     "dias_ALERTA_ano": 3.36,
-     "dias_ALERTA_ou_ATENCAO_ano": 8.29,
-     "horas_ALERTA": 91.8,
-     "horas_ATENCAO": 46.8,
-     "episodios_ALERTA_ponto_mes": 0.26,
-     "episodios_ALERTA_ou_ATENCAO_ponto_mes": 0.91,
-     "fracao_do_tempo_ligado_pct": 0.31
+     "dias_ALERTA_ano": 9.68,
+     "dias_ALERTA_ou_ATENCAO_ano": 21.53,
+     "horas_ALERTA": 235.8,
+     "horas_ATENCAO": 152.5,
+     "episodios_ALERTA_ponto_mes": 0.87,
+     "episodios_ALERTA_ou_ATENCAO_ponto_mes": 2.81,
+     "fracao_do_tempo_ligado_pct": 0.87
     }
    },
    "caminho_do_criterio": [
     {
      "regras": "ABCD",
-     "dias_ALERTA_ano": 3.36,
+     "dias_ALERTA_ano": 9.68,
      "passa": true
     }
    ],
@@ -302,6 +319,7 @@
     "C",
     "D"
    ],
+   "fixas_emenda4": [],
    "ficam_INFO": []
   },
   "JABOATAO_CENTRO": {
@@ -343,6 +361,7 @@
    "adotadas": [
     "C"
    ],
+   "fixas_emenda4": [],
    "ficam_INFO": []
   },
   "MASCARENHAS_IMBIRIBEIRA": {
@@ -399,17 +418,27 @@
     {
      "regras": "BC",
      "dias_ALERTA_ano": 40.28,
-     "passa": false
+     "passa": false,
+     "fixas": [
+      "B"
+     ]
     },
     {
      "regras": "B",
      "dias_ALERTA_ano": 21.7,
-     "passa": false
+     "passa": false,
+     "fixas": [
+      "B"
+     ]
     }
    ],
-   "adotadas": [],
+   "adotadas": [
+    "B"
+   ],
+   "fixas_emenda4": [
+    "B"
+   ],
    "ficam_INFO": [
-    "B",
     "C"
    ]
   }

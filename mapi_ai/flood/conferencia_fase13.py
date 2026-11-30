@@ -1,6 +1,6 @@
 """
 Conferência da Fase 13 (seção 6 do pré-registro; não escolhe nada): nível máximo de cada ponto nos dias do catálogo do
-ADR 0034 (13 com relato da Defesa Civil a até 2 km e 200 sem relato), com as regras de hoje e com as adotadas em 29/11.
+ADR 0034 (13 com relato da Defesa Civil a até 2 km e 200 sem relato), com as regras de hoje e com as adotadas em 29/11 (segunda rodada, emenda 4).
 Pelo motor da reconstrução (criterio_fase13.py), que dá a mesma conta da reprodução ao vivo; o dia é o de Recife.
 Uso: python -m mapi_ai.flood.conferencia_fase13
 """
@@ -20,8 +20,9 @@ from mapi_ai.rain import perfil as PF
 
 CATALOGO = CF.OUT / "catalogo_adr0034_2026-11-29.json"
 # modos no ar desde 29/11 (application.yml): Ibura só C (A fica de fora por decisão; B e D em INFO)
-ADOTADAS = {"AV_RECIFE_IBURA": ("C",), "CIN_UFPE": ("A", "C"), "AGAMENON_DERBY": ("A", "B", "C", "D"),
-            "JABOATAO_CENTRO": ("C",), "MASCARENHAS_IMBIRIBEIRA": ()}
+# Segunda rodada (emenda 4 do pré-registro): Ibura A e Mascarenhas B por decisão do Lucas; bombas e bacia nova no Derby.
+ADOTADAS = {"AV_RECIFE_IBURA": ("A", "C"), "CIN_UFPE": ("A", "C"), "AGAMENON_DERBY": ("A", "B", "C", "D"),
+            "JABOATAO_CENTRO": ("C",), "MASCARENHAS_IMBIRIBEIRA": ("B",)}
 ORD = {"ALERTA": 2, "ATENCAO": 1, "SEM_ALERTA": 0}
 
 
