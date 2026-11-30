@@ -103,3 +103,20 @@ def test_chuva_forte_agora_sobe_a_previsao(client):
     a = client.post("/v1/forecast/rain", json=payload(dry)).json()["horizons"][0]
     b = client.post("/v1/forecast/rain", json=payload(wet)).json()["horizons"][0]
     assert b["quantiles_mm"]["q80"] > a["quantiles_mm"]["q80"] and b["prob_forte"] > a["prob_forte"]
+
+
+def test_rota_de_sombra_usa_o_rain_v3_com_a_mais_proxima(monkeypatch):
+    from mapi_ai.rain.serve import RainForecaster
+    monkeypatch.setattr(app_module, "rain_model", RainForecaster())
+    monkeypatch.setattr(app_module, "rain_shadow", RainForecaster(models_dir=C.VARIANTES["rain_v3"]["models"]))
+    client = TestClient(app_module.app)
+    j = client.post("/v1/forecast/rain/sombra", json=payload(readings(T))).json()
+    assert j["model_version"] == "rain_v3" and j["shadow"] is True and j["metodo_ponto"] == "MAIS_PROXIMA"
+    assert [h["horizon_hours"] for h in j["horizons"]] == [1, 3, 6]
+    v1 = client.post("/v1/forecast/rain", json=payload(readings(T))).json()
+    assert v1["model_version"] == "rain_v1"                            # o rain_v1 no ar não muda
+
+
+def test_rota_de_sombra_sem_modelo_e_503(monkeypatch):
+    monkeypatch.setattr(app_module, "rain_shadow", None)
+    assert TestClient(app_module.app).post("/v1/forecast/rain/sombra", json=payload(readings(T))).status_code == 503

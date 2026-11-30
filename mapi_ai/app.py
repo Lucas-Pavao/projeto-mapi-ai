@@ -33,6 +33,18 @@ except Exception as e:
     rain_model = None
     print(f"previsão de chuva não carregada ({e}).")
 
+# rain_v3 em sombra (bloco B do dado genérico): chuva do ponto pela estação mais próxima. Não alimenta nada no ar; a API grava
+# ao lado do rain_v1. Sem o modelo na imagem, a rota de sombra responde 503 e o rain_v1 segue igual.
+rain_shadow = None
+try:
+    from mapi_ai.rain import config as _RC
+    if (_RC.VARIANTES["rain_v3"]["models"] / "metadata.json").exists():
+        rain_shadow = RainForecaster(models_dir=_RC.VARIANTES["rain_v3"]["models"])
+        print(f"Previsão de chuva em sombra {rain_shadow.meta['model_version']} carregada ({rain_shadow.chosen}).")
+except Exception as e:
+    rain_shadow = None
+    print(f"previsão de chuva em sombra não carregada ({e}).")
+
 app = FastAPI(title="MAPI AI", version="2.0")
 
 
@@ -227,6 +239,23 @@ def forecast_rain(data: RainForecastInput):
         return JSONResponse(status_code=422, content={"detail": str(e), "missing_features": e.missing_features})
 
 
+@app.post("/v1/forecast/rain/sombra")
+def forecast_rain_shadow(data: RainForecastInput):
+    """A mesma previsão pelo rain_v3 em sombra (chuva do ponto pela estação mais próxima, ADR 0037 da api). Só para gravar ao
+    lado do rain_v1; nada no ar usa esta resposta."""
+    if rain_shadow is None:
+        raise HTTPException(status_code=503, detail="modelo de chuva em sombra não carregado")
+    try:
+        out = rain_shadow.forecast(
+            data.latitude, data.longitude,
+            [{"station_id": r.station_id, "latitude": r.latitude, "longitude": r.longitude, "ts": r.ts, "mm": r.mm} for r in data.readings],
+            [{"hour_end_utc": o.hour_end_utc, "mm": o.mm} for o in data.open_meteo] if data.open_meteo else None,
+            data.issued_at.isoformat() if data.issued_at else None)
+    except MissingFeaturesError as e:
+        return JSONResponse(status_code=422, content={"detail": str(e), "missing_features": e.missing_features})
+    return {**out, "shadow": True, "metodo_ponto": rain_shadow.metodo}
+
+
 class FloodForecastInput(BaseModel):
     """Alerta de alagamento por regressão (mapi_ai/flood). Falta de dado vira SEM_DADO com motivo (HTTP 200), nunca zero."""
     model_config = ConfigDict(extra="forbid")
@@ -311,6 +340,7 @@ async def health():
     return {
         "status": "ok",
         "rain_model_version": rain_model.meta["model_version"] if rain_model is not None else None,
+        "rain_shadow_version": rain_shadow.meta["model_version"] if rain_shadow is not None else None,
         "bucket_version": B10.VERSION,
         "flood_version": FLOOD_VERSION,
         "code_version": cv["commit"],
