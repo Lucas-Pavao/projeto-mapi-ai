@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import itertools
 import math
+from dataclasses import replace
 
 import numpy as np
 import pandas as pd
@@ -25,6 +26,12 @@ RING_NAME = {"r5_15": "a 5–15 km", "r15_40": "a 15–40 km"}
 
 def _num(v: float, casas: int = 1) -> str:
     return f"{v:.{casas}f}".replace(".", ",")
+
+
+def _em10(frac: float) -> str:
+    """Fração em linguagem simples, sem "%" (que na tela se confunde com chance de alagar): "7 em cada 10"."""
+    k = int(round(10 * frac))
+    return "todas" if k >= 10 else "nenhuma" if k <= 0 else f"{k} em cada 10"
 
 
 def _label(feat: str, v) -> tuple[str, str | None]:
@@ -45,7 +52,7 @@ def _label(feat: str, v) -> tuple[str, str | None]:
                     + ("sem estação" if na else f"{_num(v)} mm"), "mm")
         if k == "frac_wet_60":
             return (f"estações {lado} (5–40 km) com chuva na última hora: "
-                    + ("sem estação" if na else f"{_num(100 * v, 0)}%"), "%")
+                    + ("sem estação" if na else _em10(v)), "fração")
         if k == "min_since_onset":
             return (f"desde que começou a chover na estação mais próxima {lado}: "
                     + ("não começou nas últimas 3 h" if na else f"{_num(v, 0)} min"), "min")
@@ -54,10 +61,10 @@ def _label(feat: str, v) -> tuple[str, str | None]:
             k = feat[len(r) + 1:]
             what = {"max_60": "maior chuva", "mean_60": "chuva média", "frac_wet_60": "fração com chuva"}[k]
             if k == "frac_wet_60":
-                return (f"estações {nome} com chuva na última hora: " + ("sem estação" if na else f"{_num(100 * v, 0)}%"), "%")
+                return (f"estações {nome} com chuva na última hora: " + ("sem estação" if na else _em10(v)), "fração")
             return (f"{what} nas estações {nome} na última hora: " + ("sem estação" if na else f"{_num(v)} mm"), "mm")
     if feat == "net_valid_frac":
-        return (f"estações da rede com leitura: {'sem dado' if na else _num(100 * v, 0) + '%'}", "%")
+        return (f"estações da rede com leitura: {'sem dado' if na else _em10(v)}", "fração")
     if feat == "n_near_valid":
         return (f"estações com leitura a até 5 km: {'0' if na else int(v)}", None)
     if feat.startswith("om_"):
@@ -205,3 +212,51 @@ def sensitivity(observed: np.ndarray, terr: B10.Terreno, scenarios: dict, horizo
             "one_at_a_time": one_at_a_time, "heaviest_parameter": heaviest,
             "text": (f"lâmina máxima entre {_num(min(vals))} e {_num(max(vals))} cm com f, C e i_T na faixa; "
                      + ("o nível muda" if levels != [served_level] else "o nível não muda"))}
+
+
+TORNADO = (("capacidade", "capacidade da galeria"), ("C", "coeficiente de escoamento C"),
+           ("area", "área contribuinte"), ("curva", "volume da depressão (curva cota-volume)"))
+
+
+def tornado_pm20(observed: np.ndarray, terr: B10.Terreno, p: B10.Params10, rain_1h_mm: float, f_obs=None, f_fut=None,
+                 perfil=None, delta: float = 0.2) -> dict:
+    """
+    Tornado do balde (Fase 8.5): lâmina máxima em 1 h, no cenário provável, com cada parâmetro a -20% e a +20%, um por vez,
+    a partir da configuração servida no ALERTA (p = capacidade máxima da faixa). A chuva é a do contrafactual (a que leva a
+    lâmina a 15 cm em 1 h), para o tornado dizer o que empurra a lâmina em volta do limiar mesmo em dia seco.
+    Capacidade: Q explícito +-20%. C e área: como o modelo serve (no modo IDF a capacidade C*i*A acompanha). C limitado a 1.
+    O estado inicial (3 h medidas) é refeito em cada variação.
+    """
+    def sheet(pv: B10.Params10, tv: B10.Terreno) -> float:
+        obs = B10.simular_passos(observed, tv, pv, f_passo=f_obs)
+        v_end = float(obs["V_m3"][-1]) if len(observed) else 0.0
+        h_now = float(obs["h_mm"][-1]) / 10.0 if len(observed) else 0.0
+        return _scenario_sheet_cm(v_end, h_now, rain_1h_mm, 1, tv, pv, 1.0, f_fut, perfil, "q50")
+
+    central = sheet(p, terr)
+    q0 = p.q_passo_m3(terr.area_m2) / (p.dt_min * 60.0)
+    bars = []
+    for k, label in TORNADO:
+        vals, used = [], []
+        for m in (1.0 - delta, 1.0 + delta):
+            if k == "capacidade":
+                pv, tv, u = p.com(q_cap_m3s=q0 * m), terr, q0 * m
+            elif k == "C":
+                u = min(1.0, p.C * m)
+                pv, tv = p.com(C=u), terr
+            elif k == "area":
+                pv, tv, u = p, replace(terr, area_m2=terr.area_m2 * m), terr.area_m2 * m
+            else:
+                pv, tv, u = p.com(curve_scale=p.curve_scale * m), terr, p.curve_scale * m
+            vals.append(sheet(pv, tv))
+            used.append(round(float(u), 4))
+        bars.append({"parameter": k, "label": label, "minus20_cm": round(vals[0], 1), "plus20_cm": round(vals[1], 1),
+                     "swing_cm": round(abs(vals[1] - vals[0]), 1), "values": used})
+    bars.sort(key=lambda b: -b["swing_cm"])
+    top = bars[0] if bars and bars[0]["swing_cm"] > 0 else None
+    text = (f"com {_num(rain_1h_mm)} mm em 1 h a lâmina fica em {_num(central)} cm; o que mais mexe nela é a "
+            f"{top['label']} (de {_num(min(top['minus20_cm'], top['plus20_cm']))} a "
+            f"{_num(max(top['minus20_cm'], top['plus20_cm']))} cm com ±20%)" if top else
+            f"com {_num(rain_1h_mm)} mm em 1 h nenhum parâmetro a ±20% muda a lâmina ({_num(central)} cm)")
+    return {"delta_pct": int(round(100 * delta)), "rain_1h_mm": round(float(rain_1h_mm), 2), "central_cm": round(central, 1),
+            "bars": bars, "heaviest": top["parameter"] if top else None, "text": text}

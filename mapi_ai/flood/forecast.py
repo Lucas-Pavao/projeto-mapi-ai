@@ -157,11 +157,14 @@ def forecast_point(*, latitude: float, longitude: float, readings: list, rain_10
            "rule": "ALERTA: lâmina q50 com Q_max >= 15 cm; ATENÇÃO: lâmina q95 com Q_min >= 15 cm"}
     cap["i_eq_min_mm_h"] = round(cap["q_min_m3s"] / (p_max.C * area) * 3.6e6, 1)
     cap["i_eq_max_mm_h"] = round(cap["q_max_m3s"] / (p_max.C * area) * 3.6e6, 1)
+    cf = X.counterfactual_mm(V_end, h_now_cm, scen["q50"][1], terrain, p_max, f_fut=f_fut, perfil=perfil)
     explanation = {
         "served_scenario": scenario, "served_horizon_hours": wh,
         "served_capacity": "q_min" if scenario == "q95" else "q_max",
         "shap": X.local_shap(model, x, wh, scenario),
-        "counterfactual": X.counterfactual_mm(V_end, h_now_cm, scen["q50"][1], terrain, p_max, f_fut=f_fut, perfil=perfil),
+        "counterfactual": cf,
+        "tornado": X.tornado_pm20(observed, terrain, p_max, scen["q50"][1] + (cf["extra_mm"] if cf.get("extra_mm") is not None
+                                                                              else C.CF_MAX_MM), f_obs, f_fut, perfil),
         "sensitivity": X.sensitivity(observed, terrain, scen, wh, scenario, level, f_obs=f_obs, f_fut=f_fut, perfil=perfil,
                                      q_range=None if faixa is None else (cap["q_min_m3s"], cap["q_max_m3s"])),
         "decomposition": decomposition,

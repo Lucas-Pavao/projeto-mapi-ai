@@ -224,3 +224,40 @@ def test_balde_vetorizado_da_validacao_igual_ao_simular():
     # projeção vetorizada = a do serviço
     cm = project_max_cm(np.array([V[399]]), np.array([h[399]]), np.array([40.0]), 1, VBucket(t, B.Params10()))[0]
     assert cm == pytest.approx(FX._scenario_sheet_cm(V[399], h[399] / 10, 40.0, 1, t, B.Params10()), abs=1e-9)
+
+
+def test_tornado_em_volta_do_limiar_e_capacidade_ordenada():
+    """Fase 8.5: na chuva do contrafactual a lâmina central fica em 15 cm; mais capacidade baixa a lâmina; C nunca passa de 1."""
+    t = B.Terreno(20000.0, np.linspace(0, 2, 41), 100.0 * np.linspace(0, 2, 41), 0.10)
+    p = B.Params10(q_cap_m3s=0.05)
+    obs = np.zeros(18)
+    cf = FX.counterfactual_mm(0.0, 0.0, 2.0, t, p)
+    tor = FX.tornado_pm20(obs, t, p, 2.0 + cf["extra_mm"])
+    assert tor["central_cm"] == pytest.approx(FC.HCRIT_CM, abs=0.5)
+    bars = {b["parameter"]: b for b in tor["bars"]}
+    assert set(bars) == {"capacidade", "C", "area", "curva"}
+    assert bars["capacidade"]["plus20_cm"] < tor["central_cm"] < bars["capacidade"]["minus20_cm"]
+    assert bars["C"]["values"][1] <= 1.0
+    assert [b["swing_cm"] for b in tor["bars"]] == sorted((b["swing_cm"] for b in tor["bars"]), reverse=True)
+    assert tor["heaviest"] == tor["bars"][0]["parameter"] and "mm em 1 h" in tor["text"]
+
+
+def test_tornado_sem_chuva_diz_que_nada_muda():
+    t = B.Terreno(20000.0, np.linspace(0, 2, 41), 100.0 * np.linspace(0, 2, 41), 0.10)
+    tor = FX.tornado_pm20(np.zeros(18), t, B.Params10(), 0.0)
+    assert tor["heaviest"] is None and all(b["swing_cm"] == 0 for b in tor["bars"]) and "nenhum parâmetro" in tor["text"]
+
+
+@needs_rain
+def test_resposta_traz_tornado():
+    out = client.post("/v1/flood/forecast", json=body(3.0)).json()
+    tor = out["explanation"]["tornado"]
+    assert tor["delta_pct"] == 20 and len(tor["bars"]) == 4
+
+
+def test_fracao_de_estacoes_sem_porcento():
+    """Fase 8: fração de estações em "X em cada 10", nunca "%" (na tela se confundiria com chance de alagar)."""
+    assert FX._label("r5_15_frac_wet_60", 1.0)[0].endswith("todas")
+    assert FX._label("N_frac_wet_60", 0.66)[0].endswith("7 em cada 10")
+    assert FX._label("net_valid_frac", 0.0)[0].endswith("nenhuma")
+    assert all("%" not in FX._label(f, 0.5)[0] for f in ("r15_40_frac_wet_60", "S_frac_wet_60", "net_valid_frac"))
