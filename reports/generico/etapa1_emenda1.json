@@ -1,0 +1,193 @@
+{
+ "metodo": "Onda 16, Fase 14: avaliação do balde genérico (projeto-mapi-api/docs/PRE-REGISTRO-BALDE-GENERICO.md, seções 4 a 6).\n\n- Etapa 1: em Ibura, para cada i_eq da grade, os dias por ano de ALERTA e de ALERTA ou ATENÇÃO na reconstrução e o Peirce por\n  dia nos dias do catálogo do ADR 0034. Escolhe o i_eq de maior Peirce entre os que cumprem ALERTA <= FORTE e ALERTA ou\n  ATENÇÃO <= 2 × FORTE (empate: o maior). Nenhum cumpre: None, e a etapa para.\n- Etapa 2: o mesmo i_eq nos 5 pontos, contra o modelo de hoje (regras no ar desde 29/11) e a regra só de chuva, nos dias em\n  que os três têm nível; Peirce por ponto e somado, com IC 95% por bootstrap de dias do catálogo (separado por tipo,\n  B = 2000, semente 20261130), e o critério da seção 6.\n\nUso: python -m mapi_ai.flood.avaliacao_generico etapa1 | diagnostico1 | etapa2 --i-eq N",
+ "pre_registro": "projeto-mapi-api/docs/PRE-REGISTRO-BALDE-GENERICO.md, seção 4",
+ "emenda": "emenda 1: maré fora do núcleo",
+ "slug": "AV_RECIFE_IBURA",
+ "params": {
+  "slug": "AV_RECIFE_IBURA",
+  "area_m2": 10878.936263826394,
+  "area_fonte": "qualquer_via",
+  "motivo_area": null,
+  "rua_mdt_m": 1.31,
+  "soleira_mdt_m": 0.529,
+  "mare_entra": false,
+  "motivo": "MARE_FORA_DO_NUCLEO"
+ },
+ "anos_calculados": 4.698151950718686,
+ "dias_FORTE_ano": 12.731096698838138,
+ "dias_catalogo": {
+  "com": 13,
+  "sem": 74
+ },
+ "grade": [
+  {
+   "i_eq": 20,
+   "pod": 1.0,
+   "pofd": 0.8450704225352113,
+   "peirce": 0.15492957746478875,
+   "acertos": 12,
+   "falsos": 60,
+   "n_com": 12,
+   "n_sem": 71,
+   "dias_ALERTA_ano": 66.62194055944056,
+   "dias_ALERTA_ou_ATENCAO_ano": 360.1416083916084,
+   "horas_ALERTA": 427.0,
+   "horas_ATENCAO": 23313.0,
+   "passa_1": false,
+   "passa_2": false,
+   "dias_ATENCAO_catalogo": {
+    "com": 0,
+    "sem": 11
+   }
+  },
+  {
+   "i_eq": 30,
+   "pod": 0.75,
+   "pofd": 0.5915492957746479,
+   "peirce": 0.15845070422535212,
+   "acertos": 9,
+   "falsos": 42,
+   "n_com": 12,
+   "n_sem": 71,
+   "dias_ALERTA_ano": 37.674388111888106,
+   "dias_ALERTA_ou_ATENCAO_ano": 318.8487762237762,
+   "horas_ALERTA": 146.33333333333334,
+   "horas_ATENCAO": 16794.5,
+   "passa_1": false,
+   "passa_2": false,
+   "dias_ATENCAO_catalogo": {
+    "com": 3,
+    "sem": 29
+   }
+  },
+  {
+   "i_eq": 40,
+   "pod": 0.5833333333333334,
+   "pofd": 0.23943661971830985,
+   "peirce": 0.3438967136150235,
+   "acertos": 7,
+   "falsos": 17,
+   "n_com": 12,
+   "n_sem": 71,
+   "dias_ALERTA_ano": 20.859265734265733,
+   "dias_ALERTA_ou_ATENCAO_ano": 267.3391608391608,
+   "horas_ALERTA": 61.833333333333336,
+   "horas_ATENCAO": 11285.0,
+   "passa_1": false,
+   "passa_2": false,
+   "dias_ATENCAO_catalogo": {
+    "com": 5,
+    "sem": 53
+   }
+  },
+  {
+   "i_eq": 50,
+   "pod": 0.5,
+   "pofd": 0.14084507042253522,
+   "peirce": 0.35915492957746475,
+   "acertos": 6,
+   "falsos": 10,
+   "n_com": 12,
+   "n_sem": 71,
+   "dias_ALERTA_ano": 12.34527972027972,
+   "dias_ALERTA_ou_ATENCAO_ano": 215.19099650349648,
+   "horas_ALERTA": 27.5,
+   "horas_ATENCAO": 6884.5,
+   "passa_1": true,
+   "passa_2": false,
+   "dias_ATENCAO_catalogo": {
+    "com": 6,
+    "sem": 60
+   }
+  },
+  {
+   "i_eq": 60,
+   "pod": 0.3333333333333333,
+   "pofd": 0.056338028169014086,
+   "peirce": 0.27699530516431925,
+   "acertos": 4,
+   "falsos": 4,
+   "n_com": 12,
+   "n_sem": 71,
+   "dias_ALERTA_ano": 7.024038461538461,
+   "dias_ALERTA_ou_ATENCAO_ano": 160.2757867132867,
+   "horas_ALERTA": 11.5,
+   "horas_ATENCAO": 3837.0,
+   "passa_1": true,
+   "passa_2": false,
+   "dias_ATENCAO_catalogo": {
+    "com": 8,
+    "sem": 65
+   }
+  },
+  {
+   "i_eq": 80,
+   "pod": 0.16666666666666666,
+   "pofd": 0.028169014084507043,
+   "peirce": 0.13849765258215962,
+   "acertos": 2,
+   "falsos": 2,
+   "n_com": 12,
+   "n_sem": 71,
+   "dias_ALERTA_ano": 1.7027972027972027,
+   "dias_ALERTA_ou_ATENCAO_ano": 90.67395104895104,
+   "horas_ALERTA": 1.6666666666666667,
+   "horas_ATENCAO": 1258.5,
+   "passa_1": true,
+   "passa_2": false,
+   "dias_ATENCAO_catalogo": {
+    "com": 10,
+    "sem": 58
+   }
+  },
+  {
+   "i_eq": 100,
+   "pod": 0.0,
+   "pofd": 0.0,
+   "peirce": 0.0,
+   "acertos": 0,
+   "falsos": 0,
+   "n_com": 12,
+   "n_sem": 71,
+   "dias_ALERTA_ano": 0.4256993006993007,
+   "dias_ALERTA_ou_ATENCAO_ano": 44.48557692307692,
+   "horas_ALERTA": 0.3333333333333333,
+   "horas_ATENCAO": 404.3333333333333,
+   "passa_1": true,
+   "passa_2": false,
+   "dias_ATENCAO_catalogo": {
+    "com": 11,
+    "sem": 40
+   }
+  },
+  {
+   "i_eq": 130,
+   "pod": 0.0,
+   "pofd": 0.0,
+   "peirce": 0.0,
+   "acertos": 0,
+   "falsos": 0,
+   "n_com": 12,
+   "n_sem": 71,
+   "dias_ALERTA_ano": 0.0,
+   "dias_ALERTA_ou_ATENCAO_ano": 12.132430069930068,
+   "horas_ALERTA": 0.0,
+   "horas_ATENCAO": 63.166666666666664,
+   "passa_1": true,
+   "passa_2": true,
+   "dias_ATENCAO_catalogo": {
+    "com": 5,
+    "sem": 9
+   }
+  }
+ ],
+ "i_eq_escolhido": 130,
+ "hashes": {
+  "generico_json": "e024a16c44b0f25a3df68c7415391a74e525652813d68ae9e713cd936bc2e0cb",
+  "captacao_montante": "577bf070395b593a2fd99b4b05e550524ad69550b61dc6e5d64f653183223c80",
+  "terreno_json": "e0ecde6049164ead20284342b06afa442cc7c37ff292b68caa58d17b4c9d254d",
+  "catalogo": "a94cf3c1509c2f234bb187996e9cbb60044bcc25571b642facb4fb69f4592082",
+  "serie10min_AV_RECIFE_IBURA": "24fb1239171356a5085cf0e007d889de609ed7cd47438dc84a0882c6fa81ce0d",
+  "git_ia": "f877833a3bdfb72a99a9f8ffa8627de3e404b6a6"
+ }
+}
