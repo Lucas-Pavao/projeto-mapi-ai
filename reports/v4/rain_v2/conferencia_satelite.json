@@ -1,0 +1,231 @@
+{
+  "por_mes_e_satelite": [
+    {
+      "mes": 1,
+      "satelite": "G16",
+      "imagens": 17764,
+      "frac_media": 0.0196,
+      "com_chuva_pct": 8.3258,
+      "ausente_pct": 0.045
+    },
+    {
+      "mes": 1,
+      "satelite": "G19",
+      "imagens": 4460,
+      "frac_media": 0.0076,
+      "com_chuva_pct": 5.0673,
+      "ausente_pct": 0.0224
+    },
+    {
+      "mes": 2,
+      "satelite": "G16",
+      "imagens": 16128,
+      "frac_media": 0.0244,
+      "com_chuva_pct": 9.1704,
+      "ausente_pct": 0.093
+    },
+    {
+      "mes": 2,
+      "satelite": "G19",
+      "imagens": 4022,
+      "frac_media": 0.0367,
+      "com_chuva_pct": 18.3491,
+      "ausente_pct": 0.0497
+    },
+    {
+      "mes": 3,
+      "satelite": "G16",
+      "imagens": 17615,
+      "frac_media": 0.0317,
+      "com_chuva_pct": 14.3855,
+      "ausente_pct": 0.6869
+    },
+    {
+      "mes": 3,
+      "satelite": "G19",
+      "imagens": 4456,
+      "frac_media": 0.0137,
+      "com_chuva_pct": 8.6176,
+      "ausente_pct": 0.7181
+    },
+    {
+      "mes": 4,
+      "satelite": "G16",
+      "imagens": 13748,
+      "frac_media": 0.0204,
+      "com_chuva_pct": 10.627,
+      "ausente_pct": 0.0946
+    },
+    {
+      "mes": 4,
+      "satelite": "G19",
+      "imagens": 7775,
+      "frac_media": 0.0378,
+      "com_chuva_pct": 13.9936,
+      "ausente_pct": 0.0643
+    },
+    {
+      "mes": 5,
+      "satelite": "G16",
+      "imagens": 13300,
+      "frac_media": 0.0242,
+      "com_chuva_pct": 9.1955,
+      "ausente_pct": 0.0752
+    },
+    {
+      "mes": 5,
+      "satelite": "G19",
+      "imagens": 8894,
+      "frac_media": 0.0169,
+      "com_chuva_pct": 7.4657,
+      "ausente_pct": 0.0337
+    },
+    {
+      "mes": 6,
+      "satelite": "G16",
+      "imagens": 12960,
+      "frac_media": 0.0144,
+      "com_chuva_pct": 6.088,
+      "ausente_pct": 0.0617
+    },
+    {
+      "mes": 6,
+      "satelite": "G19",
+      "imagens": 8580,
+      "frac_media": 0.0017,
+      "com_chuva_pct": 1.5152,
+      "ausente_pct": 0.1166
+    },
+    {
+      "mes": 7,
+      "satelite": "G16",
+      "imagens": 13364,
+      "frac_media": 0.0014,
+      "com_chuva_pct": 1.6088,
+      "ausente_pct": 0.0973
+    },
+    {
+      "mes": 7,
+      "satelite": "G19",
+      "imagens": 8557,
+      "frac_media": 0.0001,
+      "com_chuva_pct": 0.2922,
+      "ausente_pct": 0.1402
+    },
+    {
+      "mes": 8,
+      "satelite": "G16",
+      "imagens": 13386,
+      "frac_media": 0.0,
+      "com_chuva_pct": 0.1121,
+      "ausente_pct": 0.0149
+    },
+    {
+      "mes": 8,
+      "satelite": "G19",
+      "imagens": 8916,
+      "frac_media": 0.0027,
+      "com_chuva_pct": 1.1552,
+      "ausente_pct": 0.0673
+    },
+    {
+      "mes": 9,
+      "satelite": "G16",
+      "imagens": 16930,
+      "frac_media": 0.0,
+      "com_chuva_pct": 0.0118,
+      "ausente_pct": 0.378
+    },
+    {
+      "mes": 9,
+      "satelite": "G19",
+      "imagens": 8598,
+      "frac_media": 0.0,
+      "com_chuva_pct": 0.0,
+      "ausente_pct": 0.3722
+    },
+    {
+      "mes": 10,
+      "satelite": "G16",
+      "imagens": 17672,
+      "frac_media": 0.0004,
+      "com_chuva_pct": 0.2999,
+      "ausente_pct": 0.2716
+    },
+    {
+      "mes": 10,
+      "satelite": "G19",
+      "imagens": 8921,
+      "frac_media": 0.0,
+      "com_chuva_pct": 0.0224,
+      "ausente_pct": 0.1457
+    },
+    {
+      "mes": 11,
+      "satelite": "G16",
+      "imagens": 17107,
+      "frac_media": 0.001,
+      "com_chuva_pct": 1.362,
+      "ausente_pct": 0.0526
+    },
+    {
+      "mes": 11,
+      "satelite": "G19",
+      "imagens": 4209,
+      "frac_media": 0.0,
+      "com_chuva_pct": 0.0,
+      "ausente_pct": 0.095
+    },
+    {
+      "mes": 12,
+      "satelite": "G16",
+      "imagens": 17625,
+      "frac_media": 0.0086,
+      "com_chuva_pct": 5.3674,
+      "ausente_pct": 0.0681
+    },
+    {
+      "mes": 12,
+      "satelite": "G19",
+      "imagens": 4463,
+      "frac_media": 0.0022,
+      "com_chuva_pct": 3.4954,
+      "ausente_pct": 0.0672
+    }
+  ],
+  "por_ano": [
+    {
+      "ano": 2021,
+      "imagens": 17114,
+      "C1_ausente_pct": 0.13
+    },
+    {
+      "ano": 2022,
+      "imagens": 51969,
+      "C1_ausente_pct": 0.15
+    },
+    {
+      "ano": 2023,
+      "imagens": 52405,
+      "C1_ausente_pct": 0.16
+    },
+    {
+      "ano": 2024,
+      "imagens": 52320,
+      "C1_ausente_pct": 0.18
+    },
+    {
+      "ano": 2025,
+      "imagens": 52265,
+      "C1_ausente_pct": 0.19
+    },
+    {
+      "ano": 2026,
+      "imagens": 43377,
+      "C1_ausente_pct": 0.16
+    }
+  ],
+  "imagens": 269450,
+  "primeira": "2021-08-31 23:00:20+00:00",
+  "ultima": "2026-10-31 23:50:20+00:00"
+}

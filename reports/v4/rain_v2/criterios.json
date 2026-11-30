@@ -1,0 +1,191 @@
+{
+  "A": {
+    "1h": {
+      "escolhido": "gb_rede_sat",
+      "satelite_ajuda": true
+    },
+    "3h": {
+      "escolhido": "gb_rede_om",
+      "satelite_ajuda": false
+    },
+    "6h": {
+      "escolhido": "gb_rede_om",
+      "satelite_ajuda": false
+    }
+  },
+  "B": {
+    "1h": {
+      "gb_rede_om": {
+        "eventos": 28,
+        "avisados": 18,
+        "avisados_antes_da_chuva": 0,
+        "avisados_antes_da_chuva_ic95": [
+          0.0,
+          0.12343611850026381
+        ],
+        "avisados_ic95": [
+          0.44065031274666655,
+          0.8135933399995545
+        ],
+        "falsos_por_evento": 3.0357142857142856,
+        "antecedencia_mediana_min": 20.0,
+        "antecedencia_ic95": [
+          0.0,
+          40.0
+        ],
+        "ainda_nao_chove": {
+          "precisao": 0.0,
+          "recall": 0.0,
+          "csi": 0.0,
+          "acertos": 0,
+          "perdidos": 4,
+          "falsos": 0
+        }
+      },
+      "gb_rede_om_sat": {
+        "eventos": 28,
+        "avisados": 17,
+        "avisados_antes_da_chuva": 0,
+        "avisados_antes_da_chuva_ic95": [
+          0.0,
+          0.12343611850026381
+        ],
+        "avisados_ic95": [
+          0.4057682064875631,
+          0.784957170839039
+        ],
+        "falsos_por_evento": 2.642857142857143,
+        "antecedencia_mediana_min": 10.0,
+        "antecedencia_ic95": [
+          0.0,
+          35.0
+        ],
+        "ainda_nao_chove": {
+          "precisao": 0.0,
+          "recall": 0.0,
+          "csi": 0.0,
+          "acertos": 0,
+          "perdidos": 4,
+          "falsos": 8
+        }
+      },
+      "satelite_ajuda": false
+    },
+    "3h": {
+      "gb_rede_om": {
+        "eventos": 28,
+        "avisados": 21,
+        "avisados_antes_da_chuva": 0,
+        "avisados_antes_da_chuva_ic95": [
+          0.0,
+          0.12343611850026381
+        ],
+        "avisados_ic95": [
+          0.5512845484713915,
+          0.8930920081707734
+        ],
+        "falsos_por_evento": 4.214285714285714,
+        "antecedencia_mediana_min": 40.0,
+        "antecedencia_ic95": [
+          20.0,
+          145.0
+        ],
+        "ainda_nao_chove": {
+          "precisao": 0.13636363636363635,
+          "recall": 0.04411764705882353,
+          "csi": 0.034482758620689655,
+          "acertos": 3,
+          "perdidos": 65,
+          "falsos": 19
+        }
+      },
+      "gb_rede_om_sat": {
+        "eventos": 28,
+        "avisados": 14,
+        "avisados_antes_da_chuva": 0,
+        "avisados_antes_da_chuva_ic95": [
+          0.0,
+          0.12343611850026381
+        ],
+        "avisados_ic95": [
+          0.306470961532318,
+          0.693529038467682
+        ],
+        "falsos_por_evento": 2.6785714285714284,
+        "antecedencia_mediana_min": 5.0,
+        "antecedencia_ic95": [
+          0.0,
+          15.0
+        ],
+        "ainda_nao_chove": {
+          "precisao": 0.0,
+          "recall": 0.0,
+          "csi": 0.0,
+          "acertos": 0,
+          "perdidos": 68,
+          "falsos": 28
+        }
+      },
+      "satelite_ajuda": false
+    },
+    "6h": {
+      "gb_rede_om": {
+        "eventos": 28,
+        "avisados": 24,
+        "avisados_antes_da_chuva": 3,
+        "avisados_antes_da_chuva_ic95": [
+          0.022665090639058937,
+          0.2822643957153244
+        ],
+        "avisados_ic95": [
+          0.6733473306842047,
+          0.9596643692029087
+        ],
+        "falsos_por_evento": 11.428571428571429,
+        "antecedencia_mediana_min": 195.0,
+        "antecedencia_ic95": [
+          40.0,
+          310.0
+        ],
+        "ainda_nao_chove": {
+          "precisao": 0.04,
+          "recall": 0.046632124352331605,
+          "csi": 0.022004889975550123,
+          "acertos": 9,
+          "perdidos": 184,
+          "falsos": 216
+        }
+      },
+      "gb_rede_om_sat": {
+        "eventos": 28,
+        "avisados": 21,
+        "avisados_antes_da_chuva": 2,
+        "avisados_antes_da_chuva_ic95": [
+          0.008770496703527133,
+          0.23503477317459073
+        ],
+        "avisados_ic95": [
+          0.5512845484713915,
+          0.8930920081707734
+        ],
+        "falsos_por_evento": 7.035714285714286,
+        "antecedencia_mediana_min": 120.0,
+        "antecedencia_ic95": [
+          10.0,
+          225.0
+        ],
+        "ainda_nao_chove": {
+          "precisao": 0.008875739644970414,
+          "recall": 0.015544041450777202,
+          "csi": 0.005681818181818182,
+          "acertos": 3,
+          "perdidos": 190,
+          "falsos": 335
+        }
+      },
+      "satelite_ajuda": false
+    }
+  },
+  "A_passa": true,
+  "B_passa": false
+}
