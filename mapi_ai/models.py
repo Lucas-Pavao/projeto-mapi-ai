@@ -12,9 +12,13 @@ def get_xgboost_classifier(**params):
 
 
 def get_lstm_model(input_shape):
-    """Returns a compiled LSTM model for regression."""
-    from tensorflow.keras.models import Sequential
-    from tensorflow.keras.layers import LSTM, Dense, Dropout
+    """LSTM do nível do rio (caminho legado de treino, fora do serviço desde 21/11/2026). O TensorFlow não vai na imagem do
+    serviço (30/11/2026): para treinar, instale requirements-legado.txt."""
+    try:
+        from tensorflow.keras.models import Sequential
+        from tensorflow.keras.layers import LSTM, Dense, Dropout
+    except ImportError as e:
+        raise ImportError("LSTM legada: o TensorFlow não está instalado; instale requirements-legado.txt") from e
     model = Sequential([
         LSTM(64, return_sequences=True, input_shape=input_shape),
         Dropout(0.2),

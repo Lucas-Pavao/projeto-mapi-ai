@@ -1,0 +1,4 @@
+# Só para o caminho legado de treino da LSTM do nível do rio (mapi_ai/trainer.py --model lstm), fora do serviço desde
+# 21/11/2026. Não vai na imagem (decisão de 30/11/2026: a imagem perde ~1,9 GB). Uso: pip install -r requirements-legado.txt
+-r requirements.txt
+tensorflow==2.21.0
