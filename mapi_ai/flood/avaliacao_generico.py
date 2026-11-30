@@ -8,7 +8,7 @@ Onda 16, Fase 14: avaliação do balde genérico (projeto-mapi-api/docs/PRE-REGI
   que os três têm nível; Peirce por ponto e somado, com IC 95% por bootstrap de dias do catálogo (separado por tipo,
   B = 2000, semente 20261130), e o critério da seção 6.
 
-Uso: python -m mapi_ai.flood.avaliacao_generico etapa1 | etapa2 --i-eq N
+Uso: python -m mapi_ai.flood.avaliacao_generico etapa1 | diagnostico1 | etapa2 --i-eq N
 """
 from __future__ import annotations
 
@@ -211,6 +211,43 @@ def etapa1(slug: str = CALIBRACAO) -> dict:
     return res
 
 
+def volume_para_lamina(ter, cm: float) -> float:
+    """Volume (m³) da depressão do ponto quando a água fica `cm` acima da rua."""
+    return float(np.interp(ter.rua_rel_m + cm / 100.0, ter.z_curva_m, ter.v_curva_m3))
+
+
+def resumo_fator(f) -> dict:
+    f = np.asarray(f, dtype=float)
+    return {"f_menor_0_5": float((f < 0.5).mean()), "f_zero": float((f == 0).mean())}
+
+
+def diagnostico1(slug: str = CALIBRACAO, grade=G.GRADE_I_EQ) -> dict:
+    """Depois da parada da etapa 1, só com a reconstrução (nenhum dia do catálogo): dias por ano com e sem o fator de maré,
+    o volume da depressão até 15 cm acima da rua e a fração do tempo com a saída afogada. Não escolhe nada."""
+    import dataclasses
+    ds, terr, pred, pk = _carrega()
+    pt = CF.Ponto(slug, terr[slug], ds, ds.index[ds.slug == slug], pred, pk)
+    prm = G.carregar(slug, float(terr[slug]["area_m2"]))
+    sem_mare = dataclasses.replace(prm, mare_entra=False, motivo="DIAGNOSTICO_SEM_MARE")
+    linhas = []
+    for i in grade:
+        r = {"i_eq": i}
+        for nome, p in (("com_mare", prm), ("sem_mare", sem_mare)):
+            t, al, at = G.flags(pt, p, i)
+            r[nome] = _reconstrucao(al, at, t, pt.anos)
+        linhas.append(r)
+        print(i, "mm/h | com maré", round(r["com_mare"]["dias_ALERTA_ano"], 2), round(r["com_mare"]["dias_ALERTA_ou_ATENCAO_ano"], 2),
+              "| sem maré", round(r["sem_mare"]["dias_ALERTA_ano"], 2), round(r["sem_mare"]["dias_ALERTA_ou_ATENCAO_ano"], 2), flush=True)
+    res = {"metodo": diagnostico1.__doc__.strip(), "slug": slug, "params": _params(prm), "anos_calculados": pt.anos,
+           "dias_FORTE_ano": CF.dias_forte_por_ano(pt.serie),
+           "volume_ate_15cm_acima_da_rua_m3": volume_para_lamina(pt.ter, 15.0),
+           "entrada_por_mm_m3": CF.C_ESC * prm.area_m2 / 1000.0,
+           "saida": resumo_fator(G.fator(prm, pt.mare[pt.pos[pt.idx]])), "grade": linhas, "hashes": _hashes([slug])}
+    OUT.mkdir(parents=True, exist_ok=True)
+    (OUT / "diagnostico_etapa1.json").write_text(json.dumps(res, indent=1, ensure_ascii=False, default=str))
+    return res
+
+
 MODELOS = ("generico", "hoje", "so_chuva")
 
 
@@ -263,11 +300,13 @@ def etapa2(i_eq: int) -> dict:
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
-    ap.add_argument("etapa", choices=("etapa1", "etapa2"))
+    ap.add_argument("etapa", choices=("etapa1", "diagnostico1", "etapa2"))
     ap.add_argument("--i-eq", type=int)
     a = ap.parse_args()
     if a.etapa == "etapa1":
         etapa1()
+    elif a.etapa == "diagnostico1":
+        diagnostico1()
     else:
         if a.i_eq not in G.GRADE_I_EQ:
             ap.error("--i-eq precisa ser um valor da grade e vir da emenda 1 do pré-registro")

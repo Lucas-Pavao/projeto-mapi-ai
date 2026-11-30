@@ -1,0 +1,152 @@
+{
+ "metodo": "Depois da parada da etapa 1, só com a reconstrução (nenhum dia do catálogo): dias por ano com e sem o fator de maré,\n    o volume da depressão até 15 cm acima da rua e a fração do tempo com a saída afogada. Não escolhe nada.",
+ "slug": "AV_RECIFE_IBURA",
+ "params": {
+  "slug": "AV_RECIFE_IBURA",
+  "area_m2": 10878.936263826394,
+  "area_fonte": "qualquer_via",
+  "motivo_area": null,
+  "rua_mdt_m": 1.31,
+  "soleira_mdt_m": 0.529,
+  "mare_entra": true,
+  "motivo": null
+ },
+ "anos_calculados": 4.698151950718686,
+ "dias_FORTE_ano": 12.731096698838138,
+ "volume_ate_15cm_acima_da_rua_m3": 5.908200000000011,
+ "entrada_por_mm_m3": 9.3558851868907,
+ "saida": {
+  "f_menor_0_5": 0.15979506604506605,
+  "f_zero": 0.07906792281792281
+ },
+ "grade": [
+  {
+   "i_eq": 20,
+   "com_mare": {
+    "dias_ALERTA_ano": 160.91433566433565,
+    "dias_ALERTA_ou_ATENCAO_ano": 378.23382867132864,
+    "horas_ALERTA": 2329.3333333333335,
+    "horas_ATENCAO": 25241.0
+   },
+   "sem_mare": {
+    "dias_ALERTA_ano": 66.62194055944056,
+    "dias_ALERTA_ou_ATENCAO_ano": 360.1416083916084,
+    "horas_ALERTA": 427.0,
+    "horas_ATENCAO": 23313.0
+   }
+  },
+  {
+   "i_eq": 30,
+   "com_mare": {
+    "dias_ALERTA_ano": 140.48076923076923,
+    "dias_ALERTA_ou_ATENCAO_ano": 368.86844405594405,
+    "horas_ALERTA": 1946.1666666666667,
+    "horas_ATENCAO": 20462.5
+   },
+   "sem_mare": {
+    "dias_ALERTA_ano": 37.674388111888106,
+    "dias_ALERTA_ou_ATENCAO_ano": 318.8487762237762,
+    "horas_ALERTA": 146.33333333333334,
+    "horas_ATENCAO": 16794.5
+   }
+  },
+  {
+   "i_eq": 40,
+   "com_mare": {
+    "dias_ALERTA_ano": 129.4125874125874,
+    "dias_ALERTA_ou_ATENCAO_ano": 357.1617132867133,
+    "horas_ALERTA": 1800.3333333333333,
+    "horas_ATENCAO": 16408.666666666668
+   },
+   "sem_mare": {
+    "dias_ALERTA_ano": 20.859265734265733,
+    "dias_ALERTA_ou_ATENCAO_ano": 267.3391608391608,
+    "horas_ALERTA": 61.833333333333336,
+    "horas_ATENCAO": 11285.0
+   }
+  },
+  {
+   "i_eq": 50,
+   "com_mare": {
+    "dias_ALERTA_ano": 121.53715034965035,
+    "dias_ALERTA_ou_ATENCAO_ano": 343.1136363636363,
+    "horas_ALERTA": 1720.1666666666667,
+    "horas_ATENCAO": 13156.5
+   },
+   "sem_mare": {
+    "dias_ALERTA_ano": 12.34527972027972,
+    "dias_ALERTA_ou_ATENCAO_ano": 215.19099650349648,
+    "horas_ALERTA": 27.5,
+    "horas_ATENCAO": 6884.5
+   }
+  },
+  {
+   "i_eq": 60,
+   "com_mare": {
+    "dias_ALERTA_ano": 117.49300699300699,
+    "dias_ALERTA_ou_ATENCAO_ano": 325.02141608391605,
+    "horas_ALERTA": 1676.5,
+    "horas_ATENCAO": 10819.166666666666
+   },
+   "sem_mare": {
+    "dias_ALERTA_ano": 7.024038461538461,
+    "dias_ALERTA_ou_ATENCAO_ano": 160.2757867132867,
+    "horas_ALERTA": 11.5,
+    "horas_ATENCAO": 3837.0
+   }
+  },
+  {
+   "i_eq": 80,
+   "com_mare": {
+    "dias_ALERTA_ano": 112.81031468531468,
+    "dias_ALERTA_ou_ATENCAO_ano": 295.43531468531467,
+    "horas_ALERTA": 1625.6666666666667,
+    "horas_ATENCAO": 8413.333333333334
+   },
+   "sem_mare": {
+    "dias_ALERTA_ano": 1.7027972027972027,
+    "dias_ALERTA_ou_ATENCAO_ano": 90.67395104895104,
+    "horas_ALERTA": 1.6666666666666667,
+    "horas_ATENCAO": 1258.5
+   }
+  },
+  {
+   "i_eq": 100,
+   "com_mare": {
+    "dias_ALERTA_ano": 109.83041958041957,
+    "dias_ALERTA_ou_ATENCAO_ano": 271.1704545454545,
+    "horas_ALERTA": 1599.6666666666667,
+    "horas_ATENCAO": 7284.166666666667
+   },
+   "sem_mare": {
+    "dias_ALERTA_ano": 0.4256993006993007,
+    "dias_ALERTA_ou_ATENCAO_ano": 44.48557692307692,
+    "horas_ALERTA": 0.3333333333333333,
+    "horas_ATENCAO": 404.3333333333333
+   }
+  },
+  {
+   "i_eq": 130,
+   "com_mare": {
+    "dias_ALERTA_ano": 107.70192307692307,
+    "dias_ALERTA_ou_ATENCAO_ano": 243.0743006993007,
+    "horas_ALERTA": 1584.3333333333333,
+    "horas_ATENCAO": 6538.333333333333
+   },
+   "sem_mare": {
+    "dias_ALERTA_ano": 0.0,
+    "dias_ALERTA_ou_ATENCAO_ano": 12.132430069930068,
+    "horas_ALERTA": 0.0,
+    "horas_ATENCAO": 63.166666666666664
+   }
+  }
+ ],
+ "hashes": {
+  "generico_json": "e024a16c44b0f25a3df68c7415391a74e525652813d68ae9e713cd936bc2e0cb",
+  "captacao_montante": "577bf070395b593a2fd99b4b05e550524ad69550b61dc6e5d64f653183223c80",
+  "terreno_json": "e0ecde6049164ead20284342b06afa442cc7c37ff292b68caa58d17b4c9d254d",
+  "catalogo": "a94cf3c1509c2f234bb187996e9cbb60044bcc25571b642facb4fb69f4592082",
+  "serie10min_AV_RECIFE_IBURA": "24fb1239171356a5085cf0e007d889de609ed7cd47438dc84a0882c6fa81ce0d",
+  "git_ia": "3f5a6a3098afb6c6970983b5a98c9e32aa4d39ac"
+ }
+}

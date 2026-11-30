@@ -94,3 +94,13 @@ def test_ic_peirce_somado_com_ponto_sem_relato():
     lo, hi = AV.ic_peirce(linhas, "g", {"I", "J"}, n=200, semente=1)
     assert 0.0 <= lo <= hi <= 1.0
     assert AV.ic_peirce(linhas, "g", {"J"}, n=200, semente=1) == (None, None)
+
+
+def test_volume_para_lamina():
+    from mapi_ai import bucket10 as B10
+    ter = B10.Terreno(1.0, np.array([0.0, 0.5, 1.0]), np.array([0.0, 500.0, 2000.0]), 0.2)
+    assert AV.volume_para_lamina(ter, 15) == pytest.approx(350.0)
+
+
+def test_resumo_fator():
+    assert AV.resumo_fator(np.array([1.0, 0.4, 0.0, 0.0])) == {"f_menor_0_5": 0.75, "f_zero": 0.5}
