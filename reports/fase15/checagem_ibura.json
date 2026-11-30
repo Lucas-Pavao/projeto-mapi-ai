@@ -1,10 +1,16 @@
 {
- "metodo": "Onda 16, Fase 15: checagem sem rótulo do portão de Ibura (projeto-mapi-api/docs/superpowers/plans/2026-11-30-fase15-etapa-chuva.md,\nTask 5). Não escolhe nada e não usa dia com relato.\n\nBalde da Fase 13 (criterio_fase13.Config: A captação, B carga, D canal com bomba) rodado de forma contínua sobre a chuva\n**medida** do ponto, com a própria chuva medida como projeção de 6 h (seção 4.6 do pedido da Fase 15): um passo fica em ALERTA\nse a lâmina passa de 15 cm em algum passo de [t, t + 6 h]. Lacuna de chuva ou de maré zera o balde e não conta.\n\nPara cada série (MAXIMO, a de hoje; MAIS_PROXIMA e IDW, ADR 0037) e para C_ef nas pontas da faixa do cadastro (0,0837 e\n0,3346 m³/s) e no teto do cano (0,896 m³/s): dias de ALERTA por ano no cenário central contra os dias de chuva forte da mesma\nsérie. Na série MAIS_PROXIMA, também os choques do pessimista, um por vez (entupimento −40%, maré +0,3 m, uma bomba parada,\nsem comporta), e o Δ do datum ±0,37 m.\n\nUso: python -m mapi_ai.flood.checagem_fase15",
+ "metodo": "Onda 16, Fase 15: checagem sem rótulo do portão de um ponto (projeto-mapi-api/docs/superpowers/plans/2026-11-30-fase15-etapa-chuva.md,\nTask 5; Ibura em 30/11 e, depois da troca do piloto pelo Lucas, Mascarenhas). Não escolhe nada e não usa dia com relato.\n\nBalde da Fase 13 (criterio_fase13.Config: A captação, B carga, D canal com bomba) rodado de forma contínua sobre a chuva\n**medida** do ponto, com a própria chuva medida como projeção de 6 h (seção 4.6 do pedido da Fase 15): um passo fica em ALERTA\nse a lâmina passa de 15 cm em algum passo de [t, t + 6 h]. Lacuna de chuva ou de maré zera o balde e não conta.\n\nTudo sai dos dados do ponto, sem escolha por ponto: C_ef nas pontas da faixa do cadastro e no teto do cano\n(`capacidade_efetiva.json`); B se o ponto tem saída cadastrada (`criterio_fase13.SAIDA`); D se tem canal a até 50 m\n(`canal_ponto.json`). Para cada série (MAXIMO, a de hoje; MAIS_PROXIMA e IDW, ADR 0037): dias de ALERTA por ano no cenário\ncentral contra os dias de chuva forte da mesma série. Na série MAIS_PROXIMA, também os choques do pessimista, um por vez\n(entupimento −40%, maré +0,3 m; com canal, uma bomba parada e sem comporta), e o Δ do datum ±0,37 m.\n\nUso: python -m mapi_ai.flood.checagem_fase15 [slug]",
+ "slug": "AV_RECIFE_IBURA",
  "c_ef_m3s": [
   0.0837,
   0.3346,
-  0.896
+  0.8959
  ],
+ "regras": {
+  "A (sem maré)": "A",
+  "A+B": "AB",
+  "A+D": "AD"
+ },
  "series": {
   "MAXIMO": {
    "dias_FORTE_ano": 12.73,
@@ -12,7 +18,7 @@
    "total_mm_ano": 4706.0,
    "dia_2023_02_06_mm": 196.7,
    "dias_ALERTA_ano": {
-    "A (hoje)": [
+    "A (sem maré)": [
      44.46,
      0.0,
      0.0
@@ -35,7 +41,7 @@
    "total_mm_ano": 2184.8,
    "dia_2023_02_06_mm": 98.4,
    "dias_ALERTA_ano": {
-    "A (hoje)": [
+    "A (sem maré)": [
      21.02,
      0.0,
      0.0
@@ -58,7 +64,7 @@
    "total_mm_ano": 2168.8,
    "dia_2023_02_06_mm": 98.7,
    "dias_ALERTA_ano": {
-    "A (hoje)": [
+    "A (sem maré)": [
      15.16,
      0.0,
      0.0
@@ -77,7 +83,7 @@
   }
  },
  "choques_MAIS_PROXIMA": {
-  "A (hoje)": {
+  "A (sem maré)": {
    "choques": {
     "entupimento_-40%": [
      41.22,

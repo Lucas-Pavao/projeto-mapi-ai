@@ -1,0 +1,214 @@
+{
+ "metodo": "Onda 16, Fase 15: checagem sem rótulo do portão de um ponto (projeto-mapi-api/docs/superpowers/plans/2026-11-30-fase15-etapa-chuva.md,\nTask 5; Ibura em 30/11 e, depois da troca do piloto pelo Lucas, Mascarenhas). Não escolhe nada e não usa dia com relato.\n\nBalde da Fase 13 (criterio_fase13.Config: A captação, B carga, D canal com bomba) rodado de forma contínua sobre a chuva\n**medida** do ponto, com a própria chuva medida como projeção de 6 h (seção 4.6 do pedido da Fase 15): um passo fica em ALERTA\nse a lâmina passa de 15 cm em algum passo de [t, t + 6 h]. Lacuna de chuva ou de maré zera o balde e não conta.\n\nTudo sai dos dados do ponto, sem escolha por ponto: C_ef nas pontas da faixa do cadastro e no teto do cano\n(`capacidade_efetiva.json`); B se o ponto tem saída cadastrada (`criterio_fase13.SAIDA`); D se tem canal a até 50 m\n(`canal_ponto.json`). Para cada série (MAXIMO, a de hoje; MAIS_PROXIMA e IDW, ADR 0037): dias de ALERTA por ano no cenário\ncentral contra os dias de chuva forte da mesma série. Na série MAIS_PROXIMA, também os choques do pessimista, um por vez\n(entupimento −40%, maré +0,3 m; com canal, uma bomba parada e sem comporta), e o Δ do datum ±0,37 m.\n\nUso: python -m mapi_ai.flood.checagem_fase15 [slug]",
+ "slug": "MASCARENHAS_IMBIRIBEIRA",
+ "c_ef_m3s": [
+  0.1377,
+  0.2648
+ ],
+ "regras": {
+  "A (sem maré)": "A",
+  "A+B": "AB"
+ },
+ "series": {
+  "MAXIMO": {
+   "dias_FORTE_ano": 9.52,
+   "anos_com_dado": 4.93,
+   "total_mm_ano": 3948.8,
+   "dia_2023_02_06_mm": 142.6,
+   "dias_ALERTA_ano": {
+    "A (sem maré)": [
+     50.66,
+     22.7
+    ],
+    "A+B": [
+     52.49,
+     27.16
+    ]
+   }
+  },
+  "MAIS_PROXIMA": {
+   "dias_FORTE_ano": 3.24,
+   "anos_com_dado": 4.93,
+   "total_mm_ano": 2007.1,
+   "dia_2023_02_06_mm": 98.4,
+   "dias_ALERTA_ano": {
+    "A (sem maré)": [
+     22.29,
+     8.92
+    ],
+    "A+B": [
+     24.12,
+     9.73
+    ]
+   }
+  },
+  "IDW": {
+   "dias_FORTE_ano": 2.84,
+   "anos_com_dado": 4.93,
+   "total_mm_ano": 2030.4,
+   "dia_2023_02_06_mm": 92.3,
+   "dias_ALERTA_ano": {
+    "A (sem maré)": [
+     15.81,
+     5.27
+    ],
+    "A+B": [
+     17.23,
+     5.88
+    ]
+   }
+  }
+ },
+ "choques_MAIS_PROXIMA": {
+  "A (sem maré)": {
+   "choques": {
+    "entupimento_-40%": [
+     36.28,
+     20.06
+    ]
+   },
+   "pessimista_dias_ano_por_C_ef": [
+    36.28,
+    20.06
+   ],
+   "choque_de_maior_efeito_por_C_ef": [
+    "entupimento_-40%",
+    "entupimento_-40%"
+   ]
+  },
+  "A+B": {
+   "choques": {
+    "entupimento_-40%": [
+     37.09,
+     22.09
+    ],
+    "mare_+0,3_m": [
+     26.75,
+     11.96
+    ]
+   },
+   "pessimista_dias_ano_por_C_ef": [
+    37.09,
+    22.09
+   ],
+   "choque_de_maior_efeito_por_C_ef": [
+    "entupimento_-40%",
+    "entupimento_-40%"
+   ]
+  }
+ },
+ "delta_MAIS_PROXIMA": {
+  "A+B": {
+   "-0.37": [
+    27.56,
+    12.16
+   ],
+   "+0.37": [
+    22.7,
+    8.92
+   ]
+  }
+ },
+ "resumo_5_pontos": {
+  "AV_RECIFE_IBURA": {
+   "MAXIMO": {
+    "anos_com_dado": 4.95,
+    "total_mm_ano": 4706.03,
+    "dias_FORTE_ano": 12.73,
+    "dia_mm": 196.67
+   },
+   "MAIS_PROXIMA": {
+    "anos_com_dado": 4.95,
+    "total_mm_ano": 2184.8,
+    "dias_FORTE_ano": 4.45,
+    "dia_mm": 98.4
+   },
+   "IDW": {
+    "anos_com_dado": 4.95,
+    "total_mm_ano": 2168.75,
+    "dias_FORTE_ano": 3.64,
+    "dia_mm": 98.66
+   }
+  },
+  "CIN_UFPE": {
+   "MAXIMO": {
+    "anos_com_dado": 5.14,
+    "total_mm_ano": 5444.61,
+    "dias_FORTE_ano": 16.92,
+    "dia_mm": 147.76
+   },
+   "MAIS_PROXIMA": {
+    "anos_com_dado": 5.14,
+    "total_mm_ano": 2217.38,
+    "dias_FORTE_ano": 4.08,
+    "dia_mm": 48.2
+   },
+   "IDW": {
+    "anos_com_dado": 5.14,
+    "total_mm_ano": 2261.64,
+    "dias_FORTE_ano": 2.53,
+    "dia_mm": 84.75
+   }
+  },
+  "AGAMENON_DERBY": {
+   "MAXIMO": {
+    "anos_com_dado": 5.07,
+    "total_mm_ano": 4956.45,
+    "dias_FORTE_ano": 15.97,
+    "dia_mm": 247.47
+   },
+   "MAIS_PROXIMA": {
+    "anos_com_dado": 5.07,
+    "total_mm_ano": 2106.58,
+    "dias_FORTE_ano": 3.94,
+    "dia_mm": 162.2
+   },
+   "IDW": {
+    "anos_com_dado": 5.07,
+    "total_mm_ano": 2148.04,
+    "dias_FORTE_ano": 3.55,
+    "dia_mm": 136.72
+   }
+  },
+  "JABOATAO_CENTRO": {
+   "MAXIMO": {
+    "anos_com_dado": 5.04,
+    "total_mm_ano": 3613.63,
+    "dias_FORTE_ano": 9.92,
+    "dia_mm": 78.8
+   },
+   "MAIS_PROXIMA": {
+    "anos_com_dado": 5.04,
+    "total_mm_ano": 2452.26,
+    "dias_FORTE_ano": 4.56,
+    "dia_mm": 78.8
+   },
+   "IDW": {
+    "anos_com_dado": 5.04,
+    "total_mm_ano": 2455.86,
+    "dias_FORTE_ano": 4.56,
+    "dia_mm": 78.8
+   }
+  },
+  "MASCARENHAS_IMBIRIBEIRA": {
+   "MAXIMO": {
+    "anos_com_dado": 4.93,
+    "total_mm_ano": 3948.77,
+    "dias_FORTE_ano": 9.52,
+    "dia_mm": 142.62
+   },
+   "MAIS_PROXIMA": {
+    "anos_com_dado": 4.93,
+    "total_mm_ano": 2007.08,
+    "dias_FORTE_ano": 3.24,
+    "dia_mm": 98.4
+   },
+   "IDW": {
+    "anos_com_dado": 4.93,
+    "total_mm_ano": 2030.39,
+    "dias_FORTE_ano": 2.84,
+    "dia_mm": 92.26
+   }
+  }
+ }
+}

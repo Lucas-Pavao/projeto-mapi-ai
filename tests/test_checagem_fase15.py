@@ -68,3 +68,25 @@ def test_resumo_serie():
     assert r["total_mm_ano"] == pytest.approx(30 / anos, rel=1e-3)
     assert r["dias_FORTE_ano"] == pytest.approx(1 / anos, rel=1e-3)
     assert r["dia_mm"] == pytest.approx(30.0)
+
+
+def test_c_ef_e_regras_saem_dos_dados_do_ponto():
+    # faixa do cadastro e teto do cano (capacidade_efetiva.json); B se há saída cadastrada; D se há canal a <= 50 m
+    assert CK.c_ef_do_ponto("AV_RECIFE_IBURA") == (0.0837, 0.3346, 0.8959)
+    assert CK.regras_do_ponto("AV_RECIFE_IBURA") == {"A (sem maré)": "A", "A+B": "AB", "A+D": "AD"}
+    assert CK.c_ef_do_ponto("MASCARENHAS_IMBIRIBEIRA") == (0.1377, 0.2648)
+    assert CK.regras_do_ponto("MASCARENHAS_IMBIRIBEIRA") == {"A (sem maré)": "A", "A+B": "AB"}
+
+
+def test_sem_b_nao_cai_na_regra_linear_antiga():
+    # Mascarenhas tem refluxo NIVEL na Fase 13; a linha "A (sem maré)" não pode usar a regra linear antiga
+    cfg = CK._config("MASCARENHAS_IMBIRIBEIRA", "A", (0.1377,))
+    assert np.allclose(cfg.fator(np.array([-0.5, 1.5, 1.9]), None), 1.0)
+    cfg_b = CK._config("MASCARENHAS_IMBIRIBEIRA", "AB", (0.1377,))
+    assert cfg_b.fator(np.array([1.9]), None)[0] < 1.0
+
+
+def test_resumo_dos_pontos_tem_o_aceite_de_ibura():
+    r = CK.resumo_pontos()
+    assert r["AV_RECIFE_IBURA"]["MAIS_PROXIMA"]["dia_mm"] == pytest.approx(98.4, abs=0.05)
+    assert set(r) == set(CK.PONTOS)
