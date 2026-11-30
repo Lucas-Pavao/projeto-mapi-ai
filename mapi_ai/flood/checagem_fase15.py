@@ -31,7 +31,7 @@ from mapi_ai.flood import reconstrucao as RE
 from mapi_ai.rain import config as RC
 
 OUT = RC.ROOT / "reports" / "fase15"
-SERIES = {"MAXIMO": RE.SERIES, "MAIS_PROXIMA": RC.ROOT / "data" / "chuva_ponto" / "MAIS_PROXIMA",
+SERIES = {"MAXIMO": RC.ROOT / "data" / "chuva_ponto" / "MAXIMO", "MAIS_PROXIMA": RC.ROOT / "data" / "chuva_ponto" / "MAIS_PROXIMA",
           "IDW": RC.ROOT / "data" / "chuva_ponto" / "IDW"}
 SLUG = "AV_RECIFE_IBURA"
 PONTOS = ("AV_RECIFE_IBURA", "CIN_UFPE", "AGAMENON_DERBY", "JABOATAO_CENTRO", "MASCARENHAS_IMBIRIBEIRA")
