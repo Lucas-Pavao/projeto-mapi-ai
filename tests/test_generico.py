@@ -42,7 +42,7 @@ def test_drenagem_acima_da_rua_nao_quebra(tmp_path):
     g, c = tmp_path / "g.json", tmp_path / "c.json"
     g.write_text(json.dumps({"pontos": {"X": {"rua_mdt_m": 1.31, "soleira_mdt_m": 1.5, "motivo": None}}}))
     c.write_text(json.dumps({"pontos": {"X": {"area_qualquer_via_m2": 5000.0}}}))
-    prm = G.carregar("X", 1000.0, generico_path=g, captacao_path=c)
+    prm = G.carregar("X", 1000.0, generico_path=g, captacao_path=c, com_mare=True)
     assert not prm.mare_entra and prm.motivo == "DRENAGEM_ACIMA_DA_RUA"
     assert np.allclose(G.fator(prm, np.array([0.0, 2.0])), 1.0)
 
@@ -51,7 +51,7 @@ def test_sem_drenagem_fator_um(tmp_path):
     g, c = tmp_path / "g.json", tmp_path / "c.json"
     g.write_text(json.dumps({"pontos": {"X": {"rua_mdt_m": 7.679, "soleira_mdt_m": None, "motivo": "SEM_DRENAGEM"}}}))
     c.write_text(json.dumps({"pontos": {"X": {"area_qualquer_via_m2": 5000.0}}}))
-    prm = G.carregar("X", 1000.0, generico_path=g, captacao_path=c)
+    prm = G.carregar("X", 1000.0, generico_path=g, captacao_path=c, com_mare=True)
     assert prm.motivo == "SEM_DRENAGEM" and np.allclose(G.fator(prm, np.array([1.7])), 1.0)
 
 
@@ -64,16 +64,23 @@ def test_step_igual_ponto_step():
 
 
 def test_carregar_area_por_qualquer_via():
-    prm = G.carregar("AV_RECIFE_IBURA", 1146.0)
+    prm = G.carregar("AV_RECIFE_IBURA", 1146.0, com_mare=True)
     assert prm.area_m2 == pytest.approx(10878.94, abs=0.01) and prm.area_fonte == "qualquer_via"
     assert prm.rua_mdt_m == pytest.approx(1.31) and prm.soleira_mdt_m == pytest.approx(0.529) and prm.mare_entra
+
+
+def test_mare_fora_do_nucleo_por_padrao():
+    # emenda 1 do pré-registro: f = 1 no núcleo; a soleira continua registrada para o acréscimo da maré
+    prm = G.carregar("AV_RECIFE_IBURA", 1146.0)
+    assert not prm.mare_entra and prm.motivo == "MARE_FORA_DO_NUCLEO" and prm.soleira_mdt_m == pytest.approx(0.529)
+    assert np.allclose(G.fator(prm, np.array([1.77, 0.0])), 1.0)
 
 
 def test_carregar_sem_via_usa_point_terrain(tmp_path):
     g, c = tmp_path / "g.json", tmp_path / "c.json"
     g.write_text(json.dumps({"pontos": {"X": {"rua_mdt_m": 41.61, "soleira_mdt_m": 37.23, "motivo": None}}}))
     c.write_text(json.dumps({"pontos": {"X": {"area_qualquer_via_m2": None, "motivo": "nenhum pixel de via a 20 m"}}}))
-    prm = G.carregar("X", 3088.0, generico_path=g, captacao_path=c)
+    prm = G.carregar("X", 3088.0, generico_path=g, captacao_path=c, com_mare=True)
     assert prm.area_m2 == 3088.0 and prm.area_fonte == "point_terrain"
     assert prm.motivo_area == "nenhum pixel de via a 20 m"
     assert not prm.mare_entra and prm.motivo == "DRENAGEM_ACIMA_DA_PREAMAR"

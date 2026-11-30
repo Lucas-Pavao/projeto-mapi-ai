@@ -179,11 +179,14 @@ def _params(prm: G.ParamsGenerico) -> dict:
     return {k: getattr(prm, k) for k in prm.__dataclass_fields__}
 
 
-def etapa1(slug: str = CALIBRACAO) -> dict:
+def etapa1(slug: str = CALIBRACAO, com_mare: bool | None = None) -> dict:
+    """Sem com_mare, segue G.MARE_NO_NUCLEO (emenda 1: sem maré) e grava etapa1_emenda1.json; a primeira rodada, com maré,
+    fica em etapa1.json."""
+    com_mare = G.MARE_NO_NUCLEO if com_mare is None else com_mare
     cat = json.loads(CONF.CATALOGO.read_text())
     ds, terr, pred, pk = _carrega()
     pt = CF.Ponto(slug, terr[slug], ds, ds.index[ds.slug == slug], pred, pk)
-    prm = G.carregar(slug, float(terr[slug]["area_m2"]))
+    prm = G.carregar(slug, float(terr[slug]["area_m2"]), com_mare=com_mare)
     forte = CF.dias_forte_por_ano(pt.serie)
     com0, sem0 = dias_catalogo(cat, slug)
     linhas = []
@@ -202,11 +205,13 @@ def etapa1(slug: str = CALIBRACAO) -> dict:
               f"{p['falsos']}/{p['n_sem']})", flush=True)
     escolhido = escolhe_i_eq(linhas, forte)
     res = {"metodo": __doc__.strip(), "pre_registro": "projeto-mapi-api/docs/PRE-REGISTRO-BALDE-GENERICO.md, seção 4",
-           "slug": slug, "params": _params(prm), "anos_calculados": pt.anos, "dias_FORTE_ano": forte,
+           "emenda": None if com_mare else "emenda 1: maré fora do núcleo", "slug": slug, "params": _params(prm),
+           "anos_calculados": pt.anos, "dias_FORTE_ano": forte,
            "dias_catalogo": {"com": len(com0), "sem": len(sem0)}, "grade": linhas, "i_eq_escolhido": escolhido,
            "hashes": _hashes([slug])}
     OUT.mkdir(parents=True, exist_ok=True)
-    (OUT / "etapa1.json").write_text(json.dumps(res, indent=1, ensure_ascii=False, default=str))
+    (OUT / ("etapa1.json" if com_mare else "etapa1_emenda1.json")).write_text(json.dumps(res, indent=1, ensure_ascii=False,
+                                                                                     default=str))
     print("FORTE/ano", round(forte, 2), "-> i_eq escolhido:", escolhido, flush=True)
     return res
 
@@ -227,7 +232,7 @@ def diagnostico1(slug: str = CALIBRACAO, grade=G.GRADE_I_EQ) -> dict:
     import dataclasses
     ds, terr, pred, pk = _carrega()
     pt = CF.Ponto(slug, terr[slug], ds, ds.index[ds.slug == slug], pred, pk)
-    prm = G.carregar(slug, float(terr[slug]["area_m2"]))
+    prm = G.carregar(slug, float(terr[slug]["area_m2"]), com_mare=True)
     sem_mare = dataclasses.replace(prm, mare_entra=False, motivo="DIAGNOSTICO_SEM_MARE")
     linhas = []
     for i in grade:
