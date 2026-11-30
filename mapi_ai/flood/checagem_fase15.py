@@ -34,6 +34,7 @@ OUT = RC.ROOT / "reports" / "fase15"
 SERIES = {"MAXIMO": RE.SERIES, "MAIS_PROXIMA": RC.ROOT / "data" / "chuva_ponto" / "MAIS_PROXIMA",
           "IDW": RC.ROOT / "data" / "chuva_ponto" / "IDW"}
 SLUG = "AV_RECIFE_IBURA"
+PONTOS = ("AV_RECIFE_IBURA", "CIN_UFPE", "AGAMENON_DERBY", "JABOATAO_CENTRO", "MASCARENHAS_IMBIRIBEIRA")
 C_EF_M3S = (0.0837, 0.3346, 0.896)        # faixa das 3 bocas (capacidade_efetiva.json) e teto do cano de 0,6 m
 PASSOS_6H = 36
 REGRAS = {"A (hoje)": "A", "A+B": "AB", "A+D": "AD"}   # com canal, a saída do ponto segue o nível do canal (B não muda nada)
@@ -75,6 +76,14 @@ def dias_por_ano(alerta, lam, idx) -> np.ndarray:
     return np.array(out)
 
 
+def resumo_serie(s: pd.Series, dia: str = "2023-02-06") -> dict:
+    """Total por ano, dias de chuva forte por ano (CF.dias_forte_por_ano) e o total de um dia de Recife."""
+    anos = float(s.notna().sum() / (144 * 365.25))
+    d = pd.DatetimeIndex(s.index).tz_convert(CF.TZ).date
+    return {"anos_com_dado": anos, "total_mm_ano": float(s.sum() / anos) if anos else float("nan"),
+            "dias_FORTE_ano": CF.dias_forte_por_ano(s), "dia_mm": float(s[d == pd.Timestamp(dia).date()].sum())}
+
+
 def le_serie(slug: str, metodo: str) -> pd.Series:
     s = pd.read_csv(SERIES[metodo] / f"serie10min_{slug}.csv.gz", parse_dates=["slot_end_utc"]).set_index("slot_end_utc")
     return s.mm.astype(float)
@@ -97,7 +106,12 @@ def _roda(cfg, mm, mare, idx) -> list:
 
 
 def run() -> dict:
-    res = {"metodo": __doc__.strip(), "c_ef_m3s": C_EF_M3S, "series": {}, "choques_MAIS_PROXIMA": {}, "delta_MAIS_PROXIMA": {}}
+    res = {"metodo": __doc__.strip(), "c_ef_m3s": C_EF_M3S, "series": {}, "choques_MAIS_PROXIMA": {}, "delta_MAIS_PROXIMA": {},
+           "resumo_5_pontos": {}}
+    for metodo, pasta in SERIES.items():
+        for slug in PONTOS:
+            if (pasta / f"serie10min_{slug}.csv.gz").exists():
+                res["resumo_5_pontos"].setdefault(slug, {})[metodo] = {k: round(v, 2) for k, v in resumo_serie(le_serie(slug, metodo)).items()}
     base = {}
     for metodo, pasta in SERIES.items():
         if not (pasta / f"serie10min_{SLUG}.csv.gz").exists():
@@ -108,10 +122,9 @@ def run() -> dict:
         mare = np.asarray(mare_nr, float) - F5.DELTA
         mm = s.to_numpy()
         base[metodo] = (mm, mare, idx)
-        r = {"dias_FORTE_ano": round(CF.dias_forte_por_ano(s), 2), "anos_com_dado": round(float(s.notna().sum() / (144 * 365.25)), 2),
-             "total_mm_ano": round(float(s.sum() / (s.notna().sum() / (144 * 365.25))), 1),
-             "dia_2023_02_06_mm": round(float(s[(idx.tz_convert(CF.TZ).date == pd.Timestamp("2023-02-06").date())].sum()), 1),
-             "dias_ALERTA_ano": {}}
+        rs = resumo_serie(s)
+        r = {"dias_FORTE_ano": round(rs["dias_FORTE_ano"], 2), "anos_com_dado": round(rs["anos_com_dado"], 2),
+             "total_mm_ano": round(rs["total_mm_ano"], 1), "dia_2023_02_06_mm": round(rs["dia_mm"], 1), "dias_ALERTA_ano": {}}
         for nome, regras in REGRAS.items():
             r["dias_ALERTA_ano"][nome] = _roda(_config(regras), mm, mare, idx)
             print(metodo, nome, "FORTE", r["dias_FORTE_ano"], "ALERTA/ano por C_ef", r["dias_ALERTA_ano"][nome], flush=True)

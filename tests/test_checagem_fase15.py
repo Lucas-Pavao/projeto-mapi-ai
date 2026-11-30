@@ -57,3 +57,14 @@ def test_dias_por_ano_conta_so_passos_calculados():
     lam = np.zeros((len(idx), 1)); lam[144:, 0] = np.nan          # segundo dia sem dado
     a = np.zeros((len(idx), 1), bool); a[10, 0] = True
     assert CK.dias_por_ano(a, lam, idx)[0] == pytest.approx(1 / (144 / (144 * 365.25)))
+
+
+def test_resumo_serie():
+    idx = pd.date_range("2023-02-05 03:10", periods=2 * 144, freq="10min", tz="UTC")   # 05/02 e 06/02 de Recife
+    s = pd.Series(0.0, index=idx)
+    s.iloc[150:156] = 5.0                                                              # 30 mm em 1 h no dia 06/02
+    r = CK.resumo_serie(s, dia="2023-02-06")
+    anos = 2 * 144 / (144 * 365.25)
+    assert r["total_mm_ano"] == pytest.approx(30 / anos, rel=1e-3)
+    assert r["dias_FORTE_ano"] == pytest.approx(1 / anos, rel=1e-3)
+    assert r["dia_mm"] == pytest.approx(30.0)
