@@ -82,3 +82,29 @@ def test_cappi_de_12_e_13_so_tem_cores_da_legenda():
         cores = {tuple(c) for c in np.unique(a[a[..., 3] > 0][:, :3], axis=0)}
         estranhas |= {c for c in cores if LG.classe(c) is None and c != (200, 200, 200)}
     assert estranhas == set()
+
+
+def test_legenda_tem_15_classes_e_as_duas_do_topo_nao_observadas():
+    assert len(LG.CORES) == 15 and len(LG.LIMITES) == 15
+    assert sorted(lo for lo, _ in LG.CORES.values()) == list(LG.LIMITES)
+    assert LG.classe((255, 0, 255)) == (365.0, 1000.0) and (255, 0, 255) in LG.NAO_OBSERVADAS
+    assert LG.valor((255, 255, 0)) == 25.0 and LG.valor((200, 200, 200)) is None
+
+
+# 13/11 12h05 UTC: o extrato não traz contagem por imagem; esta foi contada em 30/11 com a legenda v2 e fica fixa
+SHA_CONHECIDA = "97f41d3028755c189d6cb3785b9215a2a4cef278d5b749fa54a98c8e6f586979"
+CONTAGEM_CONHECIDA = {0.0: 475, 0.5: 194, 1.0: 87, 1.5: 38, 2.0: 26, 3.0: 5, 5.0: 5, 8.0: 2, None: 5124}
+IMG_CONHECIDA = CA.RADAR_DIR / "2026/11/13/202611131205.cappi1km_trans.png"
+
+
+@pytest.mark.skipif(not IMG_CONHECIDA.exists(), reason="arquivo do radar ausente")
+def test_imagem_conhecida_contagem_por_classe():
+    import hashlib
+    raw = IMG_CONHECIDA.read_bytes()
+    a = np.asarray(Image.open(IMG_CONHECIDA).convert("RGBA"))
+    u, n = np.unique(a[a[..., 3] > 0][:, :3], axis=0, return_counts=True)
+    cont = {}
+    for c, k in zip(map(tuple, u), n):
+        cont[LG.valor(c)] = cont.get(LG.valor(c), 0) + int(k)
+    assert hashlib.sha256(raw).hexdigest() == SHA_CONHECIDA
+    assert cont == CONTAGEM_CONHECIDA
