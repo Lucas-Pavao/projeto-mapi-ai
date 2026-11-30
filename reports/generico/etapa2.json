@@ -1,0 +1,3693 @@
+{
+ "metodo": "Onda 16, Fase 14: avaliação do balde genérico (projeto-mapi-api/docs/PRE-REGISTRO-BALDE-GENERICO.md, seções 4 a 6).\n\n- Etapa 1: em Ibura, para cada i_eq da grade, os dias por ano de ALERTA e de ALERTA ou ATENÇÃO na reconstrução e o Peirce por\n  dia nos dias do catálogo do ADR 0034. Escolhe o i_eq de maior Peirce entre os que cumprem ALERTA <= FORTE e ALERTA ou\n  ATENÇÃO <= 2 × FORTE (empate: o maior). Nenhum cumpre: None, e a etapa para.\n- Etapa 2: o mesmo i_eq nos 5 pontos, contra o modelo de hoje (regras no ar desde 29/11) e a regra só de chuva, nos dias em\n  que os três têm nível; Peirce por ponto e somado, com IC 95% por bootstrap de dias do catálogo (separado por tipo,\n  B = 2000, semente 20261130), e o critério da seção 6.\n\nUso: python -m mapi_ai.flood.avaliacao_generico etapa1 | diagnostico1 | etapa2 --i-eq N",
+ "pre_registro": "projeto-mapi-api/docs/PRE-REGISTRO-BALDE-GENERICO.md, seções 5 e 6",
+ "i_eq": 130,
+ "bootstrap": {
+  "n": 2000,
+  "semente": 20261130
+ },
+ "pontos": {
+  "AV_RECIFE_IBURA": {
+   "params": {
+    "slug": "AV_RECIFE_IBURA",
+    "area_m2": 10878.936263826394,
+    "area_fonte": "qualquer_via",
+    "motivo_area": null,
+    "rua_mdt_m": 1.31,
+    "soleira_mdt_m": 0.529,
+    "mare_entra": false,
+    "motivo": "MARE_FORA_DO_NUCLEO"
+   },
+   "anos_calculados": 4.698151950718686,
+   "dias_FORTE_ano": 12.731096698838138,
+   "generico": {
+    "dias_ALERTA_ano": 0.0,
+    "dias_ALERTA_ou_ATENCAO_ano": 12.132430069930068,
+    "horas_ALERTA": 0.0,
+    "horas_ATENCAO": 63.166666666666664
+   },
+   "hoje": {
+    "dias_ALERTA_ano": 0.0,
+    "dias_ALERTA_ou_ATENCAO_ano": 193.90603146853147,
+    "horas_ALERTA": 0.0,
+    "horas_ATENCAO": 5491.666666666667
+   },
+   "regras_hoje": [
+    "A",
+    "C"
+   ],
+   "catalogo": {
+    "generico": {
+     "pod": 0.0,
+     "pofd": 0.0,
+     "peirce": 0.0,
+     "acertos": 0,
+     "falsos": 0,
+     "n_com": 12,
+     "n_sem": 71,
+     "ic95": [
+      0.0,
+      0.0
+     ]
+    },
+    "hoje": {
+     "pod": 0.0,
+     "pofd": 0.0,
+     "peirce": 0.0,
+     "acertos": 0,
+     "falsos": 0,
+     "n_com": 12,
+     "n_sem": 71,
+     "ic95": [
+      0.0,
+      0.0
+     ]
+    },
+    "so_chuva": {
+     "pod": 0.5833333333333334,
+     "pofd": 0.14084507042253522,
+     "peirce": 0.4424882629107981,
+     "acertos": 7,
+     "falsos": 10,
+     "n_com": 12,
+     "n_sem": 71,
+     "ic95": [
+      0.13732394366197181,
+      0.7347417840375587
+     ]
+    }
+   }
+  },
+  "CIN_UFPE": {
+   "params": {
+    "slug": "CIN_UFPE",
+    "area_m2": 82482.51676157665,
+    "area_fonte": "qualquer_via",
+    "motivo_area": null,
+    "rua_mdt_m": 7.679,
+    "soleira_mdt_m": null,
+    "mare_entra": false,
+    "motivo": "MARE_FORA_DO_NUCLEO"
+   },
+   "anos_calculados": 4.857061373488478,
+   "dias_FORTE_ano": 16.91502291882301,
+   "generico": {
+    "dias_ALERTA_ano": 0.0,
+    "dias_ALERTA_ou_ATENCAO_ano": 15.029663903046245,
+    "horas_ALERTA": 0.0,
+    "horas_ATENCAO": 69.33333333333333
+   },
+   "hoje": {
+    "dias_ALERTA_ano": 0.0,
+    "dias_ALERTA_ou_ATENCAO_ano": 43.647791060901426,
+    "horas_ALERTA": 0.0,
+    "horas_ATENCAO": 353.3333333333333
+   },
+   "regras_hoje": [
+    "A",
+    "C"
+   ],
+   "catalogo": {
+    "generico": {
+     "pod": 0.0,
+     "pofd": 0.0,
+     "peirce": 0.0,
+     "acertos": 0,
+     "falsos": 0,
+     "n_com": 6,
+     "n_sem": 67,
+     "ic95": [
+      0.0,
+      0.0
+     ]
+    },
+    "hoje": {
+     "pod": 0.0,
+     "pofd": 0.0,
+     "peirce": 0.0,
+     "acertos": 0,
+     "falsos": 0,
+     "n_com": 6,
+     "n_sem": 67,
+     "ic95": [
+      0.0,
+      0.0
+     ]
+    },
+    "so_chuva": {
+     "pod": 0.5,
+     "pofd": 0.29850746268656714,
+     "peirce": 0.20149253731343286,
+     "acertos": 3,
+     "falsos": 20,
+     "n_com": 6,
+     "n_sem": 67,
+     "ic95": [
+      -0.19154228855721392,
+      0.609452736318408
+     ]
+    }
+   }
+  },
+  "AGAMENON_DERBY": {
+   "params": {
+    "slug": "AGAMENON_DERBY",
+    "area_m2": 2720.984058633295,
+    "area_fonte": "qualquer_via",
+    "motivo_area": null,
+    "rua_mdt_m": 2.43,
+    "soleira_mdt_m": 1.444,
+    "mare_entra": false,
+    "motivo": "MARE_FORA_DO_NUCLEO"
+   },
+   "anos_calculados": 5.063845159327705,
+   "dias_FORTE_ano": 17.082295626499356,
+   "generico": {
+    "dias_ALERTA_ano": 0.0,
+    "dias_ALERTA_ou_ATENCAO_ano": 0.0,
+    "horas_ALERTA": 0.0,
+    "horas_ATENCAO": 0.0
+   },
+   "hoje": {
+    "dias_ALERTA_ano": 9.676441213796004,
+    "dias_ALERTA_ou_ATENCAO_ano": 21.52514474089315,
+    "horas_ALERTA": 235.83333333333334,
+    "horas_ATENCAO": 152.5
+   },
+   "regras_hoje": [
+    "A",
+    "B",
+    "C",
+    "D"
+   ],
+   "catalogo": {
+    "generico": {
+     "pod": 0.0,
+     "pofd": 0.0,
+     "peirce": 0.0,
+     "acertos": 0,
+     "falsos": 0,
+     "n_com": 10,
+     "n_sem": 74,
+     "ic95": [
+      0.0,
+      0.0
+     ]
+    },
+    "hoje": {
+     "pod": 0.4,
+     "pofd": 0.08108108108108109,
+     "peirce": 0.31891891891891894,
+     "acertos": 4,
+     "falsos": 6,
+     "n_com": 10,
+     "n_sem": 74,
+     "ic95": [
+      0.01891891891891892,
+      0.6324324324324324
+     ]
+    },
+    "so_chuva": {
+     "pod": 0.4,
+     "pofd": 0.25675675675675674,
+     "peirce": 0.14324324324324328,
+     "acertos": 4,
+     "falsos": 19,
+     "n_com": 10,
+     "n_sem": 74,
+     "ic95": [
+      -0.15695945945945944,
+      0.47027027027027024
+     ]
+    }
+   }
+  },
+  "JABOATAO_CENTRO": {
+   "params": {
+    "slug": "JABOATAO_CENTRO",
+    "area_m2": 3088.0,
+    "area_fonte": "point_terrain",
+    "motivo_area": "nenhum pixel de via a 20 m",
+    "rua_mdt_m": 41.61,
+    "soleira_mdt_m": 37.23,
+    "mare_entra": false,
+    "motivo": "MARE_FORA_DO_NUCLEO"
+   },
+   "anos_calculados": 4.9472583466423306,
+   "dias_FORTE_ano": 11.837728943135026,
+   "generico": {
+    "dias_ALERTA_ano": 0.0,
+    "dias_ALERTA_ou_ATENCAO_ano": 0.0,
+    "horas_ALERTA": 0.0,
+    "horas_ATENCAO": 0.0
+   },
+   "hoje": {
+    "dias_ALERTA_ano": 0.0,
+    "dias_ALERTA_ou_ATENCAO_ano": 0.20213215682958885,
+    "horas_ALERTA": 0.0,
+    "horas_ATENCAO": 0.5
+   },
+   "regras_hoje": [
+    "C"
+   ],
+   "catalogo": {
+    "generico": {
+     "pod": null,
+     "pofd": 0.0,
+     "peirce": null,
+     "acertos": 0,
+     "falsos": 0,
+     "n_com": 0,
+     "n_sem": 72,
+     "ic95": [
+      null,
+      null
+     ]
+    },
+    "hoje": {
+     "pod": null,
+     "pofd": 0.0,
+     "peirce": null,
+     "acertos": 0,
+     "falsos": 0,
+     "n_com": 0,
+     "n_sem": 72,
+     "ic95": [
+      null,
+      null
+     ]
+    },
+    "so_chuva": {
+     "pod": null,
+     "pofd": 0.18055555555555555,
+     "peirce": null,
+     "acertos": 0,
+     "falsos": 13,
+     "n_com": 0,
+     "n_sem": 72,
+     "ic95": [
+      null,
+      null
+     ]
+    }
+   }
+  },
+  "MASCARENHAS_IMBIRIBEIRA": {
+   "params": {
+    "slug": "MASCARENHAS_IMBIRIBEIRA",
+    "area_m2": 40158.76472276902,
+    "area_fonte": "qualquer_via",
+    "motivo_area": null,
+    "rua_mdt_m": 2.18,
+    "soleira_mdt_m": 1.415,
+    "mare_entra": false,
+    "motivo": "MARE_FORA_DO_NUCLEO"
+   },
+   "anos_calculados": 4.791790250209141,
+   "dias_FORTE_ano": 11.249192223962114,
+   "generico": {
+    "dias_ALERTA_ano": 0.0,
+    "dias_ALERTA_ou_ATENCAO_ano": 3.7564248558697613,
+    "horas_ALERTA": 0.0,
+    "horas_ATENCAO": 12.333333333333334
+   },
+   "hoje": {
+    "dias_ALERTA_ano": 21.703788056136396,
+    "dias_ALERTA_ou_ATENCAO_ano": 217.66395137067562,
+    "horas_ALERTA": 108.0,
+    "horas_ATENCAO": 7211.0
+   },
+   "regras_hoje": [
+    "B"
+   ],
+   "catalogo": {
+    "generico": {
+     "pod": 0.0,
+     "pofd": 0.0,
+     "peirce": 0.0,
+     "acertos": 0,
+     "falsos": 0,
+     "n_com": 12,
+     "n_sem": 76,
+     "ic95": [
+      0.0,
+      0.0
+     ]
+    },
+    "hoje": {
+     "pod": 0.5,
+     "pofd": 0.3026315789473684,
+     "peirce": 0.19736842105263158,
+     "acertos": 6,
+     "falsos": 23,
+     "n_com": 12,
+     "n_sem": 76,
+     "ic95": [
+      -0.10526315789473684,
+      0.5
+     ]
+    },
+    "so_chuva": {
+     "pod": 0.5,
+     "pofd": 0.17105263157894737,
+     "peirce": 0.32894736842105265,
+     "acertos": 6,
+     "falsos": 13,
+     "n_com": 12,
+     "n_sem": 76,
+     "ic95": [
+      0.03947368421052633,
+      0.6228070175438597
+     ]
+    }
+   }
+  }
+ },
+ "somado": {
+  "5_pontos": {
+   "generico": {
+    "pod": 0.0,
+    "pofd": 0.0,
+    "peirce": 0.0,
+    "acertos": 0,
+    "falsos": 0,
+    "n_com": 40,
+    "n_sem": 360,
+    "ic95": [
+     0.0,
+     0.0
+    ]
+   },
+   "hoje": {
+    "pod": 0.25,
+    "pofd": 0.08055555555555556,
+    "peirce": 0.16944444444444445,
+    "acertos": 10,
+    "falsos": 29,
+    "n_com": 40,
+    "n_sem": 360,
+    "ic95": [
+     0.02082032894581718,
+     0.3315517670223813
+    ]
+   },
+   "so_chuva": {
+    "pod": 0.5,
+    "pofd": 0.20833333333333334,
+    "peirce": 0.29166666666666663,
+    "acertos": 20,
+    "falsos": 75,
+    "n_com": 40,
+    "n_sem": 360,
+    "ic95": [
+     0.026039237655695716,
+     0.5534154255175657
+    ]
+   }
+  },
+  "4_transferidos": {
+   "generico": {
+    "pod": 0.0,
+    "pofd": 0.0,
+    "peirce": 0.0,
+    "acertos": 0,
+    "falsos": 0,
+    "n_com": 28,
+    "n_sem": 289,
+    "ic95": [
+     0.0,
+     0.0
+    ]
+   },
+   "hoje": {
+    "pod": 0.35714285714285715,
+    "pofd": 0.10034602076124567,
+    "peirce": 0.2567968363816115,
+    "acertos": 10,
+    "falsos": 29,
+    "n_com": 28,
+    "n_sem": 289,
+    "ic95": [
+     0.03673190042362068,
+     0.4950484648369093
+    ]
+   },
+   "so_chuva": {
+    "pod": 0.4642857142857143,
+    "pofd": 0.22491349480968859,
+    "peirce": 0.23937221947602572,
+    "acertos": 13,
+    "falsos": 65,
+    "n_com": 28,
+    "n_sem": 289,
+    "ic95": [
+     -0.02135882442864787,
+     0.5110236075085519
+    ]
+   }
+  }
+ },
+ "ic95_diferencas": {
+  "5_pontos": {
+   "generico_menos_hoje": [
+    -0.33155176702238154,
+    -0.020820328945817236
+   ],
+   "generico_menos_so_chuva": [
+    -0.5534154255175658,
+    -0.026039237655696677
+   ]
+  },
+  "4_transferidos": {
+   "generico_menos_hoje": [
+    -0.4950484648369094,
+    -0.03673190042362077
+   ],
+   "generico_menos_so_chuva": [
+    -0.5110236075085526,
+    0.021358824428647814
+   ]
+  }
+ },
+ "criterio": {
+  "1_generico_ge_hoje": false,
+  "2_generico_gt_so_chuva": false,
+  "3_alerta_le_forte_em_4_de_5": true,
+  "pontos_alerta_le_forte": 5,
+  "passa": false
+ },
+ "linhas": [
+  {
+   "tipo": "COM_RELATO",
+   "dia": "2023-02-06",
+   "slug": "AV_RECIFE_IBURA",
+   "generico": "ATENCAO",
+   "hoje": "ATENCAO",
+   "so_chuva": "ALERTA"
+  },
+  {
+   "tipo": "COM_RELATO",
+   "dia": "2023-05-24",
+   "slug": "AV_RECIFE_IBURA",
+   "generico": "ATENCAO",
+   "hoje": "ATENCAO",
+   "so_chuva": "ALERTA"
+  },
+  {
+   "tipo": "COM_RELATO",
+   "dia": "2023-06-14",
+   "slug": "AV_RECIFE_IBURA",
+   "generico": "SEM_ALERTA",
+   "hoje": "ATENCAO",
+   "so_chuva": "SEM_ALERTA"
+  },
+  {
+   "tipo": "COM_RELATO",
+   "dia": "2023-06-27",
+   "slug": "AV_RECIFE_IBURA",
+   "generico": "SEM_ALERTA",
+   "hoje": "ATENCAO",
+   "so_chuva": "SEM_ALERTA"
+  },
+  {
+   "tipo": "COM_RELATO",
+   "dia": "2023-06-30",
+   "slug": "AV_RECIFE_IBURA",
+   "generico": "SEM_ALERTA",
+   "hoje": "ATENCAO",
+   "so_chuva": "ALERTA"
+  },
+  {
+   "tipo": "COM_RELATO",
+   "dia": "2024-02-16",
+   "slug": "AV_RECIFE_IBURA",
+   "generico": "ATENCAO",
+   "hoje": "ATENCAO",
+   "so_chuva": "ALERTA"
+  },
+  {
+   "tipo": "COM_RELATO",
+   "dia": "2024-02-27",
+   "slug": "AV_RECIFE_IBURA",
+   "generico": "ATENCAO",
+   "hoje": "ATENCAO",
+   "so_chuva": "ALERTA"
+  },
+  {
+   "tipo": "COM_RELATO",
+   "dia": "2024-04-04",
+   "slug": "AV_RECIFE_IBURA",
+   "generico": "ATENCAO",
+   "hoje": "ATENCAO",
+   "so_chuva": "ALERTA"
+  },
+  {
+   "tipo": "COM_RELATO",
+   "dia": "2024-05-07",
+   "slug": "AV_RECIFE_IBURA",
+   "generico": "SEM_ALERTA",
+   "hoje": "ATENCAO",
+   "so_chuva": "SEM_ALERTA"
+  },
+  {
+   "tipo": "COM_RELATO",
+   "dia": "2024-05-28",
+   "slug": "AV_RECIFE_IBURA",
+   "generico": "SEM_ALERTA",
+   "hoje": "ATENCAO",
+   "so_chuva": "SEM_ALERTA"
+  },
+  {
+   "tipo": "COM_RELATO",
+   "dia": "2024-06-15",
+   "slug": "AV_RECIFE_IBURA",
+   "generico": "SEM_ALERTA",
+   "hoje": "ATENCAO",
+   "so_chuva": "SEM_ALERTA"
+  },
+  {
+   "tipo": "COM_RELATO",
+   "dia": "2024-06-25",
+   "slug": "AV_RECIFE_IBURA",
+   "generico": "SEM_ALERTA",
+   "hoje": "ATENCAO",
+   "so_chuva": "ALERTA"
+  },
+  {
+   "tipo": "SEM_RELATO",
+   "dia": "2023-04-08",
+   "slug": "AV_RECIFE_IBURA",
+   "generico": "SEM_ALERTA",
+   "hoje": "ATENCAO",
+   "so_chuva": "SEM_ALERTA"
+  },
+  {
+   "tipo": "SEM_RELATO",
+   "dia": "2022-07-02",
+   "slug": "AV_RECIFE_IBURA",
+   "generico": "SEM_ALERTA",
+   "hoje": "ATENCAO",
+   "so_chuva": "SEM_ALERTA"
+  },
+  {
+   "tipo": "SEM_RELATO",
+   "dia": "2024-06-03",
+   "slug": "AV_RECIFE_IBURA",
+   "generico": "SEM_ALERTA",
+   "hoje": "ATENCAO",
+   "so_chuva": "SEM_ALERTA"
+  },
+  {
+   "tipo": "SEM_RELATO",
+   "dia": "2023-08-20",
+   "slug": "AV_RECIFE_IBURA",
+   "generico": "SEM_ALERTA",
+   "hoje": "ATENCAO",
+   "so_chuva": "SEM_ALERTA"
+  },
+  {
+   "tipo": "SEM_RELATO",
+   "dia": "2023-06-23",
+   "slug": "AV_RECIFE_IBURA",
+   "generico": "SEM_ALERTA",
+   "hoje": "ATENCAO",
+   "so_chuva": "SEM_ALERTA"
+  },
+  {
+   "tipo": "SEM_RELATO",
+   "dia": "2022-09-05",
+   "slug": "AV_RECIFE_IBURA",
+   "generico": "SEM_ALERTA",
+   "hoje": "ATENCAO",
+   "so_chuva": "SEM_ALERTA"
+  },
+  {
+   "tipo": "SEM_RELATO",
+   "dia": "2024-01-10",
+   "slug": "AV_RECIFE_IBURA",
+   "generico": "SEM_ALERTA",
+   "hoje": "ATENCAO",
+   "so_chuva": "SEM_ALERTA"
+  },
+  {
+   "tipo": "SEM_RELATO",
+   "dia": "2025-04-24",
+   "slug": "AV_RECIFE_IBURA",
+   "generico": "SEM_ALERTA",
+   "hoje": "ATENCAO",
+   "so_chuva": "SEM_ALERTA"
+  },
+  {
+   "tipo": "SEM_RELATO",
+   "dia": "2022-01-15",
+   "slug": "AV_RECIFE_IBURA",
+   "generico": "SEM_ALERTA",
+   "hoje": "ATENCAO",
+   "so_chuva": "SEM_ALERTA"
+  },
+  {
+   "tipo": "SEM_RELATO",
+   "dia": "2025-06-17",
+   "slug": "AV_RECIFE_IBURA",
+   "generico": "SEM_ALERTA",
+   "hoje": "ATENCAO",
+   "so_chuva": "SEM_ALERTA"
+  },
+  {
+   "tipo": "SEM_RELATO",
+   "dia": "2022-08-27",
+   "slug": "AV_RECIFE_IBURA",
+   "generico": "SEM_ALERTA",
+   "hoje": "ATENCAO",
+   "so_chuva": "SEM_ALERTA"
+  },
+  {
+   "tipo": "SEM_RELATO",
+   "dia": "2023-06-29",
+   "slug": "AV_RECIFE_IBURA",
+   "generico": "SEM_ALERTA",
+   "hoje": "ATENCAO",
+   "so_chuva": "SEM_ALERTA"
+  },
+  {
+   "tipo": "SEM_RELATO",
+   "dia": "2025-05-20",
+   "slug": "AV_RECIFE_IBURA",
+   "generico": "SEM_ALERTA",
+   "hoje": "ATENCAO",
+   "so_chuva": "SEM_ALERTA"
+  },
+  {
+   "tipo": "SEM_RELATO",
+   "dia": "2022-02-17",
+   "slug": "AV_RECIFE_IBURA",
+   "generico": "SEM_ALERTA",
+   "hoje": "ATENCAO",
+   "so_chuva": "SEM_ALERTA"
+  },
+  {
+   "tipo": "SEM_RELATO",
+   "dia": "2026-05-26",
+   "slug": "AV_RECIFE_IBURA",
+   "generico": "SEM_ALERTA",
+   "hoje": "ATENCAO",
+   "so_chuva": "SEM_ALERTA"
+  },
+  {
+   "tipo": "SEM_RELATO",
+   "dia": "2022-05-30",
+   "slug": "AV_RECIFE_IBURA",
+   "generico": "ATENCAO",
+   "hoje": "ATENCAO",
+   "so_chuva": "SEM_ALERTA"
+  },
+  {
+   "tipo": "SEM_RELATO",
+   "dia": "2023-04-27",
+   "slug": "AV_RECIFE_IBURA",
+   "generico": "SEM_ALERTA",
+   "hoje": "ATENCAO",
+   "so_chuva": "SEM_ALERTA"
+  },
+  {
+   "tipo": "SEM_RELATO",
+   "dia": "2026-06-07",
+   "slug": "AV_RECIFE_IBURA",
+   "generico": "SEM_ALERTA",
+   "hoje": "ATENCAO",
+   "so_chuva": "SEM_ALERTA"
+  },
+  {
+   "tipo": "SEM_RELATO",
+   "dia": "2022-05-03",
+   "slug": "AV_RECIFE_IBURA",
+   "generico": "ATENCAO",
+   "hoje": "ATENCAO",
+   "so_chuva": "SEM_ALERTA"
+  },
+  {
+   "tipo": "SEM_RELATO",
+   "dia": "2022-05-26",
+   "slug": "AV_RECIFE_IBURA",
+   "generico": "SEM_ALERTA",
+   "hoje": "ATENCAO",
+   "so_chuva": "SEM_ALERTA"
+  },
+  {
+   "tipo": "SEM_RELATO",
+   "dia": "2024-06-06",
+   "slug": "AV_RECIFE_IBURA",
+   "generico": "SEM_ALERTA",
+   "hoje": "ATENCAO",
+   "so_chuva": "SEM_ALERTA"
+  },
+  {
+   "tipo": "SEM_RELATO",
+   "dia": "2025-08-30",
+   "slug": "AV_RECIFE_IBURA",
+   "generico": "SEM_ALERTA",
+   "hoje": "ATENCAO",
+   "so_chuva": "SEM_ALERTA"
+  },
+  {
+   "tipo": "SEM_RELATO",
+   "dia": "2023-07-02",
+   "slug": "AV_RECIFE_IBURA",
+   "generico": "SEM_ALERTA",
+   "hoje": "ATENCAO",
+   "so_chuva": "SEM_ALERTA"
+  },
+  {
+   "tipo": "SEM_RELATO",
+   "dia": "2022-05-31",
+   "slug": "AV_RECIFE_IBURA",
+   "generico": "SEM_ALERTA",
+   "hoje": "ATENCAO",
+   "so_chuva": "SEM_ALERTA"
+  },
+  {
+   "tipo": "SEM_RELATO",
+   "dia": "2022-05-20",
+   "slug": "AV_RECIFE_IBURA",
+   "generico": "ATENCAO",
+   "hoje": "ATENCAO",
+   "so_chuva": "ALERTA"
+  },
+  {
+   "tipo": "SEM_RELATO",
+   "dia": "2022-06-20",
+   "slug": "AV_RECIFE_IBURA",
+   "generico": "SEM_ALERTA",
+   "hoje": "ATENCAO",
+   "so_chuva": "SEM_ALERTA"
+  },
+  {
+   "tipo": "SEM_RELATO",
+   "dia": "2025-07-27",
+   "slug": "AV_RECIFE_IBURA",
+   "generico": "SEM_ALERTA",
+   "hoje": "ATENCAO",
+   "so_chuva": "SEM_ALERTA"
+  },
+  {
+   "tipo": "SEM_RELATO",
+   "dia": "2026-06-27",
+   "slug": "AV_RECIFE_IBURA",
+   "generico": "SEM_ALERTA",
+   "hoje": "ATENCAO",
+   "so_chuva": "ALERTA"
+  },
+  {
+   "tipo": "SEM_RELATO",
+   "dia": "2022-05-13",
+   "slug": "AV_RECIFE_IBURA",
+   "generico": "SEM_ALERTA",
+   "hoje": "ATENCAO",
+   "so_chuva": "ALERTA"
+  },
+  {
+   "tipo": "SEM_RELATO",
+   "dia": "2024-02-28",
+   "slug": "AV_RECIFE_IBURA",
+   "generico": "SEM_ALERTA",
+   "hoje": "ATENCAO",
+   "so_chuva": "SEM_ALERTA"
+  },
+  {
+   "tipo": "SEM_RELATO",
+   "dia": "2022-04-17",
+   "slug": "AV_RECIFE_IBURA",
+   "generico": "SEM_ALERTA",
+   "hoje": "ATENCAO",
+   "so_chuva": "SEM_ALERTA"
+  },
+  {
+   "tipo": "SEM_RELATO",
+   "dia": "2022-07-04",
+   "slug": "AV_RECIFE_IBURA",
+   "generico": "SEM_ALERTA",
+   "hoje": "ATENCAO",
+   "so_chuva": "SEM_ALERTA"
+  },
+  {
+   "tipo": "SEM_RELATO",
+   "dia": "2025-05-15",
+   "slug": "AV_RECIFE_IBURA",
+   "generico": "SEM_ALERTA",
+   "hoje": "ATENCAO",
+   "so_chuva": "SEM_ALERTA"
+  },
+  {
+   "tipo": "SEM_RELATO",
+   "dia": "2025-08-31",
+   "slug": "AV_RECIFE_IBURA",
+   "generico": "SEM_ALERTA",
+   "hoje": "ATENCAO",
+   "so_chuva": "SEM_ALERTA"
+  },
+  {
+   "tipo": "SEM_RELATO",
+   "dia": "2023-05-29",
+   "slug": "AV_RECIFE_IBURA",
+   "generico": "SEM_ALERTA",
+   "hoje": "ATENCAO",
+   "so_chuva": "SEM_ALERTA"
+  },
+  {
+   "tipo": "SEM_RELATO",
+   "dia": "2021-12-25",
+   "slug": "AV_RECIFE_IBURA",
+   "generico": "ATENCAO",
+   "hoje": "ATENCAO",
+   "so_chuva": "ALERTA"
+  },
+  {
+   "tipo": "SEM_RELATO",
+   "dia": "2024-05-17",
+   "slug": "AV_RECIFE_IBURA",
+   "generico": "SEM_ALERTA",
+   "hoje": "ATENCAO",
+   "so_chuva": "SEM_ALERTA"
+  },
+  {
+   "tipo": "SEM_RELATO",
+   "dia": "2026-08-04",
+   "slug": "AV_RECIFE_IBURA",
+   "generico": "SEM_ALERTA",
+   "hoje": "ATENCAO",
+   "so_chuva": "SEM_ALERTA"
+  },
+  {
+   "tipo": "SEM_RELATO",
+   "dia": "2022-04-08",
+   "slug": "AV_RECIFE_IBURA",
+   "generico": "SEM_ALERTA",
+   "hoje": "ATENCAO",
+   "so_chuva": "SEM_ALERTA"
+  },
+  {
+   "tipo": "SEM_RELATO",
+   "dia": "2024-04-26",
+   "slug": "AV_RECIFE_IBURA",
+   "generico": "SEM_ALERTA",
+   "hoje": "ATENCAO",
+   "so_chuva": "ALERTA"
+  },
+  {
+   "tipo": "SEM_RELATO",
+   "dia": "2022-01-28",
+   "slug": "AV_RECIFE_IBURA",
+   "generico": "ATENCAO",
+   "hoje": "ATENCAO",
+   "so_chuva": "ALERTA"
+  },
+  {
+   "tipo": "SEM_RELATO",
+   "dia": "2022-01-21",
+   "slug": "AV_RECIFE_IBURA",
+   "generico": "ATENCAO",
+   "hoje": "ATENCAO",
+   "so_chuva": "ALERTA"
+  },
+  {
+   "tipo": "SEM_RELATO",
+   "dia": "2023-03-21",
+   "slug": "AV_RECIFE_IBURA",
+   "generico": "ATENCAO",
+   "hoje": "ATENCAO",
+   "so_chuva": "SEM_ALERTA"
+  },
+  {
+   "tipo": "SEM_RELATO",
+   "dia": "2026-07-23",
+   "slug": "AV_RECIFE_IBURA",
+   "generico": "SEM_ALERTA",
+   "hoje": "ATENCAO",
+   "so_chuva": "SEM_ALERTA"
+  },
+  {
+   "tipo": "SEM_RELATO",
+   "dia": "2022-05-29",
+   "slug": "AV_RECIFE_IBURA",
+   "generico": "SEM_ALERTA",
+   "hoje": "ATENCAO",
+   "so_chuva": "SEM_ALERTA"
+  },
+  {
+   "tipo": "SEM_RELATO",
+   "dia": "2024-05-30",
+   "slug": "AV_RECIFE_IBURA",
+   "generico": "SEM_ALERTA",
+   "hoje": "ATENCAO",
+   "so_chuva": "SEM_ALERTA"
+  },
+  {
+   "tipo": "SEM_RELATO",
+   "dia": "2025-01-30",
+   "slug": "AV_RECIFE_IBURA",
+   "generico": "SEM_ALERTA",
+   "hoje": "SEM_ALERTA",
+   "so_chuva": "SEM_ALERTA"
+  },
+  {
+   "tipo": "SEM_RELATO",
+   "dia": "2026-02-27",
+   "slug": "AV_RECIFE_IBURA",
+   "generico": "SEM_ALERTA",
+   "hoje": "ATENCAO",
+   "so_chuva": "SEM_ALERTA"
+  },
+  {
+   "tipo": "SEM_RELATO",
+   "dia": "2026-05-12",
+   "slug": "AV_RECIFE_IBURA",
+   "generico": "SEM_ALERTA",
+   "hoje": "ATENCAO",
+   "so_chuva": "SEM_ALERTA"
+  },
+  {
+   "tipo": "SEM_RELATO",
+   "dia": "2025-06-19",
+   "slug": "AV_RECIFE_IBURA",
+   "generico": "SEM_ALERTA",
+   "hoje": "ATENCAO",
+   "so_chuva": "SEM_ALERTA"
+  },
+  {
+   "tipo": "SEM_RELATO",
+   "dia": "2024-04-16",
+   "slug": "AV_RECIFE_IBURA",
+   "generico": "SEM_ALERTA",
+   "hoje": "ATENCAO",
+   "so_chuva": "SEM_ALERTA"
+  },
+  {
+   "tipo": "SEM_RELATO",
+   "dia": "2025-10-01",
+   "slug": "AV_RECIFE_IBURA",
+   "generico": "SEM_ALERTA",
+   "hoje": "ATENCAO",
+   "so_chuva": "SEM_ALERTA"
+  },
+  {
+   "tipo": "SEM_RELATO",
+   "dia": "2023-08-18",
+   "slug": "AV_RECIFE_IBURA",
+   "generico": "SEM_ALERTA",
+   "hoje": "ATENCAO",
+   "so_chuva": "SEM_ALERTA"
+  },
+  {
+   "tipo": "SEM_RELATO",
+   "dia": "2021-12-13",
+   "slug": "AV_RECIFE_IBURA",
+   "generico": "SEM_ALERTA",
+   "hoje": "ATENCAO",
+   "so_chuva": "SEM_ALERTA"
+  },
+  {
+   "tipo": "SEM_RELATO",
+   "dia": "2024-01-13",
+   "slug": "AV_RECIFE_IBURA",
+   "generico": "ATENCAO",
+   "hoje": "ATENCAO",
+   "so_chuva": "ALERTA"
+  },
+  {
+   "tipo": "SEM_RELATO",
+   "dia": "2025-01-27",
+   "slug": "AV_RECIFE_IBURA",
+   "generico": "SEM_ALERTA",
+   "hoje": "ATENCAO",
+   "so_chuva": "ALERTA"
+  },
+  {
+   "tipo": "SEM_RELATO",
+   "dia": "2024-06-19",
+   "slug": "AV_RECIFE_IBURA",
+   "generico": "SEM_ALERTA",
+   "hoje": "ATENCAO",
+   "so_chuva": "SEM_ALERTA"
+  },
+  {
+   "tipo": "SEM_RELATO",
+   "dia": "2022-04-29",
+   "slug": "AV_RECIFE_IBURA",
+   "generico": "SEM_ALERTA",
+   "hoje": "ATENCAO",
+   "so_chuva": "SEM_ALERTA"
+  },
+  {
+   "tipo": "SEM_RELATO",
+   "dia": "2024-04-09",
+   "slug": "AV_RECIFE_IBURA",
+   "generico": "ATENCAO",
+   "hoje": "ATENCAO",
+   "so_chuva": "SEM_ALERTA"
+  },
+  {
+   "tipo": "SEM_RELATO",
+   "dia": "2023-03-30",
+   "slug": "AV_RECIFE_IBURA",
+   "generico": "SEM_ALERTA",
+   "hoje": "ATENCAO",
+   "so_chuva": "ALERTA"
+  },
+  {
+   "tipo": "SEM_RELATO",
+   "dia": "2022-06-04",
+   "slug": "AV_RECIFE_IBURA",
+   "generico": "SEM_ALERTA",
+   "hoje": "ATENCAO",
+   "so_chuva": "SEM_ALERTA"
+  },
+  {
+   "tipo": "SEM_RELATO",
+   "dia": "2022-01-11",
+   "slug": "AV_RECIFE_IBURA",
+   "generico": "SEM_ALERTA",
+   "hoje": "ATENCAO",
+   "so_chuva": "SEM_ALERTA"
+  },
+  {
+   "tipo": "SEM_RELATO",
+   "dia": "2023-12-21",
+   "slug": "AV_RECIFE_IBURA",
+   "generico": "SEM_ALERTA",
+   "hoje": "ATENCAO",
+   "so_chuva": "SEM_ALERTA"
+  },
+  {
+   "tipo": "SEM_RELATO",
+   "dia": "2024-07-06",
+   "slug": "AV_RECIFE_IBURA",
+   "generico": "SEM_ALERTA",
+   "hoje": "ATENCAO",
+   "so_chuva": "SEM_ALERTA"
+  },
+  {
+   "tipo": "SEM_RELATO",
+   "dia": "2026-08-03",
+   "slug": "AV_RECIFE_IBURA",
+   "generico": "SEM_ALERTA",
+   "hoje": "ATENCAO",
+   "so_chuva": "SEM_ALERTA"
+  },
+  {
+   "tipo": "SEM_RELATO",
+   "dia": "2025-09-30",
+   "slug": "AV_RECIFE_IBURA",
+   "generico": "SEM_ALERTA",
+   "hoje": "ATENCAO",
+   "so_chuva": "SEM_ALERTA"
+  },
+  {
+   "tipo": "SEM_RELATO",
+   "dia": "2022-01-04",
+   "slug": "AV_RECIFE_IBURA",
+   "generico": "SEM_ALERTA",
+   "hoje": "ATENCAO",
+   "so_chuva": "SEM_ALERTA"
+  },
+  {
+   "tipo": "SEM_RELATO",
+   "dia": "2022-06-29",
+   "slug": "AV_RECIFE_IBURA",
+   "generico": "SEM_ALERTA",
+   "hoje": "ATENCAO",
+   "so_chuva": "SEM_ALERTA"
+  },
+  {
+   "tipo": "SEM_RELATO",
+   "dia": "2025-06-29",
+   "slug": "AV_RECIFE_IBURA",
+   "generico": "SEM_ALERTA",
+   "hoje": "ATENCAO",
+   "so_chuva": "SEM_ALERTA"
+  },
+  {
+   "tipo": "SEM_RELATO",
+   "dia": "2022-04-06",
+   "slug": "AV_RECIFE_IBURA",
+   "generico": "SEM_ALERTA",
+   "hoje": "ATENCAO",
+   "so_chuva": "SEM_ALERTA"
+  },
+  {
+   "tipo": "SEM_RELATO",
+   "dia": "2023-04-25",
+   "slug": "AV_RECIFE_IBURA",
+   "generico": "SEM_ALERTA",
+   "hoje": "ATENCAO",
+   "so_chuva": "SEM_ALERTA"
+  },
+  {
+   "tipo": "COM_RELATO",
+   "dia": "2023-02-06",
+   "slug": "CIN_UFPE",
+   "generico": "ATENCAO",
+   "hoje": "ATENCAO",
+   "so_chuva": "ALERTA"
+  },
+  {
+   "tipo": "COM_RELATO",
+   "dia": "2023-06-27",
+   "slug": "CIN_UFPE",
+   "generico": "SEM_ALERTA",
+   "hoje": "SEM_ALERTA",
+   "so_chuva": "SEM_ALERTA"
+  },
+  {
+   "tipo": "COM_RELATO",
+   "dia": "2024-02-27",
+   "slug": "CIN_UFPE",
+   "generico": "ATENCAO",
+   "hoje": "ATENCAO",
+   "so_chuva": "ALERTA"
+  },
+  {
+   "tipo": "COM_RELATO",
+   "dia": "2024-04-04",
+   "slug": "CIN_UFPE",
+   "generico": "ATENCAO",
+   "hoje": "ATENCAO",
+   "so_chuva": "ALERTA"
+  },
+  {
+   "tipo": "COM_RELATO",
+   "dia": "2024-06-15",
+   "slug": "CIN_UFPE",
+   "generico": "SEM_ALERTA",
+   "hoje": "ATENCAO",
+   "so_chuva": "SEM_ALERTA"
+  },
+  {
+   "tipo": "COM_RELATO",
+   "dia": "2024-06-25",
+   "slug": "CIN_UFPE",
+   "generico": "SEM_ALERTA",
+   "hoje": "SEM_ALERTA",
+   "so_chuva": "SEM_ALERTA"
+  },
+  {
+   "tipo": "SEM_RELATO",
+   "dia": "2022-04-20",
+   "slug": "CIN_UFPE",
+   "generico": "ATENCAO",
+   "hoje": "ATENCAO",
+   "so_chuva": "SEM_ALERTA"
+  },
+  {
+   "tipo": "SEM_RELATO",
+   "dia": "2022-07-02",
+   "slug": "CIN_UFPE",
+   "generico": "SEM_ALERTA",
+   "hoje": "SEM_ALERTA",
+   "so_chuva": "SEM_ALERTA"
+  },
+  {
+   "tipo": "SEM_RELATO",
+   "dia": "2024-06-03",
+   "slug": "CIN_UFPE",
+   "generico": "SEM_ALERTA",
+   "hoje": "SEM_ALERTA",
+   "so_chuva": "SEM_ALERTA"
+  },
+  {
+   "tipo": "SEM_RELATO",
+   "dia": "2023-08-20",
+   "slug": "CIN_UFPE",
+   "generico": "SEM_ALERTA",
+   "hoje": "SEM_ALERTA",
+   "so_chuva": "SEM_ALERTA"
+  },
+  {
+   "tipo": "SEM_RELATO",
+   "dia": "2024-05-06",
+   "slug": "CIN_UFPE",
+   "generico": "SEM_ALERTA",
+   "hoje": "ATENCAO",
+   "so_chuva": "ALERTA"
+  },
+  {
+   "tipo": "SEM_RELATO",
+   "dia": "2023-06-23",
+   "slug": "CIN_UFPE",
+   "generico": "SEM_ALERTA",
+   "hoje": "SEM_ALERTA",
+   "so_chuva": "SEM_ALERTA"
+  },
+  {
+   "tipo": "SEM_RELATO",
+   "dia": "2022-12-12",
+   "slug": "CIN_UFPE",
+   "generico": "SEM_ALERTA",
+   "hoje": "SEM_ALERTA",
+   "so_chuva": "SEM_ALERTA"
+  },
+  {
+   "tipo": "SEM_RELATO",
+   "dia": "2024-01-10",
+   "slug": "CIN_UFPE",
+   "generico": "ATENCAO",
+   "hoje": "ATENCAO",
+   "so_chuva": "ALERTA"
+  },
+  {
+   "tipo": "SEM_RELATO",
+   "dia": "2022-01-15",
+   "slug": "CIN_UFPE",
+   "generico": "SEM_ALERTA",
+   "hoje": "ATENCAO",
+   "so_chuva": "SEM_ALERTA"
+  },
+  {
+   "tipo": "SEM_RELATO",
+   "dia": "2025-06-17",
+   "slug": "CIN_UFPE",
+   "generico": "SEM_ALERTA",
+   "hoje": "SEM_ALERTA",
+   "so_chuva": "SEM_ALERTA"
+  },
+  {
+   "tipo": "SEM_RELATO",
+   "dia": "2023-06-29",
+   "slug": "CIN_UFPE",
+   "generico": "SEM_ALERTA",
+   "hoje": "SEM_ALERTA",
+   "so_chuva": "SEM_ALERTA"
+  },
+  {
+   "tipo": "SEM_RELATO",
+   "dia": "2024-03-14",
+   "slug": "CIN_UFPE",
+   "generico": "ATENCAO",
+   "hoje": "ATENCAO",
+   "so_chuva": "ALERTA"
+  },
+  {
+   "tipo": "SEM_RELATO",
+   "dia": "2022-02-17",
+   "slug": "CIN_UFPE",
+   "generico": "SEM_ALERTA",
+   "hoje": "ATENCAO",
+   "so_chuva": "ALERTA"
+  },
+  {
+   "tipo": "SEM_RELATO",
+   "dia": "2022-05-30",
+   "slug": "CIN_UFPE",
+   "generico": "ATENCAO",
+   "hoje": "ATENCAO",
+   "so_chuva": "ALERTA"
+  },
+  {
+   "tipo": "SEM_RELATO",
+   "dia": "2022-10-06",
+   "slug": "CIN_UFPE",
+   "generico": "SEM_ALERTA",
+   "hoje": "ATENCAO",
+   "so_chuva": "SEM_ALERTA"
+  },
+  {
+   "tipo": "SEM_RELATO",
+   "dia": "2023-04-27",
+   "slug": "CIN_UFPE",
+   "generico": "SEM_ALERTA",
+   "hoje": "ATENCAO",
+   "so_chuva": "SEM_ALERTA"
+  },
+  {
+   "tipo": "SEM_RELATO",
+   "dia": "2022-05-03",
+   "slug": "CIN_UFPE",
+   "generico": "ATENCAO",
+   "hoje": "ATENCAO",
+   "so_chuva": "ALERTA"
+  },
+  {
+   "tipo": "SEM_RELATO",
+   "dia": "2024-06-06",
+   "slug": "CIN_UFPE",
+   "generico": "SEM_ALERTA",
+   "hoje": "SEM_ALERTA",
+   "so_chuva": "SEM_ALERTA"
+  },
+  {
+   "tipo": "SEM_RELATO",
+   "dia": "2025-01-26",
+   "slug": "CIN_UFPE",
+   "generico": "SEM_ALERTA",
+   "hoje": "ATENCAO",
+   "so_chuva": "SEM_ALERTA"
+  },
+  {
+   "tipo": "SEM_RELATO",
+   "dia": "2024-06-16",
+   "slug": "CIN_UFPE",
+   "generico": "SEM_ALERTA",
+   "hoje": "SEM_ALERTA",
+   "so_chuva": "SEM_ALERTA"
+  },
+  {
+   "tipo": "SEM_RELATO",
+   "dia": "2023-07-02",
+   "slug": "CIN_UFPE",
+   "generico": "SEM_ALERTA",
+   "hoje": "SEM_ALERTA",
+   "so_chuva": "SEM_ALERTA"
+  },
+  {
+   "tipo": "SEM_RELATO",
+   "dia": "2022-05-31",
+   "slug": "CIN_UFPE",
+   "generico": "SEM_ALERTA",
+   "hoje": "SEM_ALERTA",
+   "so_chuva": "SEM_ALERTA"
+  },
+  {
+   "tipo": "SEM_RELATO",
+   "dia": "2022-05-20",
+   "slug": "CIN_UFPE",
+   "generico": "SEM_ALERTA",
+   "hoje": "ATENCAO",
+   "so_chuva": "ALERTA"
+  },
+  {
+   "tipo": "SEM_RELATO",
+   "dia": "2025-07-27",
+   "slug": "CIN_UFPE",
+   "generico": "SEM_ALERTA",
+   "hoje": "SEM_ALERTA",
+   "so_chuva": "SEM_ALERTA"
+  },
+  {
+   "tipo": "SEM_RELATO",
+   "dia": "2026-07-22",
+   "slug": "CIN_UFPE",
+   "generico": "SEM_ALERTA",
+   "hoje": "SEM_ALERTA",
+   "so_chuva": "SEM_ALERTA"
+  },
+  {
+   "tipo": "SEM_RELATO",
+   "dia": "2022-05-13",
+   "slug": "CIN_UFPE",
+   "generico": "SEM_ALERTA",
+   "hoje": "ATENCAO",
+   "so_chuva": "SEM_ALERTA"
+  },
+  {
+   "tipo": "SEM_RELATO",
+   "dia": "2024-02-28",
+   "slug": "CIN_UFPE",
+   "generico": "SEM_ALERTA",
+   "hoje": "ATENCAO",
+   "so_chuva": "SEM_ALERTA"
+  },
+  {
+   "tipo": "SEM_RELATO",
+   "dia": "2022-04-17",
+   "slug": "CIN_UFPE",
+   "generico": "SEM_ALERTA",
+   "hoje": "ATENCAO",
+   "so_chuva": "ALERTA"
+  },
+  {
+   "tipo": "SEM_RELATO",
+   "dia": "2022-07-04",
+   "slug": "CIN_UFPE",
+   "generico": "SEM_ALERTA",
+   "hoje": "SEM_ALERTA",
+   "so_chuva": "SEM_ALERTA"
+  },
+  {
+   "tipo": "SEM_RELATO",
+   "dia": "2025-05-15",
+   "slug": "CIN_UFPE",
+   "generico": "SEM_ALERTA",
+   "hoje": "SEM_ALERTA",
+   "so_chuva": "SEM_ALERTA"
+  },
+  {
+   "tipo": "SEM_RELATO",
+   "dia": "2025-01-29",
+   "slug": "CIN_UFPE",
+   "generico": "SEM_ALERTA",
+   "hoje": "SEM_ALERTA",
+   "so_chuva": "SEM_ALERTA"
+  },
+  {
+   "tipo": "SEM_RELATO",
+   "dia": "2023-05-29",
+   "slug": "CIN_UFPE",
+   "generico": "SEM_ALERTA",
+   "hoje": "ATENCAO",
+   "so_chuva": "SEM_ALERTA"
+  },
+  {
+   "tipo": "SEM_RELATO",
+   "dia": "2021-12-25",
+   "slug": "CIN_UFPE",
+   "generico": "ATENCAO",
+   "hoje": "ATENCAO",
+   "so_chuva": "ALERTA"
+  },
+  {
+   "tipo": "SEM_RELATO",
+   "dia": "2024-05-17",
+   "slug": "CIN_UFPE",
+   "generico": "SEM_ALERTA",
+   "hoje": "SEM_ALERTA",
+   "so_chuva": "SEM_ALERTA"
+  },
+  {
+   "tipo": "SEM_RELATO",
+   "dia": "2026-08-04",
+   "slug": "CIN_UFPE",
+   "generico": "SEM_ALERTA",
+   "hoje": "SEM_ALERTA",
+   "so_chuva": "ALERTA"
+  },
+  {
+   "tipo": "SEM_RELATO",
+   "dia": "2022-04-08",
+   "slug": "CIN_UFPE",
+   "generico": "ATENCAO",
+   "hoje": "ATENCAO",
+   "so_chuva": "ALERTA"
+  },
+  {
+   "tipo": "SEM_RELATO",
+   "dia": "2024-04-26",
+   "slug": "CIN_UFPE",
+   "generico": "SEM_ALERTA",
+   "hoje": "SEM_ALERTA",
+   "so_chuva": "SEM_ALERTA"
+  },
+  {
+   "tipo": "SEM_RELATO",
+   "dia": "2022-09-06",
+   "slug": "CIN_UFPE",
+   "generico": "SEM_ALERTA",
+   "hoje": "SEM_ALERTA",
+   "so_chuva": "SEM_ALERTA"
+  },
+  {
+   "tipo": "SEM_RELATO",
+   "dia": "2022-01-21",
+   "slug": "CIN_UFPE",
+   "generico": "ATENCAO",
+   "hoje": "ATENCAO",
+   "so_chuva": "ALERTA"
+  },
+  {
+   "tipo": "SEM_RELATO",
+   "dia": "2026-02-07",
+   "slug": "CIN_UFPE",
+   "generico": "SEM_ALERTA",
+   "hoje": "ATENCAO",
+   "so_chuva": "SEM_ALERTA"
+  },
+  {
+   "tipo": "SEM_RELATO",
+   "dia": "2026-07-23",
+   "slug": "CIN_UFPE",
+   "generico": "SEM_ALERTA",
+   "hoje": "SEM_ALERTA",
+   "so_chuva": "SEM_ALERTA"
+  },
+  {
+   "tipo": "SEM_RELATO",
+   "dia": "2022-05-29",
+   "slug": "CIN_UFPE",
+   "generico": "SEM_ALERTA",
+   "hoje": "ATENCAO",
+   "so_chuva": "SEM_ALERTA"
+  },
+  {
+   "tipo": "SEM_RELATO",
+   "dia": "2024-05-30",
+   "slug": "CIN_UFPE",
+   "generico": "SEM_ALERTA",
+   "hoje": "SEM_ALERTA",
+   "so_chuva": "SEM_ALERTA"
+  },
+  {
+   "tipo": "SEM_RELATO",
+   "dia": "2023-01-01",
+   "slug": "CIN_UFPE",
+   "generico": "SEM_ALERTA",
+   "hoje": "ATENCAO",
+   "so_chuva": "ALERTA"
+  },
+  {
+   "tipo": "SEM_RELATO",
+   "dia": "2025-07-11",
+   "slug": "CIN_UFPE",
+   "generico": "SEM_ALERTA",
+   "hoje": "SEM_ALERTA",
+   "so_chuva": "SEM_ALERTA"
+  },
+  {
+   "tipo": "SEM_RELATO",
+   "dia": "2026-04-27",
+   "slug": "CIN_UFPE",
+   "generico": "SEM_ALERTA",
+   "hoje": "ATENCAO",
+   "so_chuva": "ALERTA"
+  },
+  {
+   "tipo": "SEM_RELATO",
+   "dia": "2025-10-01",
+   "slug": "CIN_UFPE",
+   "generico": "SEM_ALERTA",
+   "hoje": "SEM_ALERTA",
+   "so_chuva": "SEM_ALERTA"
+  },
+  {
+   "tipo": "SEM_RELATO",
+   "dia": "2023-05-16",
+   "slug": "CIN_UFPE",
+   "generico": "SEM_ALERTA",
+   "hoje": "ATENCAO",
+   "so_chuva": "ALERTA"
+  },
+  {
+   "tipo": "SEM_RELATO",
+   "dia": "2021-12-13",
+   "slug": "CIN_UFPE",
+   "generico": "SEM_ALERTA",
+   "hoje": "SEM_ALERTA",
+   "so_chuva": "SEM_ALERTA"
+  },
+  {
+   "tipo": "SEM_RELATO",
+   "dia": "2026-03-28",
+   "slug": "CIN_UFPE",
+   "generico": "SEM_ALERTA",
+   "hoje": "SEM_ALERTA",
+   "so_chuva": "SEM_ALERTA"
+  },
+  {
+   "tipo": "SEM_RELATO",
+   "dia": "2024-06-19",
+   "slug": "CIN_UFPE",
+   "generico": "SEM_ALERTA",
+   "hoje": "SEM_ALERTA",
+   "so_chuva": "SEM_ALERTA"
+  },
+  {
+   "tipo": "SEM_RELATO",
+   "dia": "2022-04-29",
+   "slug": "CIN_UFPE",
+   "generico": "SEM_ALERTA",
+   "hoje": "ATENCAO",
+   "so_chuva": "ALERTA"
+  },
+  {
+   "tipo": "SEM_RELATO",
+   "dia": "2026-03-26",
+   "slug": "CIN_UFPE",
+   "generico": "ATENCAO",
+   "hoje": "ATENCAO",
+   "so_chuva": "SEM_ALERTA"
+  },
+  {
+   "tipo": "SEM_RELATO",
+   "dia": "2026-08-27",
+   "slug": "CIN_UFPE",
+   "generico": "SEM_ALERTA",
+   "hoje": "SEM_ALERTA",
+   "so_chuva": "SEM_ALERTA"
+  },
+  {
+   "tipo": "SEM_RELATO",
+   "dia": "2023-03-30",
+   "slug": "CIN_UFPE",
+   "generico": "SEM_ALERTA",
+   "hoje": "ATENCAO",
+   "so_chuva": "SEM_ALERTA"
+  },
+  {
+   "tipo": "SEM_RELATO",
+   "dia": "2024-03-08",
+   "slug": "CIN_UFPE",
+   "generico": "SEM_ALERTA",
+   "hoje": "ATENCAO",
+   "so_chuva": "ALERTA"
+  },
+  {
+   "tipo": "SEM_RELATO",
+   "dia": "2022-12-03",
+   "slug": "CIN_UFPE",
+   "generico": "SEM_ALERTA",
+   "hoje": "SEM_ALERTA",
+   "so_chuva": "SEM_ALERTA"
+  },
+  {
+   "tipo": "SEM_RELATO",
+   "dia": "2023-12-21",
+   "slug": "CIN_UFPE",
+   "generico": "SEM_ALERTA",
+   "hoje": "SEM_ALERTA",
+   "so_chuva": "SEM_ALERTA"
+  },
+  {
+   "tipo": "SEM_RELATO",
+   "dia": "2024-07-06",
+   "slug": "CIN_UFPE",
+   "generico": "SEM_ALERTA",
+   "hoje": "SEM_ALERTA",
+   "so_chuva": "SEM_ALERTA"
+  },
+  {
+   "tipo": "SEM_RELATO",
+   "dia": "2026-04-06",
+   "slug": "CIN_UFPE",
+   "generico": "ATENCAO",
+   "hoje": "ATENCAO",
+   "so_chuva": "SEM_ALERTA"
+  },
+  {
+   "tipo": "SEM_RELATO",
+   "dia": "2025-09-30",
+   "slug": "CIN_UFPE",
+   "generico": "SEM_ALERTA",
+   "hoje": "SEM_ALERTA",
+   "so_chuva": "SEM_ALERTA"
+  },
+  {
+   "tipo": "SEM_RELATO",
+   "dia": "2022-01-04",
+   "slug": "CIN_UFPE",
+   "generico": "SEM_ALERTA",
+   "hoje": "ATENCAO",
+   "so_chuva": "SEM_ALERTA"
+  },
+  {
+   "tipo": "SEM_RELATO",
+   "dia": "2022-06-29",
+   "slug": "CIN_UFPE",
+   "generico": "SEM_ALERTA",
+   "hoje": "SEM_ALERTA",
+   "so_chuva": "SEM_ALERTA"
+  },
+  {
+   "tipo": "SEM_RELATO",
+   "dia": "2024-03-13",
+   "slug": "CIN_UFPE",
+   "generico": "ATENCAO",
+   "hoje": "ATENCAO",
+   "so_chuva": "ALERTA"
+  },
+  {
+   "tipo": "SEM_RELATO",
+   "dia": "2023-02-23",
+   "slug": "CIN_UFPE",
+   "generico": "ATENCAO",
+   "hoje": "ATENCAO",
+   "so_chuva": "SEM_ALERTA"
+  },
+  {
+   "tipo": "SEM_RELATO",
+   "dia": "2024-01-01",
+   "slug": "CIN_UFPE",
+   "generico": "ATENCAO",
+   "hoje": "ATENCAO",
+   "so_chuva": "ALERTA"
+  },
+  {
+   "tipo": "SEM_RELATO",
+   "dia": "2022-01-06",
+   "slug": "CIN_UFPE",
+   "generico": "ATENCAO",
+   "hoje": "ATENCAO",
+   "so_chuva": "ALERTA"
+  },
+  {
+   "tipo": "COM_RELATO",
+   "dia": "2023-05-24",
+   "slug": "AGAMENON_DERBY",
+   "generico": "SEM_ALERTA",
+   "hoje": "ALERTA",
+   "so_chuva": "ALERTA"
+  },
+  {
+   "tipo": "COM_RELATO",
+   "dia": "2023-06-14",
+   "slug": "AGAMENON_DERBY",
+   "generico": "SEM_ALERTA",
+   "hoje": "ATENCAO",
+   "so_chuva": "SEM_ALERTA"
+  },
+  {
+   "tipo": "COM_RELATO",
+   "dia": "2023-06-27",
+   "slug": "AGAMENON_DERBY",
+   "generico": "SEM_ALERTA",
+   "hoje": "ATENCAO",
+   "so_chuva": "SEM_ALERTA"
+  },
+  {
+   "tipo": "COM_RELATO",
+   "dia": "2023-06-30",
+   "slug": "AGAMENON_DERBY",
+   "generico": "SEM_ALERTA",
+   "hoje": "ALERTA",
+   "so_chuva": "ALERTA"
+  },
+  {
+   "tipo": "COM_RELATO",
+   "dia": "2024-02-16",
+   "slug": "AGAMENON_DERBY",
+   "generico": "SEM_ALERTA",
+   "hoje": "ALERTA",
+   "so_chuva": "ALERTA"
+  },
+  {
+   "tipo": "COM_RELATO",
+   "dia": "2024-04-04",
+   "slug": "AGAMENON_DERBY",
+   "generico": "SEM_ALERTA",
+   "hoje": "ALERTA",
+   "so_chuva": "ALERTA"
+  },
+  {
+   "tipo": "COM_RELATO",
+   "dia": "2024-05-07",
+   "slug": "AGAMENON_DERBY",
+   "generico": "SEM_ALERTA",
+   "hoje": "SEM_ALERTA",
+   "so_chuva": "SEM_ALERTA"
+  },
+  {
+   "tipo": "COM_RELATO",
+   "dia": "2024-05-28",
+   "slug": "AGAMENON_DERBY",
+   "generico": "SEM_ALERTA",
+   "hoje": "SEM_ALERTA",
+   "so_chuva": "SEM_ALERTA"
+  },
+  {
+   "tipo": "COM_RELATO",
+   "dia": "2024-06-15",
+   "slug": "AGAMENON_DERBY",
+   "generico": "SEM_ALERTA",
+   "hoje": "ATENCAO",
+   "so_chuva": "SEM_ALERTA"
+  },
+  {
+   "tipo": "COM_RELATO",
+   "dia": "2024-06-25",
+   "slug": "AGAMENON_DERBY",
+   "generico": "SEM_ALERTA",
+   "hoje": "SEM_ALERTA",
+   "so_chuva": "SEM_ALERTA"
+  },
+  {
+   "tipo": "SEM_RELATO",
+   "dia": "2022-04-20",
+   "slug": "AGAMENON_DERBY",
+   "generico": "SEM_ALERTA",
+   "hoje": "ATENCAO",
+   "so_chuva": "ALERTA"
+  },
+  {
+   "tipo": "SEM_RELATO",
+   "dia": "2022-07-02",
+   "slug": "AGAMENON_DERBY",
+   "generico": "SEM_ALERTA",
+   "hoje": "SEM_ALERTA",
+   "so_chuva": "SEM_ALERTA"
+  },
+  {
+   "tipo": "SEM_RELATO",
+   "dia": "2023-08-20",
+   "slug": "AGAMENON_DERBY",
+   "generico": "SEM_ALERTA",
+   "hoje": "SEM_ALERTA",
+   "so_chuva": "SEM_ALERTA"
+  },
+  {
+   "tipo": "SEM_RELATO",
+   "dia": "2022-04-03",
+   "slug": "AGAMENON_DERBY",
+   "generico": "SEM_ALERTA",
+   "hoje": "SEM_ALERTA",
+   "so_chuva": "SEM_ALERTA"
+  },
+  {
+   "tipo": "SEM_RELATO",
+   "dia": "2023-06-23",
+   "slug": "AGAMENON_DERBY",
+   "generico": "SEM_ALERTA",
+   "hoje": "SEM_ALERTA",
+   "so_chuva": "SEM_ALERTA"
+  },
+  {
+   "tipo": "SEM_RELATO",
+   "dia": "2022-09-05",
+   "slug": "AGAMENON_DERBY",
+   "generico": "SEM_ALERTA",
+   "hoje": "SEM_ALERTA",
+   "so_chuva": "SEM_ALERTA"
+  },
+  {
+   "tipo": "SEM_RELATO",
+   "dia": "2025-06-30",
+   "slug": "AGAMENON_DERBY",
+   "generico": "SEM_ALERTA",
+   "hoje": "SEM_ALERTA",
+   "so_chuva": "SEM_ALERTA"
+  },
+  {
+   "tipo": "SEM_RELATO",
+   "dia": "2024-01-10",
+   "slug": "AGAMENON_DERBY",
+   "generico": "SEM_ALERTA",
+   "hoje": "SEM_ALERTA",
+   "so_chuva": "SEM_ALERTA"
+  },
+  {
+   "tipo": "SEM_RELATO",
+   "dia": "2022-01-15",
+   "slug": "AGAMENON_DERBY",
+   "generico": "SEM_ALERTA",
+   "hoje": "SEM_ALERTA",
+   "so_chuva": "ALERTA"
+  },
+  {
+   "tipo": "SEM_RELATO",
+   "dia": "2025-06-17",
+   "slug": "AGAMENON_DERBY",
+   "generico": "SEM_ALERTA",
+   "hoje": "ATENCAO",
+   "so_chuva": "SEM_ALERTA"
+  },
+  {
+   "tipo": "SEM_RELATO",
+   "dia": "2023-06-29",
+   "slug": "AGAMENON_DERBY",
+   "generico": "SEM_ALERTA",
+   "hoje": "SEM_ALERTA",
+   "so_chuva": "ALERTA"
+  },
+  {
+   "tipo": "SEM_RELATO",
+   "dia": "2023-02-22",
+   "slug": "AGAMENON_DERBY",
+   "generico": "SEM_ALERTA",
+   "hoje": "SEM_ALERTA",
+   "so_chuva": "SEM_ALERTA"
+  },
+  {
+   "tipo": "SEM_RELATO",
+   "dia": "2022-07-21",
+   "slug": "AGAMENON_DERBY",
+   "generico": "SEM_ALERTA",
+   "hoje": "SEM_ALERTA",
+   "so_chuva": "SEM_ALERTA"
+  },
+  {
+   "tipo": "SEM_RELATO",
+   "dia": "2023-04-26",
+   "slug": "AGAMENON_DERBY",
+   "generico": "SEM_ALERTA",
+   "hoje": "ATENCAO",
+   "so_chuva": "ALERTA"
+  },
+  {
+   "tipo": "SEM_RELATO",
+   "dia": "2024-03-14",
+   "slug": "AGAMENON_DERBY",
+   "generico": "SEM_ALERTA",
+   "hoje": "ATENCAO",
+   "so_chuva": "ALERTA"
+  },
+  {
+   "tipo": "SEM_RELATO",
+   "dia": "2025-05-20",
+   "slug": "AGAMENON_DERBY",
+   "generico": "SEM_ALERTA",
+   "hoje": "SEM_ALERTA",
+   "so_chuva": "SEM_ALERTA"
+  },
+  {
+   "tipo": "SEM_RELATO",
+   "dia": "2022-02-17",
+   "slug": "AGAMENON_DERBY",
+   "generico": "SEM_ALERTA",
+   "hoje": "ALERTA",
+   "so_chuva": "ALERTA"
+  },
+  {
+   "tipo": "SEM_RELATO",
+   "dia": "2026-05-26",
+   "slug": "AGAMENON_DERBY",
+   "generico": "SEM_ALERTA",
+   "hoje": "SEM_ALERTA",
+   "so_chuva": "SEM_ALERTA"
+  },
+  {
+   "tipo": "SEM_RELATO",
+   "dia": "2022-05-30",
+   "slug": "AGAMENON_DERBY",
+   "generico": "SEM_ALERTA",
+   "hoje": "ATENCAO",
+   "so_chuva": "ALERTA"
+  },
+  {
+   "tipo": "SEM_RELATO",
+   "dia": "2022-10-06",
+   "slug": "AGAMENON_DERBY",
+   "generico": "SEM_ALERTA",
+   "hoje": "SEM_ALERTA",
+   "so_chuva": "SEM_ALERTA"
+  },
+  {
+   "tipo": "SEM_RELATO",
+   "dia": "2023-04-27",
+   "slug": "AGAMENON_DERBY",
+   "generico": "SEM_ALERTA",
+   "hoje": "SEM_ALERTA",
+   "so_chuva": "SEM_ALERTA"
+  },
+  {
+   "tipo": "SEM_RELATO",
+   "dia": "2026-06-07",
+   "slug": "AGAMENON_DERBY",
+   "generico": "SEM_ALERTA",
+   "hoje": "SEM_ALERTA",
+   "so_chuva": "SEM_ALERTA"
+  },
+  {
+   "tipo": "SEM_RELATO",
+   "dia": "2022-05-03",
+   "slug": "AGAMENON_DERBY",
+   "generico": "SEM_ALERTA",
+   "hoje": "ALERTA",
+   "so_chuva": "ALERTA"
+  },
+  {
+   "tipo": "SEM_RELATO",
+   "dia": "2024-06-06",
+   "slug": "AGAMENON_DERBY",
+   "generico": "SEM_ALERTA",
+   "hoje": "SEM_ALERTA",
+   "so_chuva": "SEM_ALERTA"
+  },
+  {
+   "tipo": "SEM_RELATO",
+   "dia": "2025-01-26",
+   "slug": "AGAMENON_DERBY",
+   "generico": "SEM_ALERTA",
+   "hoje": "SEM_ALERTA",
+   "so_chuva": "SEM_ALERTA"
+  },
+  {
+   "tipo": "SEM_RELATO",
+   "dia": "2024-05-19",
+   "slug": "AGAMENON_DERBY",
+   "generico": "SEM_ALERTA",
+   "hoje": "SEM_ALERTA",
+   "so_chuva": "SEM_ALERTA"
+  },
+  {
+   "tipo": "SEM_RELATO",
+   "dia": "2024-06-16",
+   "slug": "AGAMENON_DERBY",
+   "generico": "SEM_ALERTA",
+   "hoje": "SEM_ALERTA",
+   "so_chuva": "SEM_ALERTA"
+  },
+  {
+   "tipo": "SEM_RELATO",
+   "dia": "2025-08-30",
+   "slug": "AGAMENON_DERBY",
+   "generico": "SEM_ALERTA",
+   "hoje": "SEM_ALERTA",
+   "so_chuva": "SEM_ALERTA"
+  },
+  {
+   "tipo": "SEM_RELATO",
+   "dia": "2023-07-02",
+   "slug": "AGAMENON_DERBY",
+   "generico": "SEM_ALERTA",
+   "hoje": "SEM_ALERTA",
+   "so_chuva": "SEM_ALERTA"
+  },
+  {
+   "tipo": "SEM_RELATO",
+   "dia": "2022-05-31",
+   "slug": "AGAMENON_DERBY",
+   "generico": "SEM_ALERTA",
+   "hoje": "SEM_ALERTA",
+   "so_chuva": "SEM_ALERTA"
+  },
+  {
+   "tipo": "SEM_RELATO",
+   "dia": "2025-05-21",
+   "slug": "AGAMENON_DERBY",
+   "generico": "SEM_ALERTA",
+   "hoje": "ATENCAO",
+   "so_chuva": "SEM_ALERTA"
+  },
+  {
+   "tipo": "SEM_RELATO",
+   "dia": "2022-05-20",
+   "slug": "AGAMENON_DERBY",
+   "generico": "SEM_ALERTA",
+   "hoje": "SEM_ALERTA",
+   "so_chuva": "SEM_ALERTA"
+  },
+  {
+   "tipo": "SEM_RELATO",
+   "dia": "2022-06-20",
+   "slug": "AGAMENON_DERBY",
+   "generico": "SEM_ALERTA",
+   "hoje": "SEM_ALERTA",
+   "so_chuva": "SEM_ALERTA"
+  },
+  {
+   "tipo": "SEM_RELATO",
+   "dia": "2025-07-27",
+   "slug": "AGAMENON_DERBY",
+   "generico": "SEM_ALERTA",
+   "hoje": "SEM_ALERTA",
+   "so_chuva": "SEM_ALERTA"
+  },
+  {
+   "tipo": "SEM_RELATO",
+   "dia": "2026-07-22",
+   "slug": "AGAMENON_DERBY",
+   "generico": "SEM_ALERTA",
+   "hoje": "ATENCAO",
+   "so_chuva": "SEM_ALERTA"
+  },
+  {
+   "tipo": "SEM_RELATO",
+   "dia": "2022-05-13",
+   "slug": "AGAMENON_DERBY",
+   "generico": "SEM_ALERTA",
+   "hoje": "SEM_ALERTA",
+   "so_chuva": "SEM_ALERTA"
+  },
+  {
+   "tipo": "SEM_RELATO",
+   "dia": "2024-02-28",
+   "slug": "AGAMENON_DERBY",
+   "generico": "SEM_ALERTA",
+   "hoje": "ALERTA",
+   "so_chuva": "ALERTA"
+  },
+  {
+   "tipo": "SEM_RELATO",
+   "dia": "2022-04-17",
+   "slug": "AGAMENON_DERBY",
+   "generico": "SEM_ALERTA",
+   "hoje": "SEM_ALERTA",
+   "so_chuva": "SEM_ALERTA"
+  },
+  {
+   "tipo": "SEM_RELATO",
+   "dia": "2023-02-04",
+   "slug": "AGAMENON_DERBY",
+   "generico": "SEM_ALERTA",
+   "hoje": "ATENCAO",
+   "so_chuva": "SEM_ALERTA"
+  },
+  {
+   "tipo": "SEM_RELATO",
+   "dia": "2022-07-04",
+   "slug": "AGAMENON_DERBY",
+   "generico": "SEM_ALERTA",
+   "hoje": "SEM_ALERTA",
+   "so_chuva": "SEM_ALERTA"
+  },
+  {
+   "tipo": "SEM_RELATO",
+   "dia": "2025-08-31",
+   "slug": "AGAMENON_DERBY",
+   "generico": "SEM_ALERTA",
+   "hoje": "SEM_ALERTA",
+   "so_chuva": "SEM_ALERTA"
+  },
+  {
+   "tipo": "SEM_RELATO",
+   "dia": "2025-06-08",
+   "slug": "AGAMENON_DERBY",
+   "generico": "SEM_ALERTA",
+   "hoje": "SEM_ALERTA",
+   "so_chuva": "SEM_ALERTA"
+  },
+  {
+   "tipo": "SEM_RELATO",
+   "dia": "2025-01-29",
+   "slug": "AGAMENON_DERBY",
+   "generico": "SEM_ALERTA",
+   "hoje": "SEM_ALERTA",
+   "so_chuva": "SEM_ALERTA"
+  },
+  {
+   "tipo": "SEM_RELATO",
+   "dia": "2021-12-25",
+   "slug": "AGAMENON_DERBY",
+   "generico": "SEM_ALERTA",
+   "hoje": "ATENCAO",
+   "so_chuva": "ALERTA"
+  },
+  {
+   "tipo": "SEM_RELATO",
+   "dia": "2026-08-04",
+   "slug": "AGAMENON_DERBY",
+   "generico": "SEM_ALERTA",
+   "hoje": "ALERTA",
+   "so_chuva": "ALERTA"
+  },
+  {
+   "tipo": "SEM_RELATO",
+   "dia": "2022-04-08",
+   "slug": "AGAMENON_DERBY",
+   "generico": "SEM_ALERTA",
+   "hoje": "SEM_ALERTA",
+   "so_chuva": "ALERTA"
+  },
+  {
+   "tipo": "SEM_RELATO",
+   "dia": "2024-04-26",
+   "slug": "AGAMENON_DERBY",
+   "generico": "SEM_ALERTA",
+   "hoje": "SEM_ALERTA",
+   "so_chuva": "SEM_ALERTA"
+  },
+  {
+   "tipo": "SEM_RELATO",
+   "dia": "2022-01-28",
+   "slug": "AGAMENON_DERBY",
+   "generico": "SEM_ALERTA",
+   "hoje": "ATENCAO",
+   "so_chuva": "ALERTA"
+  },
+  {
+   "tipo": "SEM_RELATO",
+   "dia": "2022-01-21",
+   "slug": "AGAMENON_DERBY",
+   "generico": "SEM_ALERTA",
+   "hoje": "ATENCAO",
+   "so_chuva": "ALERTA"
+  },
+  {
+   "tipo": "SEM_RELATO",
+   "dia": "2026-07-23",
+   "slug": "AGAMENON_DERBY",
+   "generico": "SEM_ALERTA",
+   "hoje": "ALERTA",
+   "so_chuva": "SEM_ALERTA"
+  },
+  {
+   "tipo": "SEM_RELATO",
+   "dia": "2022-05-29",
+   "slug": "AGAMENON_DERBY",
+   "generico": "SEM_ALERTA",
+   "hoje": "ATENCAO",
+   "so_chuva": "SEM_ALERTA"
+  },
+  {
+   "tipo": "SEM_RELATO",
+   "dia": "2024-05-30",
+   "slug": "AGAMENON_DERBY",
+   "generico": "SEM_ALERTA",
+   "hoje": "SEM_ALERTA",
+   "so_chuva": "SEM_ALERTA"
+  },
+  {
+   "tipo": "SEM_RELATO",
+   "dia": "2025-07-02",
+   "slug": "AGAMENON_DERBY",
+   "generico": "SEM_ALERTA",
+   "hoje": "SEM_ALERTA",
+   "so_chuva": "SEM_ALERTA"
+  },
+  {
+   "tipo": "SEM_RELATO",
+   "dia": "2023-01-01",
+   "slug": "AGAMENON_DERBY",
+   "generico": "SEM_ALERTA",
+   "hoje": "SEM_ALERTA",
+   "so_chuva": "SEM_ALERTA"
+  },
+  {
+   "tipo": "SEM_RELATO",
+   "dia": "2025-07-11",
+   "slug": "AGAMENON_DERBY",
+   "generico": "SEM_ALERTA",
+   "hoje": "SEM_ALERTA",
+   "so_chuva": "SEM_ALERTA"
+  },
+  {
+   "tipo": "SEM_RELATO",
+   "dia": "2026-04-27",
+   "slug": "AGAMENON_DERBY",
+   "generico": "SEM_ALERTA",
+   "hoje": "ATENCAO",
+   "so_chuva": "SEM_ALERTA"
+  },
+  {
+   "tipo": "SEM_RELATO",
+   "dia": "2025-06-22",
+   "slug": "AGAMENON_DERBY",
+   "generico": "SEM_ALERTA",
+   "hoje": "ATENCAO",
+   "so_chuva": "ALERTA"
+  },
+  {
+   "tipo": "SEM_RELATO",
+   "dia": "2023-05-16",
+   "slug": "AGAMENON_DERBY",
+   "generico": "SEM_ALERTA",
+   "hoje": "ATENCAO",
+   "so_chuva": "ALERTA"
+  },
+  {
+   "tipo": "SEM_RELATO",
+   "dia": "2023-08-18",
+   "slug": "AGAMENON_DERBY",
+   "generico": "SEM_ALERTA",
+   "hoje": "SEM_ALERTA",
+   "so_chuva": "ALERTA"
+  },
+  {
+   "tipo": "SEM_RELATO",
+   "dia": "2021-12-13",
+   "slug": "AGAMENON_DERBY",
+   "generico": "SEM_ALERTA",
+   "hoje": "SEM_ALERTA",
+   "so_chuva": "SEM_ALERTA"
+  },
+  {
+   "tipo": "SEM_RELATO",
+   "dia": "2024-06-19",
+   "slug": "AGAMENON_DERBY",
+   "generico": "SEM_ALERTA",
+   "hoje": "SEM_ALERTA",
+   "so_chuva": "SEM_ALERTA"
+  },
+  {
+   "tipo": "SEM_RELATO",
+   "dia": "2022-04-29",
+   "slug": "AGAMENON_DERBY",
+   "generico": "SEM_ALERTA",
+   "hoje": "SEM_ALERTA",
+   "so_chuva": "SEM_ALERTA"
+  },
+  {
+   "tipo": "SEM_RELATO",
+   "dia": "2026-03-31",
+   "slug": "AGAMENON_DERBY",
+   "generico": "SEM_ALERTA",
+   "hoje": "ATENCAO",
+   "so_chuva": "SEM_ALERTA"
+  },
+  {
+   "tipo": "SEM_RELATO",
+   "dia": "2026-08-27",
+   "slug": "AGAMENON_DERBY",
+   "generico": "SEM_ALERTA",
+   "hoje": "SEM_ALERTA",
+   "so_chuva": "SEM_ALERTA"
+  },
+  {
+   "tipo": "SEM_RELATO",
+   "dia": "2023-03-30",
+   "slug": "AGAMENON_DERBY",
+   "generico": "SEM_ALERTA",
+   "hoje": "SEM_ALERTA",
+   "so_chuva": "SEM_ALERTA"
+  },
+  {
+   "tipo": "SEM_RELATO",
+   "dia": "2023-12-21",
+   "slug": "AGAMENON_DERBY",
+   "generico": "SEM_ALERTA",
+   "hoje": "SEM_ALERTA",
+   "so_chuva": "SEM_ALERTA"
+  },
+  {
+   "tipo": "SEM_RELATO",
+   "dia": "2024-07-06",
+   "slug": "AGAMENON_DERBY",
+   "generico": "SEM_ALERTA",
+   "hoje": "SEM_ALERTA",
+   "so_chuva": "SEM_ALERTA"
+  },
+  {
+   "tipo": "SEM_RELATO",
+   "dia": "2026-04-06",
+   "slug": "AGAMENON_DERBY",
+   "generico": "SEM_ALERTA",
+   "hoje": "ATENCAO",
+   "so_chuva": "SEM_ALERTA"
+  },
+  {
+   "tipo": "SEM_RELATO",
+   "dia": "2025-01-14",
+   "slug": "AGAMENON_DERBY",
+   "generico": "SEM_ALERTA",
+   "hoje": "ALERTA",
+   "so_chuva": "ALERTA"
+  },
+  {
+   "tipo": "SEM_RELATO",
+   "dia": "2025-09-30",
+   "slug": "AGAMENON_DERBY",
+   "generico": "SEM_ALERTA",
+   "hoje": "SEM_ALERTA",
+   "so_chuva": "SEM_ALERTA"
+  },
+  {
+   "tipo": "SEM_RELATO",
+   "dia": "2022-01-04",
+   "slug": "AGAMENON_DERBY",
+   "generico": "SEM_ALERTA",
+   "hoje": "SEM_ALERTA",
+   "so_chuva": "SEM_ALERTA"
+  },
+  {
+   "tipo": "SEM_RELATO",
+   "dia": "2022-06-29",
+   "slug": "AGAMENON_DERBY",
+   "generico": "SEM_ALERTA",
+   "hoje": "SEM_ALERTA",
+   "so_chuva": "SEM_ALERTA"
+  },
+  {
+   "tipo": "SEM_RELATO",
+   "dia": "2024-03-13",
+   "slug": "AGAMENON_DERBY",
+   "generico": "SEM_ALERTA",
+   "hoje": "SEM_ALERTA",
+   "so_chuva": "ALERTA"
+  },
+  {
+   "tipo": "SEM_RELATO",
+   "dia": "2023-04-25",
+   "slug": "AGAMENON_DERBY",
+   "generico": "SEM_ALERTA",
+   "hoje": "SEM_ALERTA",
+   "so_chuva": "SEM_ALERTA"
+  },
+  {
+   "tipo": "SEM_RELATO",
+   "dia": "2022-07-02",
+   "slug": "JABOATAO_CENTRO",
+   "generico": "SEM_ALERTA",
+   "hoje": "SEM_ALERTA",
+   "so_chuva": "SEM_ALERTA"
+  },
+  {
+   "tipo": "SEM_RELATO",
+   "dia": "2023-08-20",
+   "slug": "JABOATAO_CENTRO",
+   "generico": "SEM_ALERTA",
+   "hoje": "SEM_ALERTA",
+   "so_chuva": "SEM_ALERTA"
+  },
+  {
+   "tipo": "SEM_RELATO",
+   "dia": "2024-05-06",
+   "slug": "JABOATAO_CENTRO",
+   "generico": "SEM_ALERTA",
+   "hoje": "SEM_ALERTA",
+   "so_chuva": "ALERTA"
+  },
+  {
+   "tipo": "SEM_RELATO",
+   "dia": "2022-01-03",
+   "slug": "JABOATAO_CENTRO",
+   "generico": "SEM_ALERTA",
+   "hoje": "SEM_ALERTA",
+   "so_chuva": "ALERTA"
+  },
+  {
+   "tipo": "SEM_RELATO",
+   "dia": "2022-09-05",
+   "slug": "JABOATAO_CENTRO",
+   "generico": "SEM_ALERTA",
+   "hoje": "SEM_ALERTA",
+   "so_chuva": "SEM_ALERTA"
+  },
+  {
+   "tipo": "SEM_RELATO",
+   "dia": "2025-06-30",
+   "slug": "JABOATAO_CENTRO",
+   "generico": "SEM_ALERTA",
+   "hoje": "SEM_ALERTA",
+   "so_chuva": "SEM_ALERTA"
+  },
+  {
+   "tipo": "SEM_RELATO",
+   "dia": "2025-06-17",
+   "slug": "JABOATAO_CENTRO",
+   "generico": "SEM_ALERTA",
+   "hoje": "SEM_ALERTA",
+   "so_chuva": "ALERTA"
+  },
+  {
+   "tipo": "SEM_RELATO",
+   "dia": "2022-08-27",
+   "slug": "JABOATAO_CENTRO",
+   "generico": "SEM_ALERTA",
+   "hoje": "SEM_ALERTA",
+   "so_chuva": "SEM_ALERTA"
+  },
+  {
+   "tipo": "SEM_RELATO",
+   "dia": "2023-06-29",
+   "slug": "JABOATAO_CENTRO",
+   "generico": "SEM_ALERTA",
+   "hoje": "SEM_ALERTA",
+   "so_chuva": "SEM_ALERTA"
+  },
+  {
+   "tipo": "SEM_RELATO",
+   "dia": "2022-02-17",
+   "slug": "JABOATAO_CENTRO",
+   "generico": "SEM_ALERTA",
+   "hoje": "SEM_ALERTA",
+   "so_chuva": "SEM_ALERTA"
+  },
+  {
+   "tipo": "SEM_RELATO",
+   "dia": "2026-05-26",
+   "slug": "JABOATAO_CENTRO",
+   "generico": "SEM_ALERTA",
+   "hoje": "SEM_ALERTA",
+   "so_chuva": "SEM_ALERTA"
+  },
+  {
+   "tipo": "SEM_RELATO",
+   "dia": "2022-10-06",
+   "slug": "JABOATAO_CENTRO",
+   "generico": "SEM_ALERTA",
+   "hoje": "SEM_ALERTA",
+   "so_chuva": "SEM_ALERTA"
+  },
+  {
+   "tipo": "SEM_RELATO",
+   "dia": "2023-04-27",
+   "slug": "JABOATAO_CENTRO",
+   "generico": "SEM_ALERTA",
+   "hoje": "SEM_ALERTA",
+   "so_chuva": "ALERTA"
+  },
+  {
+   "tipo": "SEM_RELATO",
+   "dia": "2022-05-03",
+   "slug": "JABOATAO_CENTRO",
+   "generico": "SEM_ALERTA",
+   "hoje": "SEM_ALERTA",
+   "so_chuva": "SEM_ALERTA"
+  },
+  {
+   "tipo": "SEM_RELATO",
+   "dia": "2022-05-26",
+   "slug": "JABOATAO_CENTRO",
+   "generico": "SEM_ALERTA",
+   "hoje": "SEM_ALERTA",
+   "so_chuva": "SEM_ALERTA"
+  },
+  {
+   "tipo": "SEM_RELATO",
+   "dia": "2024-06-06",
+   "slug": "JABOATAO_CENTRO",
+   "generico": "SEM_ALERTA",
+   "hoje": "SEM_ALERTA",
+   "so_chuva": "SEM_ALERTA"
+  },
+  {
+   "tipo": "SEM_RELATO",
+   "dia": "2024-05-19",
+   "slug": "JABOATAO_CENTRO",
+   "generico": "SEM_ALERTA",
+   "hoje": "SEM_ALERTA",
+   "so_chuva": "ALERTA"
+  },
+  {
+   "tipo": "SEM_RELATO",
+   "dia": "2025-08-30",
+   "slug": "JABOATAO_CENTRO",
+   "generico": "SEM_ALERTA",
+   "hoje": "SEM_ALERTA",
+   "so_chuva": "SEM_ALERTA"
+  },
+  {
+   "tipo": "SEM_RELATO",
+   "dia": "2023-07-02",
+   "slug": "JABOATAO_CENTRO",
+   "generico": "SEM_ALERTA",
+   "hoje": "SEM_ALERTA",
+   "so_chuva": "SEM_ALERTA"
+  },
+  {
+   "tipo": "SEM_RELATO",
+   "dia": "2025-07-27",
+   "slug": "JABOATAO_CENTRO",
+   "generico": "SEM_ALERTA",
+   "hoje": "SEM_ALERTA",
+   "so_chuva": "SEM_ALERTA"
+  },
+  {
+   "tipo": "SEM_RELATO",
+   "dia": "2026-07-22",
+   "slug": "JABOATAO_CENTRO",
+   "generico": "SEM_ALERTA",
+   "hoje": "SEM_ALERTA",
+   "so_chuva": "SEM_ALERTA"
+  },
+  {
+   "tipo": "SEM_RELATO",
+   "dia": "2026-06-27",
+   "slug": "JABOATAO_CENTRO",
+   "generico": "SEM_ALERTA",
+   "hoje": "SEM_ALERTA",
+   "so_chuva": "SEM_ALERTA"
+  },
+  {
+   "tipo": "SEM_RELATO",
+   "dia": "2022-05-13",
+   "slug": "JABOATAO_CENTRO",
+   "generico": "SEM_ALERTA",
+   "hoje": "SEM_ALERTA",
+   "so_chuva": "SEM_ALERTA"
+  },
+  {
+   "tipo": "SEM_RELATO",
+   "dia": "2022-04-17",
+   "slug": "JABOATAO_CENTRO",
+   "generico": "SEM_ALERTA",
+   "hoje": "SEM_ALERTA",
+   "so_chuva": "ALERTA"
+  },
+  {
+   "tipo": "SEM_RELATO",
+   "dia": "2025-05-15",
+   "slug": "JABOATAO_CENTRO",
+   "generico": "SEM_ALERTA",
+   "hoje": "SEM_ALERTA",
+   "so_chuva": "SEM_ALERTA"
+  },
+  {
+   "tipo": "SEM_RELATO",
+   "dia": "2025-08-31",
+   "slug": "JABOATAO_CENTRO",
+   "generico": "SEM_ALERTA",
+   "hoje": "SEM_ALERTA",
+   "so_chuva": "SEM_ALERTA"
+  },
+  {
+   "tipo": "SEM_RELATO",
+   "dia": "2025-01-29",
+   "slug": "JABOATAO_CENTRO",
+   "generico": "SEM_ALERTA",
+   "hoje": "SEM_ALERTA",
+   "so_chuva": "SEM_ALERTA"
+  },
+  {
+   "tipo": "SEM_RELATO",
+   "dia": "2021-12-25",
+   "slug": "JABOATAO_CENTRO",
+   "generico": "SEM_ALERTA",
+   "hoje": "SEM_ALERTA",
+   "so_chuva": "SEM_ALERTA"
+  },
+  {
+   "tipo": "SEM_RELATO",
+   "dia": "2022-06-06",
+   "slug": "JABOATAO_CENTRO",
+   "generico": "SEM_ALERTA",
+   "hoje": "SEM_ALERTA",
+   "so_chuva": "SEM_ALERTA"
+  },
+  {
+   "tipo": "SEM_RELATO",
+   "dia": "2026-08-04",
+   "slug": "JABOATAO_CENTRO",
+   "generico": "SEM_ALERTA",
+   "hoje": "SEM_ALERTA",
+   "so_chuva": "SEM_ALERTA"
+  },
+  {
+   "tipo": "SEM_RELATO",
+   "dia": "2022-04-08",
+   "slug": "JABOATAO_CENTRO",
+   "generico": "SEM_ALERTA",
+   "hoje": "SEM_ALERTA",
+   "so_chuva": "SEM_ALERTA"
+  },
+  {
+   "tipo": "SEM_RELATO",
+   "dia": "2022-01-28",
+   "slug": "JABOATAO_CENTRO",
+   "generico": "SEM_ALERTA",
+   "hoje": "SEM_ALERTA",
+   "so_chuva": "SEM_ALERTA"
+  },
+  {
+   "tipo": "SEM_RELATO",
+   "dia": "2022-05-23",
+   "slug": "JABOATAO_CENTRO",
+   "generico": "SEM_ALERTA",
+   "hoje": "SEM_ALERTA",
+   "so_chuva": "ALERTA"
+  },
+  {
+   "tipo": "SEM_RELATO",
+   "dia": "2026-02-07",
+   "slug": "JABOATAO_CENTRO",
+   "generico": "SEM_ALERTA",
+   "hoje": "SEM_ALERTA",
+   "so_chuva": "SEM_ALERTA"
+  },
+  {
+   "tipo": "SEM_RELATO",
+   "dia": "2023-03-21",
+   "slug": "JABOATAO_CENTRO",
+   "generico": "SEM_ALERTA",
+   "hoje": "SEM_ALERTA",
+   "so_chuva": "SEM_ALERTA"
+  },
+  {
+   "tipo": "SEM_RELATO",
+   "dia": "2026-07-23",
+   "slug": "JABOATAO_CENTRO",
+   "generico": "SEM_ALERTA",
+   "hoje": "SEM_ALERTA",
+   "so_chuva": "ALERTA"
+  },
+  {
+   "tipo": "SEM_RELATO",
+   "dia": "2022-05-29",
+   "slug": "JABOATAO_CENTRO",
+   "generico": "SEM_ALERTA",
+   "hoje": "SEM_ALERTA",
+   "so_chuva": "SEM_ALERTA"
+  },
+  {
+   "tipo": "SEM_RELATO",
+   "dia": "2024-05-30",
+   "slug": "JABOATAO_CENTRO",
+   "generico": "SEM_ALERTA",
+   "hoje": "SEM_ALERTA",
+   "so_chuva": "SEM_ALERTA"
+  },
+  {
+   "tipo": "SEM_RELATO",
+   "dia": "2026-02-27",
+   "slug": "JABOATAO_CENTRO",
+   "generico": "SEM_ALERTA",
+   "hoje": "SEM_ALERTA",
+   "so_chuva": "SEM_ALERTA"
+  },
+  {
+   "tipo": "SEM_RELATO",
+   "dia": "2023-04-06",
+   "slug": "JABOATAO_CENTRO",
+   "generico": "SEM_ALERTA",
+   "hoje": "SEM_ALERTA",
+   "so_chuva": "ALERTA"
+  },
+  {
+   "tipo": "SEM_RELATO",
+   "dia": "2024-05-15",
+   "slug": "JABOATAO_CENTRO",
+   "generico": "SEM_ALERTA",
+   "hoje": "SEM_ALERTA",
+   "so_chuva": "SEM_ALERTA"
+  },
+  {
+   "tipo": "SEM_RELATO",
+   "dia": "2026-05-12",
+   "slug": "JABOATAO_CENTRO",
+   "generico": "SEM_ALERTA",
+   "hoje": "SEM_ALERTA",
+   "so_chuva": "SEM_ALERTA"
+  },
+  {
+   "tipo": "SEM_RELATO",
+   "dia": "2026-02-14",
+   "slug": "JABOATAO_CENTRO",
+   "generico": "SEM_ALERTA",
+   "hoje": "SEM_ALERTA",
+   "so_chuva": "SEM_ALERTA"
+  },
+  {
+   "tipo": "SEM_RELATO",
+   "dia": "2025-06-19",
+   "slug": "JABOATAO_CENTRO",
+   "generico": "SEM_ALERTA",
+   "hoje": "SEM_ALERTA",
+   "so_chuva": "SEM_ALERTA"
+  },
+  {
+   "tipo": "SEM_RELATO",
+   "dia": "2025-07-11",
+   "slug": "JABOATAO_CENTRO",
+   "generico": "SEM_ALERTA",
+   "hoje": "SEM_ALERTA",
+   "so_chuva": "SEM_ALERTA"
+  },
+  {
+   "tipo": "SEM_RELATO",
+   "dia": "2025-10-01",
+   "slug": "JABOATAO_CENTRO",
+   "generico": "SEM_ALERTA",
+   "hoje": "SEM_ALERTA",
+   "so_chuva": "SEM_ALERTA"
+  },
+  {
+   "tipo": "SEM_RELATO",
+   "dia": "2025-06-22",
+   "slug": "JABOATAO_CENTRO",
+   "generico": "SEM_ALERTA",
+   "hoje": "SEM_ALERTA",
+   "so_chuva": "SEM_ALERTA"
+  },
+  {
+   "tipo": "SEM_RELATO",
+   "dia": "2023-08-18",
+   "slug": "JABOATAO_CENTRO",
+   "generico": "SEM_ALERTA",
+   "hoje": "SEM_ALERTA",
+   "so_chuva": "SEM_ALERTA"
+  },
+  {
+   "tipo": "SEM_RELATO",
+   "dia": "2021-12-13",
+   "slug": "JABOATAO_CENTRO",
+   "generico": "SEM_ALERTA",
+   "hoje": "SEM_ALERTA",
+   "so_chuva": "SEM_ALERTA"
+  },
+  {
+   "tipo": "SEM_RELATO",
+   "dia": "2023-02-09",
+   "slug": "JABOATAO_CENTRO",
+   "generico": "SEM_ALERTA",
+   "hoje": "SEM_ALERTA",
+   "so_chuva": "SEM_ALERTA"
+  },
+  {
+   "tipo": "SEM_RELATO",
+   "dia": "2024-01-13",
+   "slug": "JABOATAO_CENTRO",
+   "generico": "SEM_ALERTA",
+   "hoje": "SEM_ALERTA",
+   "so_chuva": "SEM_ALERTA"
+  },
+  {
+   "tipo": "SEM_RELATO",
+   "dia": "2026-03-28",
+   "slug": "JABOATAO_CENTRO",
+   "generico": "SEM_ALERTA",
+   "hoje": "SEM_ALERTA",
+   "so_chuva": "SEM_ALERTA"
+  },
+  {
+   "tipo": "SEM_RELATO",
+   "dia": "2024-06-19",
+   "slug": "JABOATAO_CENTRO",
+   "generico": "SEM_ALERTA",
+   "hoje": "SEM_ALERTA",
+   "so_chuva": "SEM_ALERTA"
+  },
+  {
+   "tipo": "SEM_RELATO",
+   "dia": "2022-04-29",
+   "slug": "JABOATAO_CENTRO",
+   "generico": "SEM_ALERTA",
+   "hoje": "SEM_ALERTA",
+   "so_chuva": "ALERTA"
+  },
+  {
+   "tipo": "SEM_RELATO",
+   "dia": "2023-12-19",
+   "slug": "JABOATAO_CENTRO",
+   "generico": "SEM_ALERTA",
+   "hoje": "SEM_ALERTA",
+   "so_chuva": "ALERTA"
+  },
+  {
+   "tipo": "SEM_RELATO",
+   "dia": "2024-04-09",
+   "slug": "JABOATAO_CENTRO",
+   "generico": "SEM_ALERTA",
+   "hoje": "SEM_ALERTA",
+   "so_chuva": "ALERTA"
+  },
+  {
+   "tipo": "SEM_RELATO",
+   "dia": "2026-03-26",
+   "slug": "JABOATAO_CENTRO",
+   "generico": "SEM_ALERTA",
+   "hoje": "SEM_ALERTA",
+   "so_chuva": "SEM_ALERTA"
+  },
+  {
+   "tipo": "SEM_RELATO",
+   "dia": "2026-03-31",
+   "slug": "JABOATAO_CENTRO",
+   "generico": "SEM_ALERTA",
+   "hoje": "SEM_ALERTA",
+   "so_chuva": "SEM_ALERTA"
+  },
+  {
+   "tipo": "SEM_RELATO",
+   "dia": "2026-08-27",
+   "slug": "JABOATAO_CENTRO",
+   "generico": "SEM_ALERTA",
+   "hoje": "SEM_ALERTA",
+   "so_chuva": "SEM_ALERTA"
+  },
+  {
+   "tipo": "SEM_RELATO",
+   "dia": "2023-03-30",
+   "slug": "JABOATAO_CENTRO",
+   "generico": "SEM_ALERTA",
+   "hoje": "SEM_ALERTA",
+   "so_chuva": "SEM_ALERTA"
+  },
+  {
+   "tipo": "SEM_RELATO",
+   "dia": "2024-03-08",
+   "slug": "JABOATAO_CENTRO",
+   "generico": "SEM_ALERTA",
+   "hoje": "SEM_ALERTA",
+   "so_chuva": "SEM_ALERTA"
+  },
+  {
+   "tipo": "SEM_RELATO",
+   "dia": "2025-05-24",
+   "slug": "JABOATAO_CENTRO",
+   "generico": "SEM_ALERTA",
+   "hoje": "SEM_ALERTA",
+   "so_chuva": "SEM_ALERTA"
+  },
+  {
+   "tipo": "SEM_RELATO",
+   "dia": "2022-01-11",
+   "slug": "JABOATAO_CENTRO",
+   "generico": "SEM_ALERTA",
+   "hoje": "SEM_ALERTA",
+   "so_chuva": "SEM_ALERTA"
+  },
+  {
+   "tipo": "SEM_RELATO",
+   "dia": "2023-12-21",
+   "slug": "JABOATAO_CENTRO",
+   "generico": "SEM_ALERTA",
+   "hoje": "SEM_ALERTA",
+   "so_chuva": "SEM_ALERTA"
+  },
+  {
+   "tipo": "SEM_RELATO",
+   "dia": "2026-04-06",
+   "slug": "JABOATAO_CENTRO",
+   "generico": "SEM_ALERTA",
+   "hoje": "SEM_ALERTA",
+   "so_chuva": "SEM_ALERTA"
+  },
+  {
+   "tipo": "SEM_RELATO",
+   "dia": "2026-08-03",
+   "slug": "JABOATAO_CENTRO",
+   "generico": "SEM_ALERTA",
+   "hoje": "SEM_ALERTA",
+   "so_chuva": "SEM_ALERTA"
+  },
+  {
+   "tipo": "SEM_RELATO",
+   "dia": "2023-05-22",
+   "slug": "JABOATAO_CENTRO",
+   "generico": "SEM_ALERTA",
+   "hoje": "SEM_ALERTA",
+   "so_chuva": "SEM_ALERTA"
+  },
+  {
+   "tipo": "SEM_RELATO",
+   "dia": "2022-01-14",
+   "slug": "JABOATAO_CENTRO",
+   "generico": "SEM_ALERTA",
+   "hoje": "SEM_ALERTA",
+   "so_chuva": "SEM_ALERTA"
+  },
+  {
+   "tipo": "SEM_RELATO",
+   "dia": "2024-03-13",
+   "slug": "JABOATAO_CENTRO",
+   "generico": "SEM_ALERTA",
+   "hoje": "SEM_ALERTA",
+   "so_chuva": "ALERTA"
+  },
+  {
+   "tipo": "SEM_RELATO",
+   "dia": "2025-06-29",
+   "slug": "JABOATAO_CENTRO",
+   "generico": "SEM_ALERTA",
+   "hoje": "SEM_ALERTA",
+   "so_chuva": "SEM_ALERTA"
+  },
+  {
+   "tipo": "SEM_RELATO",
+   "dia": "2025-03-24",
+   "slug": "JABOATAO_CENTRO",
+   "generico": "SEM_ALERTA",
+   "hoje": "SEM_ALERTA",
+   "so_chuva": "SEM_ALERTA"
+  },
+  {
+   "tipo": "SEM_RELATO",
+   "dia": "2023-04-25",
+   "slug": "JABOATAO_CENTRO",
+   "generico": "SEM_ALERTA",
+   "hoje": "SEM_ALERTA",
+   "so_chuva": "SEM_ALERTA"
+  },
+  {
+   "tipo": "COM_RELATO",
+   "dia": "2023-02-06",
+   "slug": "MASCARENHAS_IMBIRIBEIRA",
+   "generico": "SEM_ALERTA",
+   "hoje": "ALERTA",
+   "so_chuva": "ALERTA"
+  },
+  {
+   "tipo": "COM_RELATO",
+   "dia": "2023-05-24",
+   "slug": "MASCARENHAS_IMBIRIBEIRA",
+   "generico": "ATENCAO",
+   "hoje": "ALERTA",
+   "so_chuva": "ALERTA"
+  },
+  {
+   "tipo": "COM_RELATO",
+   "dia": "2023-06-14",
+   "slug": "MASCARENHAS_IMBIRIBEIRA",
+   "generico": "SEM_ALERTA",
+   "hoje": "ATENCAO",
+   "so_chuva": "SEM_ALERTA"
+  },
+  {
+   "tipo": "COM_RELATO",
+   "dia": "2023-06-27",
+   "slug": "MASCARENHAS_IMBIRIBEIRA",
+   "generico": "SEM_ALERTA",
+   "hoje": "ATENCAO",
+   "so_chuva": "SEM_ALERTA"
+  },
+  {
+   "tipo": "COM_RELATO",
+   "dia": "2023-06-30",
+   "slug": "MASCARENHAS_IMBIRIBEIRA",
+   "generico": "SEM_ALERTA",
+   "hoje": "ALERTA",
+   "so_chuva": "ALERTA"
+  },
+  {
+   "tipo": "COM_RELATO",
+   "dia": "2024-02-16",
+   "slug": "MASCARENHAS_IMBIRIBEIRA",
+   "generico": "ATENCAO",
+   "hoje": "ALERTA",
+   "so_chuva": "ALERTA"
+  },
+  {
+   "tipo": "COM_RELATO",
+   "dia": "2024-02-27",
+   "slug": "MASCARENHAS_IMBIRIBEIRA",
+   "generico": "SEM_ALERTA",
+   "hoje": "ATENCAO",
+   "so_chuva": "SEM_ALERTA"
+  },
+  {
+   "tipo": "COM_RELATO",
+   "dia": "2024-04-04",
+   "slug": "MASCARENHAS_IMBIRIBEIRA",
+   "generico": "SEM_ALERTA",
+   "hoje": "ALERTA",
+   "so_chuva": "ALERTA"
+  },
+  {
+   "tipo": "COM_RELATO",
+   "dia": "2024-05-07",
+   "slug": "MASCARENHAS_IMBIRIBEIRA",
+   "generico": "SEM_ALERTA",
+   "hoje": "ATENCAO",
+   "so_chuva": "SEM_ALERTA"
+  },
+  {
+   "tipo": "COM_RELATO",
+   "dia": "2024-05-28",
+   "slug": "MASCARENHAS_IMBIRIBEIRA",
+   "generico": "SEM_ALERTA",
+   "hoje": "ATENCAO",
+   "so_chuva": "SEM_ALERTA"
+  },
+  {
+   "tipo": "COM_RELATO",
+   "dia": "2024-06-15",
+   "slug": "MASCARENHAS_IMBIRIBEIRA",
+   "generico": "SEM_ALERTA",
+   "hoje": "ATENCAO",
+   "so_chuva": "SEM_ALERTA"
+  },
+  {
+   "tipo": "COM_RELATO",
+   "dia": "2024-06-25",
+   "slug": "MASCARENHAS_IMBIRIBEIRA",
+   "generico": "SEM_ALERTA",
+   "hoje": "ALERTA",
+   "so_chuva": "ALERTA"
+  },
+  {
+   "tipo": "SEM_RELATO",
+   "dia": "2023-04-08",
+   "slug": "MASCARENHAS_IMBIRIBEIRA",
+   "generico": "SEM_ALERTA",
+   "hoje": "ALERTA",
+   "so_chuva": "SEM_ALERTA"
+  },
+  {
+   "tipo": "SEM_RELATO",
+   "dia": "2022-07-02",
+   "slug": "MASCARENHAS_IMBIRIBEIRA",
+   "generico": "SEM_ALERTA",
+   "hoje": "ALERTA",
+   "so_chuva": "SEM_ALERTA"
+  },
+  {
+   "tipo": "SEM_RELATO",
+   "dia": "2024-06-03",
+   "slug": "MASCARENHAS_IMBIRIBEIRA",
+   "generico": "SEM_ALERTA",
+   "hoje": "ATENCAO",
+   "so_chuva": "SEM_ALERTA"
+  },
+  {
+   "tipo": "SEM_RELATO",
+   "dia": "2023-08-20",
+   "slug": "MASCARENHAS_IMBIRIBEIRA",
+   "generico": "SEM_ALERTA",
+   "hoje": "ATENCAO",
+   "so_chuva": "SEM_ALERTA"
+  },
+  {
+   "tipo": "SEM_RELATO",
+   "dia": "2022-01-03",
+   "slug": "MASCARENHAS_IMBIRIBEIRA",
+   "generico": "ATENCAO",
+   "hoje": "ALERTA",
+   "so_chuva": "ALERTA"
+  },
+  {
+   "tipo": "SEM_RELATO",
+   "dia": "2023-06-23",
+   "slug": "MASCARENHAS_IMBIRIBEIRA",
+   "generico": "SEM_ALERTA",
+   "hoje": "ATENCAO",
+   "so_chuva": "SEM_ALERTA"
+  },
+  {
+   "tipo": "SEM_RELATO",
+   "dia": "2022-09-05",
+   "slug": "MASCARENHAS_IMBIRIBEIRA",
+   "generico": "SEM_ALERTA",
+   "hoje": "ATENCAO",
+   "so_chuva": "SEM_ALERTA"
+  },
+  {
+   "tipo": "SEM_RELATO",
+   "dia": "2024-01-10",
+   "slug": "MASCARENHAS_IMBIRIBEIRA",
+   "generico": "SEM_ALERTA",
+   "hoje": "ATENCAO",
+   "so_chuva": "SEM_ALERTA"
+  },
+  {
+   "tipo": "SEM_RELATO",
+   "dia": "2025-04-24",
+   "slug": "MASCARENHAS_IMBIRIBEIRA",
+   "generico": "SEM_ALERTA",
+   "hoje": "ATENCAO",
+   "so_chuva": "SEM_ALERTA"
+  },
+  {
+   "tipo": "SEM_RELATO",
+   "dia": "2022-01-15",
+   "slug": "MASCARENHAS_IMBIRIBEIRA",
+   "generico": "SEM_ALERTA",
+   "hoje": "ATENCAO",
+   "so_chuva": "SEM_ALERTA"
+  },
+  {
+   "tipo": "SEM_RELATO",
+   "dia": "2025-06-17",
+   "slug": "MASCARENHAS_IMBIRIBEIRA",
+   "generico": "SEM_ALERTA",
+   "hoje": "ALERTA",
+   "so_chuva": "SEM_ALERTA"
+  },
+  {
+   "tipo": "SEM_RELATO",
+   "dia": "2022-08-27",
+   "slug": "MASCARENHAS_IMBIRIBEIRA",
+   "generico": "SEM_ALERTA",
+   "hoje": "ATENCAO",
+   "so_chuva": "SEM_ALERTA"
+  },
+  {
+   "tipo": "SEM_RELATO",
+   "dia": "2023-06-29",
+   "slug": "MASCARENHAS_IMBIRIBEIRA",
+   "generico": "SEM_ALERTA",
+   "hoje": "ATENCAO",
+   "so_chuva": "SEM_ALERTA"
+  },
+  {
+   "tipo": "SEM_RELATO",
+   "dia": "2025-05-20",
+   "slug": "MASCARENHAS_IMBIRIBEIRA",
+   "generico": "SEM_ALERTA",
+   "hoje": "ATENCAO",
+   "so_chuva": "SEM_ALERTA"
+  },
+  {
+   "tipo": "SEM_RELATO",
+   "dia": "2022-02-17",
+   "slug": "MASCARENHAS_IMBIRIBEIRA",
+   "generico": "SEM_ALERTA",
+   "hoje": "ALERTA",
+   "so_chuva": "SEM_ALERTA"
+  },
+  {
+   "tipo": "SEM_RELATO",
+   "dia": "2026-05-26",
+   "slug": "MASCARENHAS_IMBIRIBEIRA",
+   "generico": "SEM_ALERTA",
+   "hoje": "ATENCAO",
+   "so_chuva": "SEM_ALERTA"
+  },
+  {
+   "tipo": "SEM_RELATO",
+   "dia": "2022-05-30",
+   "slug": "MASCARENHAS_IMBIRIBEIRA",
+   "generico": "SEM_ALERTA",
+   "hoje": "ATENCAO",
+   "so_chuva": "SEM_ALERTA"
+  },
+  {
+   "tipo": "SEM_RELATO",
+   "dia": "2022-10-06",
+   "slug": "MASCARENHAS_IMBIRIBEIRA",
+   "generico": "SEM_ALERTA",
+   "hoje": "ALERTA",
+   "so_chuva": "ALERTA"
+  },
+  {
+   "tipo": "SEM_RELATO",
+   "dia": "2023-04-27",
+   "slug": "MASCARENHAS_IMBIRIBEIRA",
+   "generico": "SEM_ALERTA",
+   "hoje": "ATENCAO",
+   "so_chuva": "SEM_ALERTA"
+  },
+  {
+   "tipo": "SEM_RELATO",
+   "dia": "2026-06-07",
+   "slug": "MASCARENHAS_IMBIRIBEIRA",
+   "generico": "SEM_ALERTA",
+   "hoje": "ATENCAO",
+   "so_chuva": "SEM_ALERTA"
+  },
+  {
+   "tipo": "SEM_RELATO",
+   "dia": "2022-05-03",
+   "slug": "MASCARENHAS_IMBIRIBEIRA",
+   "generico": "SEM_ALERTA",
+   "hoje": "ALERTA",
+   "so_chuva": "ALERTA"
+  },
+  {
+   "tipo": "SEM_RELATO",
+   "dia": "2022-05-26",
+   "slug": "MASCARENHAS_IMBIRIBEIRA",
+   "generico": "SEM_ALERTA",
+   "hoje": "ATENCAO",
+   "so_chuva": "SEM_ALERTA"
+  },
+  {
+   "tipo": "SEM_RELATO",
+   "dia": "2024-06-06",
+   "slug": "MASCARENHAS_IMBIRIBEIRA",
+   "generico": "SEM_ALERTA",
+   "hoje": "ALERTA",
+   "so_chuva": "SEM_ALERTA"
+  },
+  {
+   "tipo": "SEM_RELATO",
+   "dia": "2026-04-12",
+   "slug": "MASCARENHAS_IMBIRIBEIRA",
+   "generico": "SEM_ALERTA",
+   "hoje": "ATENCAO",
+   "so_chuva": "SEM_ALERTA"
+  },
+  {
+   "tipo": "SEM_RELATO",
+   "dia": "2025-08-30",
+   "slug": "MASCARENHAS_IMBIRIBEIRA",
+   "generico": "SEM_ALERTA",
+   "hoje": "ATENCAO",
+   "so_chuva": "SEM_ALERTA"
+  },
+  {
+   "tipo": "SEM_RELATO",
+   "dia": "2023-07-02",
+   "slug": "MASCARENHAS_IMBIRIBEIRA",
+   "generico": "SEM_ALERTA",
+   "hoje": "ATENCAO",
+   "so_chuva": "SEM_ALERTA"
+  },
+  {
+   "tipo": "SEM_RELATO",
+   "dia": "2022-05-31",
+   "slug": "MASCARENHAS_IMBIRIBEIRA",
+   "generico": "SEM_ALERTA",
+   "hoje": "ATENCAO",
+   "so_chuva": "SEM_ALERTA"
+  },
+  {
+   "tipo": "SEM_RELATO",
+   "dia": "2022-06-20",
+   "slug": "MASCARENHAS_IMBIRIBEIRA",
+   "generico": "SEM_ALERTA",
+   "hoje": "ATENCAO",
+   "so_chuva": "SEM_ALERTA"
+  },
+  {
+   "tipo": "SEM_RELATO",
+   "dia": "2025-07-27",
+   "slug": "MASCARENHAS_IMBIRIBEIRA",
+   "generico": "SEM_ALERTA",
+   "hoje": "ATENCAO",
+   "so_chuva": "SEM_ALERTA"
+  },
+  {
+   "tipo": "SEM_RELATO",
+   "dia": "2026-06-27",
+   "slug": "MASCARENHAS_IMBIRIBEIRA",
+   "generico": "SEM_ALERTA",
+   "hoje": "ALERTA",
+   "so_chuva": "ALERTA"
+  },
+  {
+   "tipo": "SEM_RELATO",
+   "dia": "2022-05-13",
+   "slug": "MASCARENHAS_IMBIRIBEIRA",
+   "generico": "SEM_ALERTA",
+   "hoje": "ALERTA",
+   "so_chuva": "SEM_ALERTA"
+  },
+  {
+   "tipo": "SEM_RELATO",
+   "dia": "2024-02-28",
+   "slug": "MASCARENHAS_IMBIRIBEIRA",
+   "generico": "SEM_ALERTA",
+   "hoje": "ATENCAO",
+   "so_chuva": "SEM_ALERTA"
+  },
+  {
+   "tipo": "SEM_RELATO",
+   "dia": "2022-04-17",
+   "slug": "MASCARENHAS_IMBIRIBEIRA",
+   "generico": "SEM_ALERTA",
+   "hoje": "ATENCAO",
+   "so_chuva": "SEM_ALERTA"
+  },
+  {
+   "tipo": "SEM_RELATO",
+   "dia": "2022-07-04",
+   "slug": "MASCARENHAS_IMBIRIBEIRA",
+   "generico": "SEM_ALERTA",
+   "hoje": "ATENCAO",
+   "so_chuva": "SEM_ALERTA"
+  },
+  {
+   "tipo": "SEM_RELATO",
+   "dia": "2025-05-15",
+   "slug": "MASCARENHAS_IMBIRIBEIRA",
+   "generico": "SEM_ALERTA",
+   "hoje": "ATENCAO",
+   "so_chuva": "SEM_ALERTA"
+  },
+  {
+   "tipo": "SEM_RELATO",
+   "dia": "2025-08-31",
+   "slug": "MASCARENHAS_IMBIRIBEIRA",
+   "generico": "SEM_ALERTA",
+   "hoje": "ATENCAO",
+   "so_chuva": "SEM_ALERTA"
+  },
+  {
+   "tipo": "SEM_RELATO",
+   "dia": "2023-05-29",
+   "slug": "MASCARENHAS_IMBIRIBEIRA",
+   "generico": "SEM_ALERTA",
+   "hoje": "ATENCAO",
+   "so_chuva": "SEM_ALERTA"
+  },
+  {
+   "tipo": "SEM_RELATO",
+   "dia": "2021-12-25",
+   "slug": "MASCARENHAS_IMBIRIBEIRA",
+   "generico": "SEM_ALERTA",
+   "hoje": "ALERTA",
+   "so_chuva": "ALERTA"
+  },
+  {
+   "tipo": "SEM_RELATO",
+   "dia": "2024-05-17",
+   "slug": "MASCARENHAS_IMBIRIBEIRA",
+   "generico": "SEM_ALERTA",
+   "hoje": "ATENCAO",
+   "so_chuva": "SEM_ALERTA"
+  },
+  {
+   "tipo": "SEM_RELATO",
+   "dia": "2026-08-04",
+   "slug": "MASCARENHAS_IMBIRIBEIRA",
+   "generico": "SEM_ALERTA",
+   "hoje": "ATENCAO",
+   "so_chuva": "SEM_ALERTA"
+  },
+  {
+   "tipo": "SEM_RELATO",
+   "dia": "2022-04-08",
+   "slug": "MASCARENHAS_IMBIRIBEIRA",
+   "generico": "SEM_ALERTA",
+   "hoje": "ALERTA",
+   "so_chuva": "ALERTA"
+  },
+  {
+   "tipo": "SEM_RELATO",
+   "dia": "2024-04-26",
+   "slug": "MASCARENHAS_IMBIRIBEIRA",
+   "generico": "SEM_ALERTA",
+   "hoje": "ALERTA",
+   "so_chuva": "ALERTA"
+  },
+  {
+   "tipo": "SEM_RELATO",
+   "dia": "2022-01-28",
+   "slug": "MASCARENHAS_IMBIRIBEIRA",
+   "generico": "ATENCAO",
+   "hoje": "ALERTA",
+   "so_chuva": "SEM_ALERTA"
+  },
+  {
+   "tipo": "SEM_RELATO",
+   "dia": "2022-01-21",
+   "slug": "MASCARENHAS_IMBIRIBEIRA",
+   "generico": "SEM_ALERTA",
+   "hoje": "ATENCAO",
+   "so_chuva": "SEM_ALERTA"
+  },
+  {
+   "tipo": "SEM_RELATO",
+   "dia": "2023-03-21",
+   "slug": "MASCARENHAS_IMBIRIBEIRA",
+   "generico": "SEM_ALERTA",
+   "hoje": "ALERTA",
+   "so_chuva": "ALERTA"
+  },
+  {
+   "tipo": "SEM_RELATO",
+   "dia": "2026-07-23",
+   "slug": "MASCARENHAS_IMBIRIBEIRA",
+   "generico": "SEM_ALERTA",
+   "hoje": "ATENCAO",
+   "so_chuva": "SEM_ALERTA"
+  },
+  {
+   "tipo": "SEM_RELATO",
+   "dia": "2022-05-29",
+   "slug": "MASCARENHAS_IMBIRIBEIRA",
+   "generico": "SEM_ALERTA",
+   "hoje": "ATENCAO",
+   "so_chuva": "SEM_ALERTA"
+  },
+  {
+   "tipo": "SEM_RELATO",
+   "dia": "2024-05-30",
+   "slug": "MASCARENHAS_IMBIRIBEIRA",
+   "generico": "SEM_ALERTA",
+   "hoje": "ATENCAO",
+   "so_chuva": "SEM_ALERTA"
+  },
+  {
+   "tipo": "SEM_RELATO",
+   "dia": "2025-01-30",
+   "slug": "MASCARENHAS_IMBIRIBEIRA",
+   "generico": "SEM_ALERTA",
+   "hoje": "SEM_ALERTA",
+   "so_chuva": "SEM_ALERTA"
+  },
+  {
+   "tipo": "SEM_RELATO",
+   "dia": "2026-02-27",
+   "slug": "MASCARENHAS_IMBIRIBEIRA",
+   "generico": "SEM_ALERTA",
+   "hoje": "ALERTA",
+   "so_chuva": "SEM_ALERTA"
+  },
+  {
+   "tipo": "SEM_RELATO",
+   "dia": "2023-01-01",
+   "slug": "MASCARENHAS_IMBIRIBEIRA",
+   "generico": "SEM_ALERTA",
+   "hoje": "ATENCAO",
+   "so_chuva": "SEM_ALERTA"
+  },
+  {
+   "tipo": "SEM_RELATO",
+   "dia": "2026-05-12",
+   "slug": "MASCARENHAS_IMBIRIBEIRA",
+   "generico": "SEM_ALERTA",
+   "hoje": "ATENCAO",
+   "so_chuva": "SEM_ALERTA"
+  },
+  {
+   "tipo": "SEM_RELATO",
+   "dia": "2025-06-19",
+   "slug": "MASCARENHAS_IMBIRIBEIRA",
+   "generico": "SEM_ALERTA",
+   "hoje": "ALERTA",
+   "so_chuva": "SEM_ALERTA"
+  },
+  {
+   "tipo": "SEM_RELATO",
+   "dia": "2025-10-01",
+   "slug": "MASCARENHAS_IMBIRIBEIRA",
+   "generico": "SEM_ALERTA",
+   "hoje": "ATENCAO",
+   "so_chuva": "SEM_ALERTA"
+  },
+  {
+   "tipo": "SEM_RELATO",
+   "dia": "2023-08-18",
+   "slug": "MASCARENHAS_IMBIRIBEIRA",
+   "generico": "SEM_ALERTA",
+   "hoje": "ATENCAO",
+   "so_chuva": "SEM_ALERTA"
+  },
+  {
+   "tipo": "SEM_RELATO",
+   "dia": "2021-12-13",
+   "slug": "MASCARENHAS_IMBIRIBEIRA",
+   "generico": "SEM_ALERTA",
+   "hoje": "ATENCAO",
+   "so_chuva": "SEM_ALERTA"
+  },
+  {
+   "tipo": "SEM_RELATO",
+   "dia": "2026-04-07",
+   "slug": "MASCARENHAS_IMBIRIBEIRA",
+   "generico": "SEM_ALERTA",
+   "hoje": "ALERTA",
+   "so_chuva": "SEM_ALERTA"
+  },
+  {
+   "tipo": "SEM_RELATO",
+   "dia": "2024-01-13",
+   "slug": "MASCARENHAS_IMBIRIBEIRA",
+   "generico": "SEM_ALERTA",
+   "hoje": "ALERTA",
+   "so_chuva": "ALERTA"
+  },
+  {
+   "tipo": "SEM_RELATO",
+   "dia": "2023-03-29",
+   "slug": "MASCARENHAS_IMBIRIBEIRA",
+   "generico": "SEM_ALERTA",
+   "hoje": "ALERTA",
+   "so_chuva": "ALERTA"
+  },
+  {
+   "tipo": "SEM_RELATO",
+   "dia": "2025-01-27",
+   "slug": "MASCARENHAS_IMBIRIBEIRA",
+   "generico": "SEM_ALERTA",
+   "hoje": "ALERTA",
+   "so_chuva": "ALERTA"
+  },
+  {
+   "tipo": "SEM_RELATO",
+   "dia": "2024-06-19",
+   "slug": "MASCARENHAS_IMBIRIBEIRA",
+   "generico": "SEM_ALERTA",
+   "hoje": "ATENCAO",
+   "so_chuva": "SEM_ALERTA"
+  },
+  {
+   "tipo": "SEM_RELATO",
+   "dia": "2022-04-29",
+   "slug": "MASCARENHAS_IMBIRIBEIRA",
+   "generico": "SEM_ALERTA",
+   "hoje": "ATENCAO",
+   "so_chuva": "SEM_ALERTA"
+  },
+  {
+   "tipo": "SEM_RELATO",
+   "dia": "2024-04-09",
+   "slug": "MASCARENHAS_IMBIRIBEIRA",
+   "generico": "SEM_ALERTA",
+   "hoje": "ATENCAO",
+   "so_chuva": "SEM_ALERTA"
+  },
+  {
+   "tipo": "SEM_RELATO",
+   "dia": "2023-03-30",
+   "slug": "MASCARENHAS_IMBIRIBEIRA",
+   "generico": "SEM_ALERTA",
+   "hoje": "ATENCAO",
+   "so_chuva": "SEM_ALERTA"
+  },
+  {
+   "tipo": "SEM_RELATO",
+   "dia": "2022-06-04",
+   "slug": "MASCARENHAS_IMBIRIBEIRA",
+   "generico": "SEM_ALERTA",
+   "hoje": "ATENCAO",
+   "so_chuva": "SEM_ALERTA"
+  },
+  {
+   "tipo": "SEM_RELATO",
+   "dia": "2022-01-11",
+   "slug": "MASCARENHAS_IMBIRIBEIRA",
+   "generico": "SEM_ALERTA",
+   "hoje": "ATENCAO",
+   "so_chuva": "SEM_ALERTA"
+  },
+  {
+   "tipo": "SEM_RELATO",
+   "dia": "2023-12-21",
+   "slug": "MASCARENHAS_IMBIRIBEIRA",
+   "generico": "SEM_ALERTA",
+   "hoje": "ALERTA",
+   "so_chuva": "SEM_ALERTA"
+  },
+  {
+   "tipo": "SEM_RELATO",
+   "dia": "2024-07-06",
+   "slug": "MASCARENHAS_IMBIRIBEIRA",
+   "generico": "SEM_ALERTA",
+   "hoje": "ATENCAO",
+   "so_chuva": "ALERTA"
+  },
+  {
+   "tipo": "SEM_RELATO",
+   "dia": "2026-08-03",
+   "slug": "MASCARENHAS_IMBIRIBEIRA",
+   "generico": "SEM_ALERTA",
+   "hoje": "ATENCAO",
+   "so_chuva": "SEM_ALERTA"
+  },
+  {
+   "tipo": "SEM_RELATO",
+   "dia": "2025-09-30",
+   "slug": "MASCARENHAS_IMBIRIBEIRA",
+   "generico": "SEM_ALERTA",
+   "hoje": "ATENCAO",
+   "so_chuva": "SEM_ALERTA"
+  },
+  {
+   "tipo": "SEM_RELATO",
+   "dia": "2022-01-04",
+   "slug": "MASCARENHAS_IMBIRIBEIRA",
+   "generico": "SEM_ALERTA",
+   "hoje": "ATENCAO",
+   "so_chuva": "ALERTA"
+  },
+  {
+   "tipo": "SEM_RELATO",
+   "dia": "2022-06-29",
+   "slug": "MASCARENHAS_IMBIRIBEIRA",
+   "generico": "SEM_ALERTA",
+   "hoje": "ATENCAO",
+   "so_chuva": "SEM_ALERTA"
+  },
+  {
+   "tipo": "SEM_RELATO",
+   "dia": "2025-06-29",
+   "slug": "MASCARENHAS_IMBIRIBEIRA",
+   "generico": "SEM_ALERTA",
+   "hoje": "ATENCAO",
+   "so_chuva": "SEM_ALERTA"
+  },
+  {
+   "tipo": "SEM_RELATO",
+   "dia": "2023-02-23",
+   "slug": "MASCARENHAS_IMBIRIBEIRA",
+   "generico": "SEM_ALERTA",
+   "hoje": "ATENCAO",
+   "so_chuva": "SEM_ALERTA"
+  },
+  {
+   "tipo": "SEM_RELATO",
+   "dia": "2022-04-06",
+   "slug": "MASCARENHAS_IMBIRIBEIRA",
+   "generico": "SEM_ALERTA",
+   "hoje": "ALERTA",
+   "so_chuva": "SEM_ALERTA"
+  },
+  {
+   "tipo": "SEM_RELATO",
+   "dia": "2023-04-25",
+   "slug": "MASCARENHAS_IMBIRIBEIRA",
+   "generico": "SEM_ALERTA",
+   "hoje": "ATENCAO",
+   "so_chuva": "SEM_ALERTA"
+  }
+ ],
+ "hashes": {
+  "generico_json": "e024a16c44b0f25a3df68c7415391a74e525652813d68ae9e713cd936bc2e0cb",
+  "captacao_montante": "577bf070395b593a2fd99b4b05e550524ad69550b61dc6e5d64f653183223c80",
+  "terreno_json": "e0ecde6049164ead20284342b06afa442cc7c37ff292b68caa58d17b4c9d254d",
+  "catalogo": "a94cf3c1509c2f234bb187996e9cbb60044bcc25571b642facb4fb69f4592082",
+  "serie10min_AGAMENON_DERBY": "691bc78528571a647e46ada8c8e42e1f9ec37a22360a5f53a426a2405b6dfcd4",
+  "serie10min_AV_RECIFE_IBURA": "24fb1239171356a5085cf0e007d889de609ed7cd47438dc84a0882c6fa81ce0d",
+  "serie10min_CIN_UFPE": "a236923a1d32f2c1b53823ceda3d9fe369ede018c50dd478b2878c4c7e89c236",
+  "serie10min_JABOATAO_CENTRO": "78d778ffe7d95e1230aa299d1c003348461f249ca643fa7457ec3bf2a299e1e3",
+  "serie10min_MASCARENHAS_IMBIRIBEIRA": "47abbf2070d4ead377e82f591395092b11653bc854794cc7cf48dd6f9ee9baf0",
+  "git_ia": "f877833a3bdfb72a99a9f8ffa8627de3e404b6a6"
+ }
+}

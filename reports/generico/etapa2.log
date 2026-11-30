@@ -1,0 +1,6 @@
+AV_RECIFE_IBURA | ALERTA/ano genérico 0.0 FORTE/ano 12.73 | {'generico': 0.0, 'hoje': 0.0, 'so_chuva': 0.4424882629107981}
+CIN_UFPE | ALERTA/ano genérico 0.0 FORTE/ano 16.92 | {'generico': 0.0, 'hoje': 0.0, 'so_chuva': 0.20149253731343286}
+AGAMENON_DERBY | ALERTA/ano genérico 0.0 FORTE/ano 17.08 | {'generico': 0.0, 'hoje': 0.31891891891891894, 'so_chuva': 0.14324324324324328}
+JABOATAO_CENTRO | ALERTA/ano genérico 0.0 FORTE/ano 11.84 | {'generico': None, 'hoje': None, 'so_chuva': None}
+MASCARENHAS_IMBIRIBEIRA | ALERTA/ano genérico 0.0 FORTE/ano 11.25 | {'generico': 0.0, 'hoje': 0.19736842105263158, 'so_chuva': 0.32894736842105265}
+somado (5 pontos): {'generico': 0.0, 'hoje': 0.16944444444444445, 'so_chuva': 0.29166666666666663} | critério: {'1_generico_ge_hoje': False, '2_generico_gt_so_chuva': False, '3_alerta_le_forte_em_4_de_5': True, 'pontos_alerta_le_forte': 5, 'passa': False}
