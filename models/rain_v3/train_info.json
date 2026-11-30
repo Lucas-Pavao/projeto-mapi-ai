@@ -1,0 +1,29 @@
+{
+  "train_rows": 248662,
+  "train_from": "2021-09-01 06:00:00+00:00",
+  "train_to": "2024-07-03 08:00:00+00:00",
+  "best_iteration": {
+    "gb_rede": {
+      "q_1h": 170,
+      "MEDIA_1h": 109,
+      "FORTE_1h": 145,
+      "q_3h": 106,
+      "MEDIA_3h": 88,
+      "FORTE_3h": 44,
+      "q_6h": 129,
+      "MEDIA_6h": 70,
+      "FORTE_6h": 25
+    },
+    "gb_rede_om": {
+      "q_1h": 112,
+      "MEDIA_1h": 116,
+      "FORTE_1h": 208,
+      "q_3h": 114,
+      "MEDIA_3h": 59,
+      "FORTE_3h": 61,
+      "q_6h": 153,
+      "MEDIA_6h": 57,
+      "FORTE_6h": 32
+    }
+  }
+}

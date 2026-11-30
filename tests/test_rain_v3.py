@@ -77,3 +77,24 @@ def test_saidas_do_rain_v3_nao_tocam_as_do_rain_v1():
     outs = json.loads(subprocess.run([sys.executable, "-c", code], env=env, capture_output=True, text=True, check=True).stdout)
     for o in outs:
         assert "rain_v3" in o, o
+
+
+def test_regras_de_alerta_usam_o_modelo_servido_em_1h():
+    from mapi_ai.rain import alert_rules as AR
+    assert AR.modelo_1h({"horizons": {"1h": {"model": "gb_rede_om"}}}) == "gb_rede_om"
+    assert AR.modelo_1h({"horizons": {"1h": {"model": "gb_rede"}}}) == "gb_rede"
+
+
+def test_avisos_antes_de_comecar_a_chover():
+    from mapi_ai.rain import alert_rules as AR
+    n = 30
+    rows = pd.DataFrame({"slug": ["X"] * n})
+    p = np.zeros(n); p[8:12] = 0.9                                     # aviso liga em 8
+    p10 = np.zeros(n); p10[9:12] = 5.0
+    p30 = np.full(n, 1.0)
+    p60 = np.zeros(n); p60[10:] = 10.0                                 # no passo 8 ainda não chovia no ponto
+    ev = pd.DataFrame({"slug": ["X"], "i": [11]})
+    r = AR.evaluate_rules(rows, p, p10, p30, ev, 0.5, 0.5, 0, p60=p60)
+    assert r["avisados"] == 1 and r["avisados_antes_de_chover"] == 1
+    p60b = np.full(n, 10.0)                                            # já chovia: não conta
+    assert AR.evaluate_rules(rows, p, p10, p30, ev, 0.5, 0.5, 0, p60=p60b)["avisados_antes_de_chover"] == 0

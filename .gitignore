@@ -16,3 +16,8 @@ models/rain_v1b/relogio_ingenuo/
 # Derivados do alerta por regressão (regenerar com scripts/reproduzir_regressao.sh)
 reports/regressao/*.pkl.gz
 data/rain/dataset_*.pkl.gz
+
+# rain_v3 (bloco B do dado genérico): derivados que regeneram com MAPI_RAIN_VERSION=rain_v3
+data/rain_v3/*.pkl.gz
+data/rain_v3/simulacao/
+models/rain_v3/simulacao/

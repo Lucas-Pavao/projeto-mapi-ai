@@ -1,0 +1,105 @@
+{
+ "pre_registro": "projeto-mapi-api/docs/PRE-REGISTRO-PERFIL-CHUVA.md",
+ "versao_a": "rain_v1p",
+ "criterio": "menor MAE médio do pico de 10 min (q50) nos 3 horizontes entre (a) e (b); empate (IC95 da diferença com zero) fica (b)",
+ "horizontes": {
+  "1h": {
+   "linhas_com_chuva": 10570,
+   "dias": 246,
+   "pico_medido_mm": {
+    "mediana": 1.8,
+    "p95": 6.9
+   },
+   "mae_mm": {
+    "u": 2.406,
+    "b": 2.273,
+    "a": 2.032
+   },
+   "vies_mm": {
+    "u": -2.406,
+    "b": -2.261,
+    "a": -1.863
+   },
+   "diferenca_mae_a_menos_b": {
+    "valor": -0.241,
+    "ic95": [
+     -0.28,
+     -0.198
+    ]
+   },
+   "cobertura_q95_pico_a": 0.653,
+   "best_iteration_a": 232
+  },
+  "3h": {
+   "linhas_com_chuva": 25537,
+   "dias": 265,
+   "pico_medido_mm": {
+    "mediana": 1.97,
+    "p95": 7.5
+   },
+   "mae_mm": {
+    "u": 2.55,
+    "b": 2.343,
+    "a": 2.032
+   },
+   "vies_mm": {
+    "u": -2.55,
+    "b": -2.318,
+    "a": -1.847
+   },
+   "diferenca_mae_a_menos_b": {
+    "valor": -0.311,
+    "ic95": [
+     -0.346,
+     -0.273
+    ]
+   },
+   "cobertura_q95_pico_a": 0.792,
+   "best_iteration_a": 101
+  },
+  "6h": {
+   "linhas_com_chuva": 41940,
+   "dias": 278,
+   "pico_medido_mm": {
+    "mediana": 2.0,
+    "p95": 7.8
+   },
+   "mae_mm": {
+    "u": 2.719,
+    "b": 2.453,
+    "a": 2.078
+   },
+   "vies_mm": {
+    "u": -2.719,
+    "b": -2.423,
+    "a": -1.809
+   },
+   "diferenca_mae_a_menos_b": {
+    "valor": -0.375,
+    "ic95": [
+     -0.423,
+     -0.33
+    ]
+   },
+   "cobertura_q95_pico_a": 0.842,
+   "best_iteration_a": 124
+  }
+ },
+ "fracao_bloco_alternado": {
+  "1h": 0.3479,
+  "3h": 0.2347,
+  "6h": 0.1931
+ },
+ "resultado": {
+  "mae_medio": {
+   "a": 2.047,
+   "b": 2.356
+  },
+  "diferenca_media_a_menos_b_ic95": [
+   -0.332,
+   -0.285
+  ],
+  "empate": false,
+  "escolha": "a"
+ }
+}

@@ -62,9 +62,11 @@ def machine(p, p10, p30, on_thr, off_thr, min_dur_steps):
     return on, changes
 
 
-def evaluate_rules(rows, p_any, p10, p30, ev, on_thr, off_thr, min_dur_steps, h=1):
+def evaluate_rules(rows, p_any, p10, p30, ev, on_thr, off_thr, min_dur_steps, h=1, p60=None):
+    """p60 (opcional): chuva medida no ponto nos 60 min até o passo; conta os avisos que ligaram antes de chover (< 0,2 mm)."""
     n_h = h * 6
     lead, changes, false_raw, false_grp, episodes, groups = [], 0, 0, 0, 0, 0
+    antes = 0
     for slug, idx in rows.groupby("slug").indices.items():
         idx = np.sort(idx)
         on, ch = machine(p_any[idx], p10[idx], p30[idx], on_thr, off_thr, min_dur_steps)
@@ -75,6 +77,9 @@ def evaluate_rules(rows, p_any, p10, p30, ev, on_thr, off_thr, min_dur_steps, h=
         for c in cs:
             w = np.flatnonzero(on[max(0, c - n_h):c])
             lead.append(0.0 if len(w) == 0 else float((c - (max(0, c - n_h) + w[0])) * 10))
+            if p60 is not None and len(w):
+                v = p60[idx][max(0, c - n_h) + w[0]]
+                antes += int((not np.isnan(v)) and v < DRY_MM)
         st = np.flatnonzero(on & ~np.r_[False, on[:-1]])
         en = np.flatnonzero(on & ~np.r_[on[1:], False])
         episodes += len(st)
@@ -106,14 +111,20 @@ def evaluate_rules(rows, p_any, p10, p30, ev, on_thr, off_thr, min_dur_steps, h=
     return {"eventos": int(len(lead)), "avisados": int((lead > 0).sum()), "antecedencia_mediana_min": float(np.median(lead)) if len(lead) else 0.0,
             "antecedencia_ic95": [float(np.quantile(bs, .025)), float(np.quantile(bs, .975))],
             "trocas_por_evento": changes / ne, "episodios": int(episodes), "eventos_agrupados": int(groups),
-            "falsos_por_evento_antes_do_agrupamento": false_raw / ne, "falsos_por_evento_depois": false_grp / ne}
+            "falsos_por_evento_antes_do_agrupamento": false_raw / ne, "falsos_por_evento_depois": false_grp / ne,
+            "avisados_antes_de_chover": int(antes) if p60 is not None else None}
+
+
+def modelo_1h(meta: dict) -> str:
+    """O modelo servido em 1 h (o do metadata): as regras são escolhidas com a probabilidade que vai ao ar."""
+    return meta["horizons"]["1h"]["model"]
 
 
 def run():
     meta = json.loads((C.MODELS_DIR / "metadata.json").read_text())
     on_thr = meta["horizons"]["1h"]["alert_threshold_FORTE"]
     import joblib
-    model = joblib.load(C.MODELS_DIR / "gb_rede.joblib")
+    model = joblib.load(C.MODELS_DIR / f"{modelo_1h(meta)}.joblib")
     sims = {o: S.simulated_dataset("estavel", o) for o in S.OFFSETS}
     out = {"regra": __doc__.split("REGRA DE ESCOLHA (escrita antes de rodar):")[1].strip(), "L_liga": on_thr, "partes": {}}
     data = {}
@@ -122,11 +133,12 @@ def run():
         rows = S.truth_rows(held[S.TRAIN_OFFSET])
         p_any = np.max(np.vstack([model.predict(held[o])["pFORTE_1h"].to_numpy() for o in S.OFFSETS]), axis=0)
         last = held[max(S.OFFSETS)]
-        data[part] = (rows, p_any, last.p_10.to_numpy(), last.p_30.to_numpy(), E.events(rows, C.THRESHOLDS["FORTE"]))
+        data[part] = (rows, p_any, last.p_10.to_numpy(), last.p_30.to_numpy(), E.events(rows, C.THRESHOLDS["FORTE"]),
+                      last.p_60.to_numpy())
     # sem histerese (o que a API fazia até aqui) e "sem regra nenhuma" (aviso cru por passo, como no relatório da Fase 3)
     def ev(part, f, md):
-        rows, p, p10, p30, evs = data[part]
-        return evaluate_rules(rows, p, p10, p30, evs, on_thr, on_thr * f, md // 10)
+        rows, p, p10, p30, evs, p60 = data[part]
+        return evaluate_rules(rows, p, p10, p30, evs, on_thr, on_thr * f, md // 10, p60=p60)
     base_v = ev("valid", 1.0, 0)
     grid = {f: ev("valid", f, 0) for f in OFF_FACTORS}
     ok = {f: r for f, r in grid.items() if r["avisados"] >= base_v["avisados"] and r["antecedencia_mediana_min"] >= base_v["antecedencia_mediana_min"]}

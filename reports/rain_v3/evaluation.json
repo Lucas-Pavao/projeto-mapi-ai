@@ -1,0 +1,1727 @@
+{
+  "attribution": "DADOS DA REDE OBSERVACIONAL DO CEMADEN/MCTIC",
+  "selection_criterion": "por horizonte: menor erro de quantil (pinball médio de 50%, 80% e 95%) na validação; fica o modelo mais simples cuja diferença para o melhor tem IC 95% contendo zero (bootstrap pareado por bloco de dia, 1000 reamostras)",
+  "alert_rule": "limiar de probabilidade com o maior CSI por linha na validação",
+  "thresholds_mm_h": {
+    "MEDIA": 5.03,
+    "FORTE": 25.15
+  },
+  "quantiles": [
+    0.5,
+    0.8,
+    0.95
+  ],
+  "horizons": {
+    "1h": {
+      "validacao": [
+        {
+          "modelo": "climatologia",
+          "pinball_validacao": 0.11952012162944446,
+          "diff_para_o_melhor": 0.045684041310643894,
+          "ic95": [
+            0.033910709577426396,
+            0.05924839261403715
+          ],
+          "empata_com_o_melhor": false
+        },
+        {
+          "modelo": "persistencia",
+          "pinball_validacao": 0.0858334732814168,
+          "diff_para_o_melhor": 0.011997392962616229,
+          "ic95": [
+            0.009284298643392615,
+            0.015468615573203465
+          ],
+          "empata_com_o_melhor": false
+        },
+        {
+          "modelo": "open_meteo",
+          "pinball_validacao": 0.11557350834938253,
+          "diff_para_o_melhor": 0.041737428030581954,
+          "ic95": [
+            0.029850861576089002,
+            0.056069358164684134
+          ],
+          "empata_com_o_melhor": false
+        },
+        {
+          "modelo": "gb_rede",
+          "pinball_validacao": 0.07502019719847557,
+          "diff_para_o_melhor": 0.0011841168796749978,
+          "ic95": [
+            0.000823681819533012,
+            0.0015794527366695332
+          ],
+          "empata_com_o_melhor": false
+        },
+        {
+          "modelo": "gb_rede_om",
+          "pinball_validacao": 0.07383608031880057,
+          "diff_para_o_melhor": 0.0,
+          "ic95": [
+            0.0,
+            0.0
+          ],
+          "empata_com_o_melhor": true
+        }
+      ],
+      "melhor": "gb_rede_om",
+      "escolhido": "gb_rede_om",
+      "limiar_aviso_FORTE": {
+        "climatologia": {
+          "csi_validacao": 0.0015565303523418707,
+          "limiar": 0.0035629453681710215
+        },
+        "persistencia": {
+          "csi_validacao": 0.021363173957273652,
+          "limiar": 0.01937457511896669
+        },
+        "open_meteo": {
+          "csi_validacao": 0.0017718358635686385,
+          "limiar": 0.001145621181262729
+        },
+        "gb_rede": {
+          "csi_validacao": 0.0875,
+          "limiar": 0.1508131384283243
+        },
+        "gb_rede_om": {
+          "csi_validacao": 0.10126582278481013,
+          "limiar": 0.1634041874274308
+        }
+      },
+      "teste": {
+        "climatologia": {
+          "todas": {
+            "n": 329010,
+            "pinball": 0.10132150027556584,
+            "pinball_q50": 0.0716544974943428,
+            "cobertura_q50": 0.8893984985258807,
+            "pinball_q80": 0.11448182145668678,
+            "cobertura_q80": 0.9006261207866022,
+            "pinball_q95": 0.11782818187566799,
+            "cobertura_q95": 0.9664691042825446,
+            "brier_MEDIA": 0.005756810566848231,
+            "prevalencia_MEDIA": 0.005735074218607535,
+            "brier_FORTE": 0.00021071555439976708,
+            "prevalencia_FORTE": 0.00020970859622889237
+          },
+          "ja_chove": {
+            "n": 36591,
+            "pinball": 0.5445821435264778,
+            "pinball_q50": 0.43904530370177464,
+            "cobertura_q50": 0.5128856822715968,
+            "pinball_q80": 0.6776521715133482,
+            "cobertura_q80": 0.5506272034106747,
+            "pinball_q95": 0.5170489553643105,
+            "cobertura_q95": 0.8244650323850127,
+            "brier_MEDIA": 0.04024852454876221,
+            "prevalencia_MEDIA": 0.04145828209122462,
+            "brier_FORTE": 0.001639758585064316,
+            "prevalencia_FORTE": 0.0016397474788882513
+          },
+          "ainda_nao_chove": {
+            "n": 292419,
+            "pinball": 0.045855370519311586,
+            "pinball_q50": 0.025682118852954457,
+            "cobertura_q50": 0.9365123333299136,
+            "pinball_q80": 0.04401113973312131,
+            "cobertura_q80": 0.9444222160666714,
+            "pinball_q95": 0.067872852971859,
+            "cobertura_q95": 0.9842383702837367,
+            "brier_MEDIA": 0.0014410560408743825,
+            "prevalencia_MEDIA": 0.0012652297759859388,
+            "brier_FORTE": 3.190742295591247e-05,
+            "prevalencia_FORTE": 3.077585941587419e-05
+          },
+          "diff_para_o_escolhido": {
+            "diff": 0.03164887679396295,
+            "ic95": [
+              0.02312082029168064,
+              0.04230296330749643
+            ],
+            "significativa": true
+          },
+          "FORTE": {
+            "limiar": 0.0035629453681710215,
+            "todas": {
+              "precisao": 0.0005698005698005698,
+              "recall": 0.057971014492753624,
+              "csi": 0.0005645730416372619,
+              "acertos": 4,
+              "perdidos": 65,
+              "falsos": 7016
+            },
+            "ja_chove": {
+              "precisao": 0.002734107997265892,
+              "recall": 0.06666666666666667,
+              "csi": 0.0026333113890717576,
+              "acertos": 4,
+              "perdidos": 56,
+              "falsos": 1459
+            },
+            "ainda_nao_chove": {
+              "precisao": 0.0,
+              "recall": 0.0,
+              "csi": 0.0,
+              "acertos": 0,
+              "perdidos": 9,
+              "falsos": 5557
+            },
+            "eventos": {
+              "eventos": 13,
+              "detectados": 1,
+              "detectados_pct": 7.6923076923076925,
+              "antecedencia_mediana_min": 0.0,
+              "antecedencia_ic95": [
+                0.0,
+                0.0
+              ],
+              "antecedencia_p10_min": 0.0,
+              "antecedencia_p90_min": 0.0,
+              "antecedencia_mediana_dos_detectados_min": 60.0,
+              "avisados_ainda_sem_chuva_pct": 0.0,
+              "antecedencia_ate_inicio_da_chuva_mediana_min": -10.0,
+              "avisados_antes_do_inicio_da_chuva_pct": 0.0,
+              "episodios_falsos": 1013,
+              "falsos_por_evento": 77.92307692307692,
+              "horas_de_aviso_por_ponto_ano": 187.02362970504657
+            }
+          }
+        },
+        "persistencia": {
+          "todas": {
+            "n": 329010,
+            "pinball": 0.07905200036824526,
+            "pinball_q50": 0.0684517790463873,
+            "cobertura_q50": 0.8961916051183855,
+            "pinball_q80": 0.0918708271285142,
+            "cobertura_q80": 0.9261238260235252,
+            "pinball_q95": 0.07683339492983429,
+            "cobertura_q95": 0.970848910367466,
+            "brier_MEDIA": 0.005074049574822816,
+            "prevalencia_MEDIA": 0.005735074218607535,
+            "brier_FORTE": 0.0002073735504525796,
+            "prevalencia_FORTE": 0.00020970859622889237
+          },
+          "ja_chove": {
+            "n": 36591,
+            "pinball": 0.4101261522923484,
+            "pinball_q50": 0.4102478836651034,
+            "cobertura_q50": 0.5739662758601842,
+            "pinball_q80": 0.497677505752046,
+            "cobertura_q80": 0.8431034953950425,
+            "pinball_q95": 0.3224530674598959,
+            "cobertura_q95": 0.969801317263808,
+            "brier_MEDIA": 0.035488214572291045,
+            "prevalencia_MEDIA": 0.04145828209122462,
+            "brier_FORTE": 0.0016187402987786774,
+            "prevalencia_FORTE": 0.0016397474788882513
+          },
+          "ainda_nao_chove": {
+            "n": 292419,
+            "pinball": 0.03762400050142793,
+            "pinball_q50": 0.025682118852954457,
+            "cobertura_q50": 0.9365123333299136,
+            "pinball_q80": 0.041091390164727126,
+            "cobertura_q80": 0.9365123333299136,
+            "pinball_q95": 0.046098492486602215,
+            "cobertura_q95": 0.9709799978797548,
+            "brier_MEDIA": 0.0012684958609550095,
+            "prevalencia_MEDIA": 0.0012652297759859388,
+            "brier_FORTE": 3.077715297893497e-05,
+            "prevalencia_FORTE": 3.077585941587419e-05
+          },
+          "diff_para_o_escolhido": {
+            "diff": 0.009379376886642346,
+            "ic95": [
+              0.0072694670944530556,
+              0.012083585177617158
+            ],
+            "significativa": true
+          },
+          "FORTE": {
+            "limiar": 0.01937457511896669,
+            "todas": {
+              "precisao": 0.020137784843667197,
+              "recall": 0.5507246376811594,
+              "csi": 0.01981230448383733,
+              "acertos": 38,
+              "perdidos": 31,
+              "falsos": 1849
+            },
+            "ja_chove": {
+              "precisao": 0.020137784843667197,
+              "recall": 0.6333333333333333,
+              "csi": 0.01990570979570456,
+              "acertos": 38,
+              "perdidos": 22,
+              "falsos": 1849
+            },
+            "ainda_nao_chove": {
+              "precisao": 0.0,
+              "recall": 0.0,
+              "csi": 0.0,
+              "acertos": 0,
+              "perdidos": 9,
+              "falsos": 0
+            },
+            "eventos": {
+              "eventos": 13,
+              "detectados": 13,
+              "detectados_pct": 100.0,
+              "antecedencia_mediana_min": 30.0,
+              "antecedencia_ic95": [
+                30.0,
+                50.0
+              ],
+              "antecedencia_p10_min": 20.0,
+              "antecedencia_p90_min": 60.0,
+              "antecedencia_mediana_dos_detectados_min": 30.0,
+              "avisados_ainda_sem_chuva_pct": 0.0,
+              "antecedencia_ate_inicio_da_chuva_mediana_min": -280.0,
+              "avisados_antes_do_inicio_da_chuva_pct": 0.0,
+              "episodios_falsos": 234,
+              "falsos_por_evento": 18.0,
+              "horas_de_aviso_por_ponto_ano": 50.27259106174115
+            }
+          }
+        },
+        "open_meteo": {
+          "todas": {
+            "n": 329010,
+            "pinball": 0.09972823011586136,
+            "pinball_q50": 0.0716544974943428,
+            "cobertura_q50": 0.8893984985258807,
+            "pinball_q80": 0.1130592807300156,
+            "cobertura_q80": 0.9027142032157077,
+            "pinball_q95": 0.11447091212322565,
+            "cobertura_q95": 0.9718701559223124,
+            "brier_MEDIA": 0.00576164958608582,
+            "prevalencia_MEDIA": 0.005735074218607535,
+            "brier_FORTE": 0.00020974355165115165,
+            "prevalencia_FORTE": 0.00020970859622889237
+          },
+          "ja_chove": {
+            "n": 36591,
+            "pinball": 0.5337588105832869,
+            "pinball_q50": 0.43904530370177464,
+            "cobertura_q50": 0.5128856822715968,
+            "pinball_q80": 0.6740010038644357,
+            "cobertura_q80": 0.5644010822333361,
+            "pinball_q95": 0.4882301241836504,
+            "cobertura_q95": 0.8497991309338362,
+            "brier_MEDIA": 0.039986303025308645,
+            "prevalencia_MEDIA": 0.04145828209122462,
+            "brier_FORTE": 0.0016380193539444127,
+            "prevalencia_FORTE": 0.0016397474788882513
+          },
+          "ainda_nao_chove": {
+            "n": 292419,
+            "pinball": 0.045417077386785715,
+            "pinball_q50": 0.025682118852954457,
+            "cobertura_q50": 0.9365123333299136,
+            "pinball_q80": 0.042867471746291685,
+            "cobertura_q80": 0.9450480303947418,
+            "pinball_q95": 0.06770164156111101,
+            "cobertura_q95": 0.9871451581463585,
+            "brier_MEDIA": 0.0014793108464783073,
+            "prevalencia_MEDIA": 0.0012652297759859388,
+            "brier_FORTE": 3.103141918599601e-05,
+            "prevalencia_FORTE": 3.077585941587419e-05
+          },
+          "diff_para_o_escolhido": {
+            "diff": 0.030055606634258436,
+            "ic95": [
+              0.021926044710894967,
+              0.040612490982739835
+            ],
+            "significativa": true
+          },
+          "FORTE": {
+            "limiar": 0.001145621181262729,
+            "todas": {
+              "precisao": 0.0005896723106730688,
+              "recall": 0.4057971014492754,
+              "csi": 0.0005891635981062599,
+              "acertos": 28,
+              "perdidos": 41,
+              "falsos": 47456
+            },
+            "ja_chove": {
+              "precisao": 0.002296949650863653,
+              "recall": 0.4166666666666667,
+              "csi": 0.0022895869585126843,
+              "acertos": 25,
+              "perdidos": 35,
+              "falsos": 10859
+            },
+            "ainda_nao_chove": {
+              "precisao": 8.19672131147541e-05,
+              "recall": 0.3333333333333333,
+              "csi": 8.195377806916898e-05,
+              "acertos": 3,
+              "perdidos": 6,
+              "falsos": 36597
+            },
+            "eventos": {
+              "eventos": 13,
+              "detectados": 8,
+              "detectados_pct": 61.53846153846154,
+              "antecedencia_mediana_min": 60.0,
+              "antecedencia_ic95": [
+                0.0,
+                60.0
+              ],
+              "antecedencia_p10_min": 0.0,
+              "antecedencia_p90_min": 60.0,
+              "antecedencia_mediana_dos_detectados_min": 60.0,
+              "avisados_ainda_sem_chuva_pct": 23.076923076923077,
+              "antecedencia_ate_inicio_da_chuva_mediana_min": -300.0,
+              "avisados_antes_do_inicio_da_chuva_pct": 15.384615384615385,
+              "episodios_falsos": 3778,
+              "falsos_por_evento": 290.61538461538464,
+              "horas_de_aviso_por_ponto_ano": 1265.047013235674
+            }
+          }
+        },
+        "gb_rede": {
+          "todas": {
+            "n": 329010,
+            "pinball": 0.07034566296126418,
+            "pinball_q50": 0.064062600041732,
+            "cobertura_q50": 0.9008236831707243,
+            "pinball_q80": 0.08383193558584028,
+            "cobertura_q80": 0.9308683626637488,
+            "pinball_q95": 0.06314245325622025,
+            "cobertura_q95": 0.9715267013160694,
+            "brier_MEDIA": 0.004756280085362934,
+            "prevalencia_MEDIA": 0.005735074218607535,
+            "brier_FORTE": 0.00020255581686735478,
+            "prevalencia_FORTE": 0.00020970859622889237
+          },
+          "ja_chove": {
+            "n": 36591,
+            "pinball": 0.34232745524478686,
+            "pinball_q50": 0.36684138262454125,
+            "cobertura_q50": 0.6119537591210954,
+            "pinball_q80": 0.4150421180632561,
+            "cobertura_q80": 0.8144899018884425,
+            "pinball_q95": 0.24509886504656328,
+            "cobertura_q95": 0.9600994780137192,
+            "brier_MEDIA": 0.03225291730830666,
+            "prevalencia_MEDIA": 0.04145828209122462,
+            "brier_FORTE": 0.0015670727780572643,
+            "prevalencia_FORTE": 0.0016397474788882513
+          },
+          "ainda_nao_chove": {
+            "n": 292419,
+            "pinball": 0.03631201343286015,
+            "pinball_q50": 0.02617525881736705,
+            "cobertura_q50": 0.9369705798870799,
+            "pinball_q80": 0.04238691393187415,
+            "cobertura_q80": 0.9454310424425225,
+            "pinball_q95": 0.04037386754933924,
+            "cobertura_q95": 0.9729566136263376,
+            "brier_MEDIA": 0.0013157802422352394,
+            "prevalencia_MEDIA": 0.0012652297759859388,
+            "brier_FORTE": 3.182147023235306e-05,
+            "prevalencia_FORTE": 3.077585941587419e-05
+          },
+          "diff_para_o_escolhido": {
+            "diff": 0.000673039479661261,
+            "ic95": [
+              0.00045727663107771835,
+              0.000912498173629421
+            ],
+            "significativa": true
+          },
+          "FORTE": {
+            "limiar": 0.1508131384283243,
+            "todas": {
+              "precisao": 0.24074074074074073,
+              "recall": 0.18840579710144928,
+              "csi": 0.11818181818181818,
+              "acertos": 13,
+              "perdidos": 56,
+              "falsos": 41
+            },
+            "ja_chove": {
+              "precisao": 0.24074074074074073,
+              "recall": 0.21666666666666667,
+              "csi": 0.12871287128712872,
+              "acertos": 13,
+              "perdidos": 47,
+              "falsos": 41
+            },
+            "ainda_nao_chove": {
+              "precisao": 0.0,
+              "recall": 0.0,
+              "csi": 0.0,
+              "acertos": 0,
+              "perdidos": 9,
+              "falsos": 0
+            },
+            "eventos": {
+              "eventos": 13,
+              "detectados": 5,
+              "detectados_pct": 38.46153846153847,
+              "antecedencia_mediana_min": 0.0,
+              "antecedencia_ic95": [
+                0.0,
+                20.0
+              ],
+              "antecedencia_p10_min": 0.0,
+              "antecedencia_p90_min": 44.00000000000002,
+              "antecedencia_mediana_dos_detectados_min": 20.0,
+              "avisados_ainda_sem_chuva_pct": 0.0,
+              "antecedencia_ate_inicio_da_chuva_mediana_min": -410.0,
+              "avisados_antes_do_inicio_da_chuva_pct": 0.0,
+              "episodios_falsos": 8,
+              "falsos_por_evento": 0.6153846153846154,
+              "horas_de_aviso_por_ponto_ano": 1.4386433054234353
+            }
+          }
+        },
+        "gb_rede_om": {
+          "todas": {
+            "n": 329010,
+            "pinball": 0.06967262348160291,
+            "pinball_q50": 0.06378820177269212,
+            "cobertura_q50": 0.9015349077535637,
+            "pinball_q80": 0.08253430841471933,
+            "cobertura_q80": 0.9307376675480988,
+            "pinball_q95": 0.06269536025739729,
+            "cobertura_q95": 0.9728002188383332,
+            "brier_MEDIA": 0.0047585471706589775,
+            "prevalencia_MEDIA": 0.005735074218607535,
+            "brier_FORTE": 0.0002024308499706836,
+            "prevalencia_FORTE": 0.00020970859622889237
+          },
+          "ja_chove": {
+            "n": 36591,
+            "pinball": 0.34148365866936464,
+            "pinball_q50": 0.36633748427197493,
+            "cobertura_q50": 0.6159164821950753,
+            "pinball_q80": 0.41268564463649254,
+            "cobertura_q80": 0.8190811948293296,
+            "pinball_q95": 0.24542784709962662,
+            "cobertura_q95": 0.9611106556257003,
+            "brier_MEDIA": 0.03227150822079687,
+            "prevalencia_MEDIA": 0.04145828209122462,
+            "brier_FORTE": 0.0015640419363087182,
+            "prevalencia_FORTE": 0.0016397474788882513
+          },
+          "ainda_nao_chove": {
+            "n": 292419,
+            "pinball": 0.0356603411451084,
+            "pinball_q50": 0.02592957837294295,
+            "cobertura_q50": 0.9372749376750484,
+            "pinball_q80": 0.04122178240344476,
+            "cobertura_q80": 0.944709475102507,
+            "pinball_q95": 0.039829662658937504,
+            "cobertura_q95": 0.9742629582893041,
+            "brier_MEDIA": 0.0013160048186802748,
+            "prevalencia_MEDIA": 0.0012652297759859388,
+            "brier_FORTE": 3.206009914163315e-05,
+            "prevalencia_FORTE": 3.077585941587419e-05
+          },
+          "diff_para_o_escolhido": {
+            "diff": 0.0,
+            "ic95": [
+              0.0,
+              0.0
+            ],
+            "significativa": false
+          },
+          "FORTE": {
+            "limiar": 0.1634041874274308,
+            "todas": {
+              "precisao": 0.21153846153846154,
+              "recall": 0.15942028985507245,
+              "csi": 0.1,
+              "acertos": 11,
+              "perdidos": 58,
+              "falsos": 41
+            },
+            "ja_chove": {
+              "precisao": 0.21153846153846154,
+              "recall": 0.18333333333333332,
+              "csi": 0.10891089108910891,
+              "acertos": 11,
+              "perdidos": 49,
+              "falsos": 41
+            },
+            "ainda_nao_chove": {
+              "precisao": 0.0,
+              "recall": 0.0,
+              "csi": 0.0,
+              "acertos": 0,
+              "perdidos": 9,
+              "falsos": 0
+            },
+            "eventos": {
+              "eventos": 13,
+              "detectados": 4,
+              "detectados_pct": 30.76923076923077,
+              "antecedencia_mediana_min": 0.0,
+              "antecedencia_ic95": [
+                0.0,
+                10.0
+              ],
+              "antecedencia_p10_min": 0.0,
+              "antecedencia_p90_min": 36.000000000000014,
+              "antecedencia_mediana_dos_detectados_min": 30.0,
+              "avisados_ainda_sem_chuva_pct": 0.0,
+              "antecedencia_ate_inicio_da_chuva_mediana_min": -465.0,
+              "avisados_antes_do_inicio_da_chuva_pct": 0.0,
+              "episodios_falsos": 13,
+              "falsos_por_evento": 1.0,
+              "horas_de_aviso_por_ponto_ano": 1.385360220037382
+            }
+          }
+        }
+      }
+    },
+    "3h": {
+      "validacao": [
+        {
+          "modelo": "climatologia",
+          "pinball_validacao": 0.3382876581518243,
+          "diff_para_o_melhor": 0.11026124687518676,
+          "ic95": [
+            0.08012836727824064,
+            0.14750833907220862
+          ],
+          "empata_com_o_melhor": false
+        },
+        {
+          "modelo": "persistencia",
+          "pinball_validacao": 0.25867040260721663,
+          "diff_para_o_melhor": 0.03064399133057905,
+          "ic95": [
+            0.02280352839704755,
+            0.039244354835829415
+          ],
+          "empata_com_o_melhor": false
+        },
+        {
+          "modelo": "open_meteo",
+          "pinball_validacao": 0.3205577231032923,
+          "diff_para_o_melhor": 0.09253131182665472,
+          "ic95": [
+            0.0655840585506131,
+            0.1280774897500847
+          ],
+          "empata_com_o_melhor": false
+        },
+        {
+          "modelo": "gb_rede",
+          "pinball_validacao": 0.23598554609319478,
+          "diff_para_o_melhor": 0.007959134816557233,
+          "ic95": [
+            0.005579658624063306,
+            0.010160438781376614
+          ],
+          "empata_com_o_melhor": false
+        },
+        {
+          "modelo": "gb_rede_om",
+          "pinball_validacao": 0.2280264112766375,
+          "diff_para_o_melhor": 0.0,
+          "ic95": [
+            0.0,
+            0.0
+          ],
+          "empata_com_o_melhor": true
+        }
+      ],
+      "melhor": "gb_rede_om",
+      "escolhido": "gb_rede_om",
+      "limiar_aviso_FORTE": {
+        "climatologia": {
+          "csi_validacao": 0.002523128679562658,
+          "limiar": 0.005376344086021506
+        },
+        "persistencia": {
+          "csi_validacao": 0.03674669279764821,
+          "limiar": 0.04160982264665757
+        },
+        "open_meteo": {
+          "csi_validacao": 0.0051962586937405065,
+          "limiar": 0.004905968928863451
+        },
+        "gb_rede": {
+          "csi_validacao": 0.07874015748031496,
+          "limiar": 0.09987851398487878
+        },
+        "gb_rede_om": {
+          "csi_validacao": 0.07240704500978473,
+          "limiar": 0.09842542745421252
+        }
+      },
+      "teste": {
+        "climatologia": {
+          "todas": {
+            "n": 329013,
+            "pinball": 0.2864610089432219,
+            "pinball_q50": 0.2136698357774242,
+            "cobertura_q50": 0.7922392124323355,
+            "pinball_q80": 0.3344045274636961,
+            "cobertura_q80": 0.8650873977623984,
+            "pinball_q95": 0.3113086635885454,
+            "cobertura_q95": 0.9689769097269713,
+            "brier_MEDIA": 0.014876878520818995,
+            "prevalencia_MEDIA": 0.014794553853634816,
+            "brier_FORTE": 0.0007616956393694663,
+            "prevalencia_FORTE": 0.0007567469000729394
+          },
+          "ja_chove": {
+            "n": 36591,
+            "pinball": 1.313657541656097,
+            "pinball_q50": 1.1566335495216369,
+            "cobertura_q50": 0.32051597387335684,
+            "pinball_q80": 1.6492628727568697,
+            "cobertura_q80": 0.49033915443688336,
+            "pinball_q95": 1.1350762026897845,
+            "cobertura_q95": 0.8473121805908557,
+            "brier_MEDIA": 0.08414444985015897,
+            "prevalencia_MEDIA": 0.08999480746631686,
+            "brier_FORTE": 0.005180632556595601,
+            "prevalencia_FORTE": 0.005192533683146129
+          },
+          "ainda_nao_chove": {
+            "n": 292422,
+            "pinball": 0.15792708082393947,
+            "pinball_q50": 0.09567602802829968,
+            "cobertura_q50": 0.851266320591474,
+            "pinball_q80": 0.16987524542396412,
+            "cobertura_q80": 0.9119799467892292,
+            "pinball_q95": 0.2082299690195546,
+            "cobertura_q95": 0.9842009151158257,
+            "brier_MEDIA": 0.006210171838587633,
+            "prevalencia_MEDIA": 0.005385554404357683,
+            "brier_FORTE": 0.00020880155958727677,
+            "prevalencia_FORTE": 0.0002017445776870497
+          },
+          "diff_para_o_escolhido": {
+            "diff": 0.07700457516854571,
+            "ic95": [
+              0.053860961888126044,
+              0.10601337961811165
+            ],
+            "significativa": true
+          },
+          "FORTE": {
+            "limiar": 0.005376344086021506,
+            "todas": {
+              "precisao": 0.0021077988557663355,
+              "recall": 0.28112449799196787,
+              "csi": 0.0020964988469256342,
+              "acertos": 70,
+              "perdidos": 179,
+              "falsos": 33140
+            },
+            "ja_chove": {
+              "precisao": 0.008214507129572226,
+              "recall": 0.2789473684210526,
+              "csi": 0.00804370921232357,
+              "acertos": 53,
+              "perdidos": 137,
+              "falsos": 6399
+            },
+            "ainda_nao_chove": {
+              "precisao": 0.0006353240152477764,
+              "recall": 0.288135593220339,
+              "csi": 0.0006343283582089552,
+              "acertos": 17,
+              "perdidos": 42,
+              "falsos": 26741
+            },
+            "eventos": {
+              "eventos": 13,
+              "detectados": 6,
+              "detectados_pct": 46.15384615384615,
+              "antecedencia_mediana_min": 0.0,
+              "antecedencia_ic95": [
+                0.0,
+                150.0
+              ],
+              "antecedencia_p10_min": 0.0,
+              "antecedencia_p90_min": 180.0,
+              "antecedencia_mediana_dos_detectados_min": 165.0,
+              "avisados_ainda_sem_chuva_pct": 15.384615384615385,
+              "antecedencia_ate_inicio_da_chuva_mediana_min": -30.0,
+              "avisados_antes_do_inicio_da_chuva_pct": 23.076923076923077,
+              "episodios_falsos": 1799,
+              "falsos_por_evento": 138.3846153846154,
+              "horas_de_aviso_por_ponto_ano": 884.7656328354127
+            }
+          }
+        },
+        "persistencia": {
+          "todas": {
+            "n": 329013,
+            "pinball": 0.2348524863685207,
+            "pinball_q50": 0.20102872592019164,
+            "cobertura_q50": 0.8146486612990976,
+            "pinball_q80": 0.27490095709174905,
+            "cobertura_q80": 0.8519784932510266,
+            "pinball_q95": 0.2286277760936215,
+            "cobertura_q95": 0.970548276207931,
+            "brier_MEDIA": 0.013085335432478955,
+            "prevalencia_MEDIA": 0.014794553853634816,
+            "brier_FORTE": 0.0007402253259505115,
+            "prevalencia_FORTE": 0.0007567469000729394
+          },
+          "ja_chove": {
+            "n": 36591,
+            "pinball": 1.0195267467275504,
+            "pinball_q50": 1.0429692747694397,
+            "cobertura_q50": 0.5220136099040747,
+            "pinball_q80": 1.2484367152218112,
+            "cobertura_q80": 0.8576699188324998,
+            "pinball_q95": 0.7671742501914011,
+            "cobertura_q95": 0.9712770899948074,
+            "brier_MEDIA": 0.07416878225659056,
+            "prevalencia_MEDIA": 0.08999480746631686,
+            "brier_FORTE": 0.005042634727940694,
+            "prevalencia_FORTE": 0.005192533683146129
+          },
+          "ainda_nao_chove": {
+            "n": 292422,
+            "pinball": 0.13666556520391182,
+            "pinball_q50": 0.09567602802829968,
+            "cobertura_q50": 0.851266320591474,
+            "pinball_q80": 0.1530816448452795,
+            "cobertura_q80": 0.851266320591474,
+            "pinball_q95": 0.1612390227381563,
+            "cobertura_q95": 0.9704570791527313,
+            "brier_MEDIA": 0.005442620283030445,
+            "prevalencia_MEDIA": 0.005385554404357683,
+            "brier_FORTE": 0.0002019110816610019,
+            "prevalencia_FORTE": 0.0002017445776870497
+          },
+          "diff_para_o_escolhido": {
+            "diff": 0.02539605259384451,
+            "ic95": [
+              0.01922822820396722,
+              0.03404492324014192
+            ],
+            "significativa": true
+          },
+          "FORTE": {
+            "limiar": 0.04160982264665757,
+            "todas": {
+              "precisao": 0.057233704292527825,
+              "recall": 0.43373493975903615,
+              "csi": 0.05325443786982249,
+              "acertos": 108,
+              "perdidos": 141,
+              "falsos": 1779
+            },
+            "ja_chove": {
+              "precisao": 0.057233704292527825,
+              "recall": 0.5684210526315789,
+              "csi": 0.05485017775520569,
+              "acertos": 108,
+              "perdidos": 82,
+              "falsos": 1779
+            },
+            "ainda_nao_chove": {
+              "precisao": 0.0,
+              "recall": 0.0,
+              "csi": 0.0,
+              "acertos": 0,
+              "perdidos": 59,
+              "falsos": 0
+            },
+            "eventos": {
+              "eventos": 13,
+              "detectados": 13,
+              "detectados_pct": 100.0,
+              "antecedencia_mediana_min": 50.0,
+              "antecedencia_ic95": [
+                30.0,
+                180.0
+              ],
+              "antecedencia_p10_min": 22.0,
+              "antecedencia_p90_min": 180.0,
+              "antecedencia_mediana_dos_detectados_min": 50.0,
+              "avisados_ainda_sem_chuva_pct": 0.0,
+              "antecedencia_ate_inicio_da_chuva_mediana_min": -250.0,
+              "avisados_antes_do_inicio_da_chuva_pct": 0.0,
+              "episodios_falsos": 233,
+              "falsos_por_evento": 17.923076923076923,
+              "horas_de_aviso_por_ponto_ano": 50.27259106174115
+            }
+          }
+        },
+        "open_meteo": {
+          "todas": {
+            "n": 329013,
+            "pinball": 0.28010592776826604,
+            "pinball_q50": 0.2136698357774242,
+            "cobertura_q50": 0.7922392124323355,
+            "pinball_q80": 0.32307286579184336,
+            "cobertura_q80": 0.8837705500998441,
+            "pinball_q95": 0.30357508173553055,
+            "cobertura_q95": 0.9773352420725017,
+            "brier_MEDIA": 0.01496352118394126,
+            "prevalencia_MEDIA": 0.014794553853634816,
+            "brier_FORTE": 0.0007595530356498435,
+            "prevalencia_FORTE": 0.0007567469000729394
+          },
+          "ja_chove": {
+            "n": 36591,
+            "pinball": 1.2123646791435505,
+            "pinball_q50": 1.1566335495216369,
+            "cobertura_q50": 0.32051597387335684,
+            "pinball_q80": 1.5167495447093673,
+            "cobertura_q80": 0.5750321117214615,
+            "pinball_q95": 0.9637109431996476,
+            "cobertura_q95": 0.8916126916454866,
+            "brier_MEDIA": 0.08073020302118422,
+            "prevalencia_MEDIA": 0.08999480746631686,
+            "brier_FORTE": 0.005178321656138571,
+            "prevalencia_FORTE": 0.005192533683146129
+          },
+          "ainda_nao_chove": {
+            "n": 292422,
+            "pinball": 0.16345164056835276,
+            "pinball_q50": 0.09567602802829968,
+            "cobertura_q50": 0.851266320591474,
+            "pinball_q80": 0.17370714310931223,
+            "cobertura_q80": 0.9224032391543728,
+            "pinball_q95": 0.22097175056744633,
+            "cobertura_q95": 0.988061773737954,
+            "brier_MEDIA": 0.006734843174761684,
+            "prevalencia_MEDIA": 0.005385554404357683,
+            "brier_FORTE": 0.00020668001302947864,
+            "prevalencia_FORTE": 0.0002017445776870497
+          },
+          "diff_para_o_escolhido": {
+            "diff": 0.07064949399358983,
+            "ic95": [
+              0.053133083199695466,
+              0.09658464468923858
+            ],
+            "significativa": true
+          },
+          "FORTE": {
+            "limiar": 0.004905968928863451,
+            "todas": {
+              "precisao": 0.002420656266810113,
+              "recall": 0.3253012048192771,
+              "csi": 0.0024085637823371988,
+              "acertos": 81,
+              "perdidos": 168,
+              "falsos": 33381
+            },
+            "ja_chove": {
+              "precisao": 0.006578237894963874,
+              "recall": 0.32105263157894737,
+              "csi": 0.006487981280578601,
+              "acertos": 61,
+              "perdidos": 129,
+              "falsos": 9212
+            },
+            "ainda_nao_chove": {
+              "precisao": 0.0008268221092232006,
+              "recall": 0.3389830508474576,
+              "csi": 0.0008254911672445105,
+              "acertos": 20,
+              "perdidos": 39,
+              "falsos": 24169
+            },
+            "eventos": {
+              "eventos": 13,
+              "detectados": 8,
+              "detectados_pct": 61.53846153846154,
+              "antecedencia_mediana_min": 130.0,
+              "antecedencia_ic95": [
+                0.0,
+                180.0
+              ],
+              "antecedencia_p10_min": 0.0,
+              "antecedencia_p90_min": 180.0,
+              "antecedencia_mediana_dos_detectados_min": 180.0,
+              "avisados_ainda_sem_chuva_pct": 15.384615384615385,
+              "antecedencia_ate_inicio_da_chuva_mediana_min": -95.0,
+              "avisados_antes_do_inicio_da_chuva_pct": 30.76923076923077,
+              "episodios_falsos": 1559,
+              "falsos_por_evento": 119.92307692307692,
+              "horas_de_aviso_por_ponto_ano": 891.4793015940554
+            }
+          }
+        },
+        "gb_rede": {
+          "todas": {
+            "n": 329013,
+            "pinball": 0.2124670250976284,
+            "pinball_q50": 0.1959746397276189,
+            "cobertura_q50": 0.8203323272940583,
+            "pinball_q80": 0.2552500481287582,
+            "cobertura_q80": 0.8992896937203089,
+            "pinball_q95": 0.18617638743650805,
+            "cobertura_q95": 0.9684602128183385,
+            "brier_MEDIA": 0.0133265574837641,
+            "prevalencia_MEDIA": 0.014794553853634816,
+            "brier_FORTE": 0.0007189303257363076,
+            "prevalencia_FORTE": 0.0007567469000729394
+          },
+          "ja_chove": {
+            "n": 36591,
+            "pinball": 0.8829038322206006,
+            "pinball_q50": 0.9696677550619721,
+            "cobertura_q50": 0.5301576890492198,
+            "pinball_q80": 1.0800174725639955,
+            "cobertura_q80": 0.8522314230275204,
+            "pinball_q95": 0.5990262690358342,
+            "cobertura_q95": 0.966412505807439,
+            "brier_MEDIA": 0.07417497787316138,
+            "prevalencia_MEDIA": 0.08999480746631686,
+            "brier_FORTE": 0.004807036750455369,
+            "prevalencia_FORTE": 0.005192533683146129
+          },
+          "ainda_nao_chove": {
+            "n": 292422,
+            "pinball": 0.12857472831613903,
+            "pinball_q50": 0.09916179807001681,
+            "cobertura_q50": 0.8566421131105046,
+            "pinball_q80": 0.15204623710390452,
+            "cobertura_q80": 0.9051781329722114,
+            "pinball_q95": 0.13451614977449583,
+            "cobertura_q95": 0.9687164440431979,
+            "brier_MEDIA": 0.005713248665924285,
+            "prevalencia_MEDIA": 0.005385554404357683,
+            "brier_FORTE": 0.00020742950957042863,
+            "prevalencia_FORTE": 0.0002017445776870497
+          },
+          "diff_para_o_escolhido": {
+            "diff": 0.0030105913229521854,
+            "ic95": [
+              0.001512910571994494,
+              0.00467261680206531
+            ],
+            "significativa": true
+          },
+          "FORTE": {
+            "limiar": 0.09987851398487878,
+            "todas": {
+              "precisao": 0.28342245989304815,
+              "recall": 0.21285140562248997,
+              "csi": 0.13838120104438642,
+              "acertos": 53,
+              "perdidos": 196,
+              "falsos": 134
+            },
+            "ja_chove": {
+              "precisao": 0.2896174863387978,
+              "recall": 0.2789473684210526,
+              "csi": 0.165625,
+              "acertos": 53,
+              "perdidos": 137,
+              "falsos": 130
+            },
+            "ainda_nao_chove": {
+              "precisao": 0.0,
+              "recall": 0.0,
+              "csi": 0.0,
+              "acertos": 0,
+              "perdidos": 59,
+              "falsos": 4
+            },
+            "eventos": {
+              "eventos": 13,
+              "detectados": 5,
+              "detectados_pct": 38.46153846153847,
+              "antecedencia_mediana_min": 0.0,
+              "antecedencia_ic95": [
+                0.0,
+                130.0
+              ],
+              "antecedencia_p10_min": 0.0,
+              "antecedencia_p90_min": 180.0,
+              "antecedencia_mediana_dos_detectados_min": 180.0,
+              "avisados_ainda_sem_chuva_pct": 0.0,
+              "antecedencia_ate_inicio_da_chuva_mediana_min": -260.0,
+              "avisados_antes_do_inicio_da_chuva_pct": 0.0,
+              "episodios_falsos": 27,
+              "falsos_por_evento": 2.076923076923077,
+              "horas_de_aviso_por_ponto_ano": 4.98196848359597
+            }
+          }
+        },
+        "gb_rede_om": {
+          "todas": {
+            "n": 329013,
+            "pinball": 0.20945643377467618,
+            "pinball_q50": 0.19477087632404208,
+            "cobertura_q50": 0.82225018464316,
+            "pinball_q80": 0.24749961028665007,
+            "cobertura_q80": 0.8994112694635167,
+            "pinball_q95": 0.1860988147133365,
+            "cobertura_q95": 0.974976672654272,
+            "brier_MEDIA": 0.012688706712240967,
+            "prevalencia_MEDIA": 0.014794553853634816,
+            "brier_FORTE": 0.0007244767257794032,
+            "prevalencia_FORTE": 0.0007567469000729394
+          },
+          "ja_chove": {
+            "n": 36591,
+            "pinball": 0.8672534325152468,
+            "pinball_q50": 0.9640517344917208,
+            "cobertura_q50": 0.5460905687190839,
+            "pinball_q80": 1.0453231716353593,
+            "cobertura_q80": 0.8438960400098385,
+            "pinball_q95": 0.5923853914186601,
+            "cobertura_q95": 0.9641715175862917,
+            "brier_MEDIA": 0.06980186665261098,
+            "prevalencia_MEDIA": 0.08999480746631686,
+            "brier_FORTE": 0.004847351622140073,
+            "prevalencia_FORTE": 0.005192533683146129
+          },
+          "ainda_nao_chove": {
+            "n": 292422,
+            "pinball": 0.12714576637989672,
+            "pinball_q50": 0.09851014395365429,
+            "cobertura_q50": 0.8568062594469636,
+            "pinball_q80": 0.14766730651569365,
+            "cobertura_q80": 0.9063579347655101,
+            "pinball_q95": 0.13525984867034216,
+            "cobertura_q95": 0.9763287303964818,
+            "brier_MEDIA": 0.005542750886171875,
+            "prevalencia_MEDIA": 0.005385554404357683,
+            "brier_FORTE": 0.00020862570446377802,
+            "prevalencia_FORTE": 0.0002017445776870497
+          },
+          "diff_para_o_escolhido": {
+            "diff": 0.0,
+            "ic95": [
+              0.0,
+              0.0
+            ],
+            "significativa": false
+          },
+          "FORTE": {
+            "limiar": 0.09842542745421252,
+            "todas": {
+              "precisao": 0.2052401746724891,
+              "recall": 0.18875502008032127,
+              "csi": 0.10904872389791183,
+              "acertos": 47,
+              "perdidos": 202,
+              "falsos": 182
+            },
+            "ja_chove": {
+              "precisao": 0.23039215686274508,
+              "recall": 0.24736842105263157,
+              "csi": 0.13544668587896252,
+              "acertos": 47,
+              "perdidos": 143,
+              "falsos": 157
+            },
+            "ainda_nao_chove": {
+              "precisao": 0.0,
+              "recall": 0.0,
+              "csi": 0.0,
+              "acertos": 0,
+              "perdidos": 59,
+              "falsos": 25
+            },
+            "eventos": {
+              "eventos": 13,
+              "detectados": 5,
+              "detectados_pct": 38.46153846153847,
+              "antecedencia_mediana_min": 0.0,
+              "antecedencia_ic95": [
+                0.0,
+                130.0
+              ],
+              "antecedencia_p10_min": 0.0,
+              "antecedencia_p90_min": 180.0,
+              "antecedencia_mediana_dos_detectados_min": 180.0,
+              "avisados_ainda_sem_chuva_pct": 0.0,
+              "antecedencia_ate_inicio_da_chuva_mediana_min": -260.0,
+              "avisados_antes_do_inicio_da_chuva_pct": 0.0,
+              "episodios_falsos": 32,
+              "falsos_por_evento": 2.4615384615384617,
+              "horas_de_aviso_por_ponto_ano": 6.100913276703086
+            }
+          }
+        }
+      }
+    },
+    "6h": {
+      "validacao": [
+        {
+          "modelo": "climatologia",
+          "pinball_validacao": 0.6405269203571784,
+          "diff_para_o_melhor": 0.1693347971369901,
+          "ic95": [
+            0.12566734554720724,
+            0.22875205399718948
+          ],
+          "empata_com_o_melhor": false
+        },
+        {
+          "modelo": "persistencia",
+          "pinball_validacao": 0.5257989295283135,
+          "diff_para_o_melhor": 0.054606806308125276,
+          "ic95": [
+            0.04083524499227993,
+            0.06916295615863399
+          ],
+          "empata_com_o_melhor": false
+        },
+        {
+          "modelo": "open_meteo",
+          "pinball_validacao": 0.5996729355740203,
+          "diff_para_o_melhor": 0.1284808123538321,
+          "ic95": [
+            0.08359472754457704,
+            0.18129687994602683
+          ],
+          "empata_com_o_melhor": false
+        },
+        {
+          "modelo": "gb_rede",
+          "pinball_validacao": 0.4969572373324026,
+          "diff_para_o_melhor": 0.025765114112214355,
+          "ic95": [
+            0.015474222106540312,
+            0.035418419400659006
+          ],
+          "empata_com_o_melhor": false
+        },
+        {
+          "modelo": "gb_rede_om",
+          "pinball_validacao": 0.4711921232201881,
+          "diff_para_o_melhor": 0.0,
+          "ic95": [
+            0.0,
+            0.0
+          ],
+          "empata_com_o_melhor": true
+        }
+      ],
+      "melhor": "gb_rede_om",
+      "escolhido": "gb_rede_om",
+      "limiar_aviso_FORTE": {
+        "climatologia": {
+          "csi_validacao": 0.00360014229811455,
+          "limiar": 0.005376344086021506
+        },
+        "persistencia": {
+          "csi_validacao": 0.03781321184510251,
+          "limiar": 0.06578050443081118
+        },
+        "open_meteo": {
+          "csi_validacao": 0.005102846020306171,
+          "limiar": 0.007445141065830721
+        },
+        "gb_rede": {
+          "csi_validacao": 0.06720160481444333,
+          "limiar": 0.08548452175060928
+        },
+        "gb_rede_om": {
+          "csi_validacao": 0.04542772861356932,
+          "limiar": 0.03676665781935092
+        }
+      },
+      "teste": {
+        "climatologia": {
+          "todas": {
+            "n": 328997,
+            "pinball": 0.5456615726493462,
+            "pinball_q50": 0.42590708998285715,
+            "cobertura_q50": 0.7162253759152819,
+            "pinball_q80": 0.6505108608587908,
+            "cobertura_q80": 0.8554850044225327,
+            "pinball_q95": 0.5605667671063906,
+            "cobertura_q95": 0.9705498834335875,
+            "brier_MEDIA": 0.02601837299543327,
+            "prevalencia_MEDIA": 0.02600595672258692,
+            "brier_FORTE": 0.001476416403512112,
+            "prevalencia_FORTE": 0.0014679066374908825
+          },
+          "ja_chove": {
+            "n": 36590,
+            "pinball": 2.200497410403355,
+            "pinball_q50": 2.0361596382800706,
+            "cobertura_q50": 0.23705930582126264,
+            "pinball_q80": 2.729489286810221,
+            "cobertura_q80": 0.5166438917737086,
+            "pinball_q95": 1.835843306119774,
+            "cobertura_q95": 0.8556709483465428,
+            "brier_MEDIA": 0.11973248121865476,
+            "prevalencia_MEDIA": 0.1333661282829111,
+            "brier_FORTE": 0.00936007483384298,
+            "prevalencia_FORTE": 0.009428548003607444
+          },
+          "ainda_nao_chove": {
+            "n": 292407,
+            "pinball": 0.3385856705559654,
+            "pinball_q50": 0.2244100644595453,
+            "cobertura_q50": 0.7761852486431583,
+            "pinball_q80": 0.39036038359400976,
+            "cobertura_q80": 0.8978854815377196,
+            "pinball_q95": 0.40098656361434115,
+            "cobertura_q95": 0.9849251214916196,
+            "brier_MEDIA": 0.014292933913761257,
+            "prevalencia_MEDIA": 0.012573132409411556,
+            "brier_FORTE": 0.0004900189611401542,
+            "prevalencia_FORTE": 0.00047187714781038746
+          },
+          "diff_para_o_escolhido": {
+            "diff": 0.11694657138908658,
+            "ic95": [
+              0.08009634566228145,
+              0.15822834159952953
+            ],
+            "significativa": true
+          },
+          "FORTE": {
+            "limiar": 0.005376344086021506,
+            "todas": {
+              "precisao": 0.003076923076923077,
+              "recall": 0.4472049689440994,
+              "csi": 0.003065264591936651,
+              "acertos": 216,
+              "perdidos": 267,
+              "falsos": 69984
+            },
+            "ja_chove": {
+              "precisao": 0.012037340320995743,
+              "recall": 0.4260869565217391,
+              "csi": 0.011845286059629331,
+              "acertos": 147,
+              "perdidos": 198,
+              "falsos": 12065
+            },
+            "ainda_nao_chove": {
+              "precisao": 0.0011899013589018418,
+              "recall": 0.5,
+              "csi": 0.0011884871763956112,
+              "acertos": 69,
+              "perdidos": 69,
+              "falsos": 57919
+            },
+            "eventos": {
+              "eventos": 13,
+              "detectados": 10,
+              "detectados_pct": 76.92307692307693,
+              "antecedencia_mediana_min": 360.0,
+              "antecedencia_ic95": [
+                210.0,
+                360.0
+              ],
+              "antecedencia_p10_min": 0.0,
+              "antecedencia_p90_min": 360.0,
+              "antecedencia_mediana_dos_detectados_min": 360.0,
+              "avisados_ainda_sem_chuva_pct": 30.76923076923077,
+              "antecedencia_ate_inicio_da_chuva_mediana_min": 155.0,
+              "avisados_antes_do_inicio_da_chuva_pct": 46.15384615384615,
+              "episodios_falsos": 1365,
+              "falsos_por_evento": 105.0,
+              "horas_de_aviso_por_ponto_ano": 1870.2362970504657
+            }
+          }
+        },
+        "persistencia": {
+          "todas": {
+            "n": 328997,
+            "pinball": 0.46829775462524603,
+            "pinball_q50": 0.39903803732183557,
+            "cobertura_q50": 0.7351070070547756,
+            "pinball_q80": 0.5513514383600252,
+            "cobertura_q80": 0.8499895135821908,
+            "pinball_q95": 0.45450378819387716,
+            "cobertura_q95": 0.975242935345915,
+            "brier_MEDIA": 0.02327856766660947,
+            "prevalencia_MEDIA": 0.02600595672258692,
+            "brier_FORTE": 0.0014302462447856664,
+            "prevalencia_FORTE": 0.0014679066374908825
+          },
+          "ja_chove": {
+            "n": 36590,
+            "pinball": 1.7775146048182369,
+            "pinball_q50": 1.8166520244331035,
+            "cobertura_q50": 0.5230117518447663,
+            "pinball_q80": 2.1847023181444243,
+            "cobertura_q80": 0.8602350368953265,
+            "pinball_q95": 1.3311894718771822,
+            "cobertura_q95": 0.9682426892593605,
+            "brier_MEDIA": 0.10707935206645275,
+            "prevalencia_MEDIA": 0.1333661282829111,
+            "brier_FORTE": 0.009079137969665712,
+            "prevalencia_FORTE": 0.009428548003607444
+          },
+          "ainda_nao_chove": {
+            "n": 292407,
+            "pinball": 0.30447047091260737,
+            "pinball_q50": 0.22164660760776816,
+            "cobertura_q50": 0.7616472929854621,
+            "pinball_q80": 0.3469640307695395,
+            "cobertura_q80": 0.848707452283974,
+            "pinball_q95": 0.3448007743605144,
+            "cobertura_q95": 0.9761189027622458,
+            "brier_MEDIA": 0.01279347624220841,
+            "prevalencia_MEDIA": 0.012573132409411556,
+            "brier_FORTE": 0.00047322263689134736,
+            "prevalencia_FORTE": 0.00047187714781038746
+          },
+          "diff_para_o_escolhido": {
+            "diff": 0.03958275336498639,
+            "ic95": [
+              0.027815607216123518,
+              0.05380673221325036
+            ],
+            "significativa": true
+          },
+          "FORTE": {
+            "limiar": 0.06578050443081118,
+            "todas": {
+              "precisao": 0.08426073131955485,
+              "recall": 0.32919254658385094,
+              "csi": 0.07191316146540028,
+              "acertos": 159,
+              "perdidos": 324,
+              "falsos": 1728
+            },
+            "ja_chove": {
+              "precisao": 0.08426073131955485,
+              "recall": 0.4608695652173913,
+              "csi": 0.07670043415340087,
+              "acertos": 159,
+              "perdidos": 186,
+              "falsos": 1728
+            },
+            "ainda_nao_chove": {
+              "precisao": 0.0,
+              "recall": 0.0,
+              "csi": 0.0,
+              "acertos": 0,
+              "perdidos": 138,
+              "falsos": 0
+            },
+            "eventos": {
+              "eventos": 13,
+              "detectados": 13,
+              "detectados_pct": 100.0,
+              "antecedencia_mediana_min": 50.0,
+              "antecedencia_ic95": [
+                30.0,
+                200.0
+              ],
+              "antecedencia_p10_min": 22.0,
+              "antecedencia_p90_min": 356.0,
+              "antecedencia_mediana_dos_detectados_min": 50.0,
+              "avisados_ainda_sem_chuva_pct": 0.0,
+              "antecedencia_ate_inicio_da_chuva_mediana_min": -140.0,
+              "avisados_antes_do_inicio_da_chuva_pct": 0.0,
+              "episodios_falsos": 233,
+              "falsos_por_evento": 17.923076923076923,
+              "horas_de_aviso_por_ponto_ano": 50.27259106174115
+            }
+          }
+        },
+        "open_meteo": {
+          "todas": {
+            "n": 328997,
+            "pinball": 0.5197177386227868,
+            "pinball_q50": 0.4222743721808002,
+            "cobertura_q50": 0.7080824445207707,
+            "pinball_q80": 0.6141584321347151,
+            "cobertura_q80": 0.8631020951558829,
+            "pinball_q95": 0.5227204115528448,
+            "cobertura_q95": 0.977954206269358,
+            "brier_MEDIA": 0.02614208630238827,
+            "prevalencia_MEDIA": 0.02600595672258692,
+            "brier_FORTE": 0.0014793785175996395,
+            "prevalencia_FORTE": 0.0014679066374908825
+          },
+          "ja_chove": {
+            "n": 36590,
+            "pinball": 2.004757623749152,
+            "pinball_q50": 2.034626456233992,
+            "cobertura_q50": 0.235310194042088,
+            "pinball_q80": 2.4566072269433583,
+            "cobertura_q80": 0.5856244875649085,
+            "pinball_q95": 1.5230391880701046,
+            "cobertura_q95": 0.9011751844766329,
+            "brier_MEDIA": 0.11186888775654044,
+            "prevalencia_MEDIA": 0.1333661282829111,
+            "brier_FORTE": 0.009357531093394185,
+            "prevalencia_FORTE": 0.009428548003607444
+          },
+          "ainda_nao_chove": {
+            "n": 292407,
+            "pinball": 0.33388904985414,
+            "pinball_q50": 0.22051462376333317,
+            "cobertura_q50": 0.767242234283037,
+            "pinball_q80": 0.3836058071905508,
+            "cobertura_q80": 0.8978239235038833,
+            "pinball_q95": 0.397546718608536,
+            "cobertura_q95": 0.9875618572742787,
+            "brier_MEDIA": 0.015416013065656797,
+            "prevalencia_MEDIA": 0.012573132409411556,
+            "brier_FORTE": 0.0004936699636264744,
+            "prevalencia_FORTE": 0.00047187714781038746
+          },
+          "diff_para_o_escolhido": {
+            "diff": 0.09100273736252713,
+            "ic95": [
+              0.06293012851806229,
+              0.1291364819768354
+            ],
+            "significativa": true
+          },
+          "FORTE": {
+            "limiar": 0.007445141065830721,
+            "todas": {
+              "precisao": 0.003685621290446104,
+              "recall": 0.6376811594202898,
+              "csi": 0.0036779193484828584,
+              "acertos": 308,
+              "perdidos": 175,
+              "falsos": 83260
+            },
+            "ja_chove": {
+              "precisao": 0.011896686668405949,
+              "recall": 0.6608695652173913,
+              "csi": 0.01182449953324344,
+              "acertos": 228,
+              "perdidos": 117,
+              "falsos": 18937
+            },
+            "ainda_nao_chove": {
+              "precisao": 0.0012421781594025123,
+              "recall": 0.5797101449275363,
+              "csi": 0.0012410604861854454,
+              "acertos": 80,
+              "perdidos": 58,
+              "falsos": 64323
+            },
+            "eventos": {
+              "eventos": 13,
+              "detectados": 11,
+              "detectados_pct": 84.61538461538461,
+              "antecedencia_mediana_min": 360.0,
+              "antecedencia_ic95": [
+                150.0,
+                360.0
+              ],
+              "antecedencia_p10_min": 16.000000000000014,
+              "antecedencia_p90_min": 360.0,
+              "antecedencia_mediana_dos_detectados_min": 360.0,
+              "avisados_ainda_sem_chuva_pct": 30.76923076923077,
+              "antecedencia_ate_inicio_da_chuva_mediana_min": 30.0,
+              "avisados_antes_do_inicio_da_chuva_pct": 46.15384615384615,
+              "episodios_falsos": 1442,
+              "falsos_por_evento": 110.92307692307692,
+              "horas_de_aviso_por_ponto_ano": 2226.380439770845
+            }
+          }
+        },
+        "gb_rede": {
+          "todas": {
+            "n": 328997,
+            "pinball": 0.4483648818231264,
+            "pinball_q50": 0.39240632373793183,
+            "cobertura_q50": 0.7536056559786259,
+            "pinball_q80": 0.5704729203926212,
+            "cobertura_q80": 0.8853788940324684,
+            "pinball_q95": 0.3822154013388262,
+            "cobertura_q95": 0.9690878640230762,
+            "brier_MEDIA": 0.022213334162773306,
+            "prevalencia_MEDIA": 0.02600595672258692,
+            "brier_FORTE": 0.0014028942824437405,
+            "prevalencia_FORTE": 0.0014679066374908825
+          },
+          "ja_chove": {
+            "n": 36590,
+            "pinball": 1.6541199175701131,
+            "pinball_q50": 1.7048716835483022,
+            "cobertura_q50": 0.5174364580486471,
+            "pinball_q80": 2.1336477466689856,
+            "cobertura_q80": 0.8630226837933862,
+            "pinball_q95": 1.123840322493051,
+            "cobertura_q95": 0.9673408034982236,
+            "brier_MEDIA": 0.09769374008664224,
+            "prevalencia_MEDIA": 0.1333661282829111,
+            "brier_FORTE": 0.008765207962916785,
+            "prevalencia_FORTE": 0.009428548003607444
+          },
+          "ainda_nao_chove": {
+            "n": 292407,
+            "pinball": 0.2974841684408126,
+            "pinball_q50": 0.22817254166205317,
+            "cobertura_q50": 0.7831584059205149,
+            "pinball_q80": 0.37486690927300986,
+            "cobertura_q80": 0.8881764116454121,
+            "pinball_q95": 0.2894130543873747,
+            "cobertura_q95": 0.9693064803510176,
+            "brier_MEDIA": 0.012769282265997156,
+            "prevalencia_MEDIA": 0.012573132409411556,
+            "brier_FORTE": 0.0004817271049796728,
+            "prevalencia_FORTE": 0.00047187714781038746
+          },
+          "diff_para_o_escolhido": {
+            "diff": 0.019649880562866796,
+            "ic95": [
+              0.013387175958151677,
+              0.0261014528140224
+            ],
+            "significativa": true
+          },
+          "FORTE": {
+            "limiar": 0.08548452175060928,
+            "todas": {
+              "precisao": 0.24897959183673468,
+              "recall": 0.2525879917184265,
+              "csi": 0.14336075205640422,
+              "acertos": 122,
+              "perdidos": 361,
+              "falsos": 368
+            },
+            "ja_chove": {
+              "precisao": 0.25051334702258726,
+              "recall": 0.3536231884057971,
+              "csi": 0.17183098591549295,
+              "acertos": 122,
+              "perdidos": 223,
+              "falsos": 365
+            },
+            "ainda_nao_chove": {
+              "precisao": 0.0,
+              "recall": 0.0,
+              "csi": 0.0,
+              "acertos": 0,
+              "perdidos": 138,
+              "falsos": 3
+            },
+            "eventos": {
+              "eventos": 13,
+              "detectados": 9,
+              "detectados_pct": 69.23076923076923,
+              "antecedencia_mediana_min": 20.0,
+              "antecedencia_ic95": [
+                0.0,
+                310.0
+              ],
+              "antecedencia_p10_min": 0.0,
+              "antecedencia_p90_min": 360.0,
+              "antecedencia_mediana_dos_detectados_min": 160.0,
+              "avisados_ainda_sem_chuva_pct": 0.0,
+              "antecedencia_ate_inicio_da_chuva_mediana_min": -120.0,
+              "avisados_antes_do_inicio_da_chuva_pct": 7.6923076923076925,
+              "episodios_falsos": 53,
+              "falsos_por_evento": 4.076923076923077,
+              "horas_de_aviso_por_ponto_ano": 13.054355919583026
+            }
+          }
+        },
+        "gb_rede_om": {
+          "todas": {
+            "n": 328997,
+            "pinball": 0.42871500126025963,
+            "pinball_q50": 0.38979621782008594,
+            "cobertura_q50": 0.763490244591896,
+            "pinball_q80": 0.5282210533877741,
+            "cobertura_q80": 0.8860323954321772,
+            "pinball_q95": 0.3681277325729188,
+            "cobertura_q95": 0.974692778353602,
+            "brier_MEDIA": 0.02196387288182237,
+            "prevalencia_MEDIA": 0.02600595672258692,
+            "brier_FORTE": 0.0014259368077054174,
+            "prevalencia_FORTE": 0.0014679066374908825
+          },
+          "ja_chove": {
+            "n": 36590,
+            "pinball": 1.586232118190556,
+            "pinball_q50": 1.6899512990066667,
+            "cobertura_q50": 0.5330418147034709,
+            "pinball_q80": 1.9613434159884675,
+            "cobertura_q80": 0.8481825635419513,
+            "pinball_q95": 1.107401639576534,
+            "cobertura_q95": 0.9623394370046461,
+            "brier_MEDIA": 0.09683740338242877,
+            "prevalencia_MEDIA": 0.1333661282829111,
+            "brier_FORTE": 0.008949418854526636,
+            "prevalencia_FORTE": 0.009428548003607444
+          },
+          "ainda_nao_chove": {
+            "n": 292407,
+            "pinball": 0.2838704821192009,
+            "pinball_q50": 0.22710286772717783,
+            "cobertura_q50": 0.7923271330713697,
+            "pinball_q80": 0.34888900166685305,
+            "cobertura_q80": 0.8907686888480781,
+            "pinball_q95": 0.2756195769635719,
+            "cobertura_q95": 0.9762385989391499,
+            "brier_MEDIA": 0.012595752783796089,
+            "prevalencia_MEDIA": 0.012573132409411556,
+            "brier_FORTE": 0.00048460436486842657,
+            "prevalencia_FORTE": 0.00047187714781038746
+          },
+          "diff_para_o_escolhido": {
+            "diff": 0.0,
+            "ic95": [
+              0.0,
+              0.0
+            ],
+            "significativa": false
+          },
+          "FORTE": {
+            "limiar": 0.03676665781935092,
+            "todas": {
+              "precisao": 0.06861381548446917,
+              "recall": 0.3064182194616977,
+              "csi": 0.0593900481540931,
+              "acertos": 148,
+              "perdidos": 335,
+              "falsos": 2009
+            },
+            "ja_chove": {
+              "precisao": 0.10586552217453506,
+              "recall": 0.4289855072463768,
+              "csi": 0.09278996865203762,
+              "acertos": 148,
+              "perdidos": 197,
+              "falsos": 1250
+            },
+            "ainda_nao_chove": {
+              "precisao": 0.0,
+              "recall": 0.0,
+              "csi": 0.0,
+              "acertos": 0,
+              "perdidos": 138,
+              "falsos": 759
+            },
+            "eventos": {
+              "eventos": 13,
+              "detectados": 7,
+              "detectados_pct": 53.84615384615385,
+              "antecedencia_mediana_min": 240.0,
+              "antecedencia_ic95": [
+                0.0,
+                360.0
+              ],
+              "antecedencia_p10_min": 0.0,
+              "antecedencia_p90_min": 360.0,
+              "antecedencia_mediana_dos_detectados_min": 360.0,
+              "avisados_ainda_sem_chuva_pct": 0.0,
+              "antecedencia_ate_inicio_da_chuva_mediana_min": -90.0,
+              "avisados_antes_do_inicio_da_chuva_pct": 15.384615384615385,
+              "episodios_falsos": 279,
+              "falsos_por_evento": 21.46153846153846,
+              "horas_de_aviso_por_ponto_ano": 57.46580758885833
+            }
+          }
+        }
+      }
+    }
+  },
+  "eventos_FORTE_no_teste": 13
+}

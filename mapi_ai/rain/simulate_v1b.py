@@ -31,7 +31,7 @@ _V1 = C.MODEL_VERSION == "rain_v1"
 OUT_MODELS = C.ROOT / "models" / "rain_v1b" if _V1 else C.MODELS_DIR / "simulacao"
 OUT_REPORT = C.ROOT / "reports" / "rain_v1b" if _V1 else C.REPORTS_DIR / "simulacao"
 OUT_DATA = C.ROOT / "data" / "rain_v1b" if _V1 else C.DATA_DIR / "simulacao"
-DELAYS = OUT_DATA / "live_delays.csv"
+DELAYS = C.ROOT / "data" / "rain_v1b" / "live_delays.csv"   # atraso medido ao vivo: entrada das duas variantes
 CHOSEN = {1: "gb_rede", 3: "gb_rede_om", 6: "gb_rede_om"}
 # Ciclos do alerta depois da âncora (passo de 10 min): a cada 3 min, fase de 1 min. O serviço ancora as entradas na
 # leitura mais nova (serve.py) e recalcula a cada ciclo com o que já chegou; o aviso conta a partir do ciclo que disparou.

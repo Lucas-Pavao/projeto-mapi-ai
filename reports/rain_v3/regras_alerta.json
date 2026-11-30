@@ -1,0 +1,216 @@
+{
+  "regra": "1. L_desliga em {1,0; 0,8; 0,6; 0,5; 0,4; 0,3} x L_liga. Fica o que dá MENOS trocas de estado por evento FORTE na\n   validação, desde que não perca evento: avisados >= os do sem histerese e antecedência mediana >= a do sem histerese.\n   Empate: o maior L_desliga (mais perto de não ter histerese).\n2. Com esse L_desliga, duração mínima em {0, 10, 20, 30} min: fica a menor cujo passo seguinte reduz menos de\n   0,1 troca por evento (cotovelo), sem perder evento pelo mesmo critério.\n3. Expiração 60 min, cancelamento (0,2 mm em 30 min) e agrupamento (60 min) vêm do prompt, não são escolhidos.",
+  "L_liga": 0.1634041874274308,
+  "partes": {},
+  "validacao": {
+    "sem_histerese": {
+      "eventos": 9,
+      "avisados": 3,
+      "antecedencia_mediana_min": 0.0,
+      "antecedencia_ic95": [
+        0.0,
+        30.0
+      ],
+      "trocas_por_evento": 2.0,
+      "episodios": 9,
+      "eventos_agrupados": 7,
+      "falsos_por_evento_antes_do_agrupamento": 0.5555555555555556,
+      "falsos_por_evento_depois": 0.4444444444444444,
+      "avisados_antes_de_chover": 0
+    },
+    "grade_L_desliga": {
+      "1.0": {
+        "eventos": 9,
+        "avisados": 3,
+        "antecedencia_mediana_min": 0.0,
+        "antecedencia_ic95": [
+          0.0,
+          30.0
+        ],
+        "trocas_por_evento": 2.0,
+        "episodios": 9,
+        "eventos_agrupados": 7,
+        "falsos_por_evento_antes_do_agrupamento": 0.5555555555555556,
+        "falsos_por_evento_depois": 0.4444444444444444,
+        "avisados_antes_de_chover": 0
+      },
+      "0.8": {
+        "eventos": 9,
+        "avisados": 3,
+        "antecedencia_mediana_min": 0.0,
+        "antecedencia_ic95": [
+          0.0,
+          30.0
+        ],
+        "trocas_por_evento": 2.0,
+        "episodios": 9,
+        "eventos_agrupados": 7,
+        "falsos_por_evento_antes_do_agrupamento": 0.5555555555555556,
+        "falsos_por_evento_depois": 0.4444444444444444,
+        "avisados_antes_de_chover": 0
+      },
+      "0.6": {
+        "eventos": 9,
+        "avisados": 3,
+        "antecedencia_mediana_min": 0.0,
+        "antecedencia_ic95": [
+          0.0,
+          30.0
+        ],
+        "trocas_por_evento": 2.0,
+        "episodios": 9,
+        "eventos_agrupados": 7,
+        "falsos_por_evento_antes_do_agrupamento": 0.5555555555555556,
+        "falsos_por_evento_depois": 0.4444444444444444,
+        "avisados_antes_de_chover": 0
+      },
+      "0.5": {
+        "eventos": 9,
+        "avisados": 3,
+        "antecedencia_mediana_min": 0.0,
+        "antecedencia_ic95": [
+          0.0,
+          30.0
+        ],
+        "trocas_por_evento": 2.0,
+        "episodios": 9,
+        "eventos_agrupados": 7,
+        "falsos_por_evento_antes_do_agrupamento": 0.5555555555555556,
+        "falsos_por_evento_depois": 0.4444444444444444,
+        "avisados_antes_de_chover": 0
+      },
+      "0.4": {
+        "eventos": 9,
+        "avisados": 3,
+        "antecedencia_mediana_min": 0.0,
+        "antecedencia_ic95": [
+          0.0,
+          30.0
+        ],
+        "trocas_por_evento": 2.0,
+        "episodios": 9,
+        "eventos_agrupados": 7,
+        "falsos_por_evento_antes_do_agrupamento": 0.5555555555555556,
+        "falsos_por_evento_depois": 0.4444444444444444,
+        "avisados_antes_de_chover": 0
+      },
+      "0.3": {
+        "eventos": 9,
+        "avisados": 3,
+        "antecedencia_mediana_min": 0.0,
+        "antecedencia_ic95": [
+          0.0,
+          30.0
+        ],
+        "trocas_por_evento": 2.0,
+        "episodios": 9,
+        "eventos_agrupados": 7,
+        "falsos_por_evento_antes_do_agrupamento": 0.5555555555555556,
+        "falsos_por_evento_depois": 0.4444444444444444,
+        "avisados_antes_de_chover": 0
+      }
+    },
+    "grade_duracao_minima": {
+      "0": {
+        "eventos": 9,
+        "avisados": 3,
+        "antecedencia_mediana_min": 0.0,
+        "antecedencia_ic95": [
+          0.0,
+          30.0
+        ],
+        "trocas_por_evento": 2.0,
+        "episodios": 9,
+        "eventos_agrupados": 7,
+        "falsos_por_evento_antes_do_agrupamento": 0.5555555555555556,
+        "falsos_por_evento_depois": 0.4444444444444444,
+        "avisados_antes_de_chover": 0
+      },
+      "10": {
+        "eventos": 9,
+        "avisados": 3,
+        "antecedencia_mediana_min": 0.0,
+        "antecedencia_ic95": [
+          0.0,
+          30.0
+        ],
+        "trocas_por_evento": 2.0,
+        "episodios": 9,
+        "eventos_agrupados": 7,
+        "falsos_por_evento_antes_do_agrupamento": 0.5555555555555556,
+        "falsos_por_evento_depois": 0.4444444444444444,
+        "avisados_antes_de_chover": 0
+      },
+      "20": {
+        "eventos": 9,
+        "avisados": 3,
+        "antecedencia_mediana_min": 0.0,
+        "antecedencia_ic95": [
+          0.0,
+          30.0
+        ],
+        "trocas_por_evento": 2.0,
+        "episodios": 9,
+        "eventos_agrupados": 7,
+        "falsos_por_evento_antes_do_agrupamento": 0.5555555555555556,
+        "falsos_por_evento_depois": 0.4444444444444444,
+        "avisados_antes_de_chover": 0
+      },
+      "30": {
+        "eventos": 9,
+        "avisados": 3,
+        "antecedencia_mediana_min": 0.0,
+        "antecedencia_ic95": [
+          0.0,
+          30.0
+        ],
+        "trocas_por_evento": 2.0,
+        "episodios": 9,
+        "eventos_agrupados": 7,
+        "falsos_por_evento_antes_do_agrupamento": 0.5555555555555556,
+        "falsos_por_evento_depois": 0.4444444444444444,
+        "avisados_antes_de_chover": 0
+      }
+    }
+  },
+  "escolha": {
+    "L_desliga_fator": 1.0,
+    "L_desliga": 0.1634041874274308,
+    "duracao_minima_min": 0,
+    "expiracao_min": 60,
+    "cancelamento": "chuva < 0,2 mm em 30 min e p < L_desliga",
+    "agrupamento_min": 60
+  },
+  "teste": {
+    "sem_histerese": {
+      "eventos": 13,
+      "avisados": 4,
+      "antecedencia_mediana_min": 0.0,
+      "antecedencia_ic95": [
+        0.0,
+        10.0
+      ],
+      "trocas_por_evento": 3.5384615384615383,
+      "episodios": 23,
+      "eventos_agrupados": 12,
+      "falsos_por_evento_antes_do_agrupamento": 0.7692307692307693,
+      "falsos_por_evento_depois": 0.5384615384615384,
+      "avisados_antes_de_chover": 0
+    },
+    "escolhido": {
+      "eventos": 13,
+      "avisados": 4,
+      "antecedencia_mediana_min": 0.0,
+      "antecedencia_ic95": [
+        0.0,
+        10.0
+      ],
+      "trocas_por_evento": 3.5384615384615383,
+      "episodios": 23,
+      "eventos_agrupados": 12,
+      "falsos_por_evento_antes_do_agrupamento": 0.7692307692307693,
+      "falsos_por_evento_depois": 0.5384615384615384,
+      "avisados_antes_de_chover": 0
+    }
+  }
+}

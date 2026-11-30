@@ -57,6 +57,7 @@ def build() -> pd.DataFrame:
     df = pd.concat(parts, ignore_index=True)
     df["part"] = C.part(df.t)
     df["raining"] = df.p_60 >= C.RAINING_MM
+    C.DATASET.parent.mkdir(parents=True, exist_ok=True)
     df.to_pickle(C.DATASET)
     return df
 
