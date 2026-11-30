@@ -126,3 +126,20 @@ def test_q_min_assoreado_com_limpeza_nivel_sem_dado(tmp_path, monkeypatch):
     assert r["explanation"]["capacity"]["q_min_m3s"] == pytest.approx(0.06)
     r2 = client.post("/v1/flood/forecast", json={**b, "limpeza_mode": "OFF"}).json()
     assert r2["explanation"]["capacity"]["q_min_m3s"] == pytest.approx(0.10)
+
+
+def test_canal_bloco_traz_bomba_com_fonte(tmp_path, monkeypatch):
+    f = tmp_path / "canal_ponto.json"
+    f.write_text(json.dumps({"pontos": {"TESTE": {**CANAL, "bomba_m3s": 3.0, "bomba_pessimista_m3s": 2.0, "n_bombas": 3,
+                                                  "fonte_bomba": "Preuss et al. (2011)"}}}))
+    monkeypatch.setattr(K, "ARQUIVO", f)
+    monkeypatch.setattr(app_module, "rain_model", FakeRain(q50=10.0, q95=12.0))
+    c = client.post("/v1/flood/forecast", json=_corpo_canal("INFO")).json()["explanation"]["factors"]["canal"]
+    assert (c["bomba_m3s"], c["bomba_pessimist_m3s"], c["n_bombas"], c["bomba_fonte"]) == (3.0, 2.0, 3, "Preuss et al. (2011)")
+    assert "3 bombas (3.0 m³/s; 2.0 m³/s na ATENÇÃO, uma parada)" in c["text"]
+    assert "contada como zero" not in c["text"]
+
+
+def test_canal_sem_bomba_continua_avisando_zero(canal_teste):
+    c = client.post("/v1/flood/forecast", json=_corpo_canal("INFO")).json()["explanation"]["factors"]["canal"]
+    assert "bomba sem cadastro contada como zero" in c["text"] and c["bomba_pessimist_m3s"] == 0.0

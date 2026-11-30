@@ -269,7 +269,9 @@ def _canal_block(mode: str, can: dict, aplica: bool, c_obs: dict | None, ev_max:
     ov = {"q50": {h: round(ev_max["free"]["canal_overflow"]["q50"][h], 1) for h in C.HORIZONS},
           "q95": {h: round(ev_min["free"]["canal_overflow"]["q95"][h], 1) for h in C.HORIZONS}}
     agora = float(c_obs["z_m"][-1])
-    out.update({"comporta": c.comporta, "bomba_m3s": c.bomba_m3s, "basin_m2": c.area_bacia_m2,
+    out.update({"comporta": c.comporta, "bomba_m3s": K.bomba_m3s(c, "central"),
+                "bomba_pessimist_m3s": K.bomba_m3s(c, "pessimista"), "n_bombas": c.n_bombas, "bomba_fonte": c.fonte_bomba,
+                "basin_m2": c.area_bacia_m2,
                 "basin_touches_window_edge": c.bacia_toca_borda,
                 "capacity_central_m3s": round(K.capacidade_m3s(c, "central"), 3),
                 "capacity_pessimist_m3s": round(K.capacidade_m3s(c, "pessimista"), 3),
@@ -280,7 +282,12 @@ def _canal_block(mode: str, can: dict, aplica: bool, c_obs: dict | None, ev_max:
            else f"o {c.nome} fica abaixo da rua no cenário provável (agora {c.cota_rua_mdt_m - agora:.2f} m abaixo)")
     if not aplica:
         txt += " (só informa: não muda o nível)"
-    out["text"] = txt + ("; bomba sem cadastro contada como zero" if c.comporta else "")
+    if K.bomba_m3s(c, "central") > 0:
+        txt += (f"; {c.n_bombas} bombas ({K.bomba_m3s(c, 'central'):.1f} m³/s; "
+                f"{K.bomba_m3s(c, 'pessimista'):.1f} m³/s na ATENÇÃO, uma parada), fonte: {c.fonte_bomba}")
+    elif c.comporta:
+        txt += "; bomba sem cadastro contada como zero"
+    out["text"] = txt
     return out
 
 

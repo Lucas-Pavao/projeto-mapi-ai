@@ -68,3 +68,32 @@ def test_carregar_ibura_e_derby_e_nada_para_cin():
     assert K.carregar("AV_RECIFE_IBURA").comporta == "PRESUMIDA"
     assert K.carregar("AGAMENON_DERBY").vazao_m3s is None
     assert K.carregar("CIN_UFPE") is None
+
+
+# ---- emenda 4: bombas com fonte, uma bomba parada na rodada pessimista ----
+
+def test_bomba_por_cenario():
+    c = _canal(bomba_m3s=3.0, bomba_pessimista_m3s=2.0)
+    assert K.bomba_m3s(c, "central") == 3.0
+    assert K.bomba_m3s(c, "pessimista") == 2.0
+    assert K.bomba_m3s(_canal(bomba_m3s=3.0), "pessimista") == 3.0      # sem a pessimista: igual à central
+    assert K.bomba_m3s(_canal(bomba_m3s=None), "central") == 0.0
+
+
+def test_bomba_esvazia_com_comporta_fechada():
+    c = _canal(vazao_m3s=1e-9, bomba_m3s=3.0, bomba_pessimista_m3s=2.0, area_bacia_m2=1_000_000.0)
+    P, M = np.array([10.0]), np.array([3.0])                            # maré acima de tudo: só a bomba tira água
+    assert K.simular_canal(P, M, c, "central")["saida_m3s"][0] == pytest.approx(3.0, rel=1e-6)
+    assert K.simular_canal(P, M, c, "pessimista")["saida_m3s"][0] == pytest.approx(2.0, rel=1e-6)
+
+
+def test_carregar_le_bomba_pessimista(tmp_path):
+    import json
+    p = dict(canal="X", z_curva_m=[0.0, 1.0], v_curva_m3=[0.0, 10.0], cota_rua_mdt_m=1.0, margem_mdt_m=1.0,
+             base_mdt_m=0.0, area_bacia_m2=1.0, vazao_m3s=1.0, largura_m=1.0, profundidade_m=1.0, declividade=0.01,
+             n_central=0.015, n_pessimista=0.05, comporta="CADASTRO", bomba_m3s=6.0, bomba_pessimista_m3s=5.0,
+             n_bombas=6, fonte_bomba="Silva Junior (2019)", motivo_off=None)
+    f = tmp_path / "c.json"
+    f.write_text(json.dumps({"pontos": {"S": p}}), encoding="utf-8")
+    c = K.carregar("S", f)
+    assert (c.bomba_m3s, c.bomba_pessimista_m3s, c.n_bombas, c.fonte_bomba) == (6.0, 5.0, 6, "Silva Junior (2019)")

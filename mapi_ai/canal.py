@@ -24,6 +24,7 @@ import numpy as np
 ARQUIVO = Path(__file__).resolve().parents[1] / "data" / "canais" / "canal_ponto.json"
 CAMPOS = ("cota_rua_mdt_m", "margem_mdt_m", "base_mdt_m", "area_bacia_m2", "vazao_m3s", "largura_m", "profundidade_m",
           "declividade", "n_central", "n_pessimista", "comporta", "bomba_m3s", "motivo_off")
+OPCIONAIS = ("bomba_pessimista_m3s", "n_bombas", "fonte_bomba", "fonte_comporta")
 
 
 @dataclass(frozen=True)
@@ -45,6 +46,10 @@ class Canal:
     bomba_m3s: float = 0.0
     motivo_off: str | None = None
     bacia_toca_borda: bool | None = None
+    bomba_pessimista_m3s: float | None = None   # uma bomba parada (emenda 4); None = igual à central
+    n_bombas: int | None = None
+    fonte_bomba: str | None = None
+    fonte_comporta: str | None = None
 
 
 def carregar(slug: str | None, path: Path | None = None) -> Canal | None:
@@ -58,7 +63,8 @@ def carregar(slug: str | None, path: Path | None = None) -> Canal | None:
     if not p:
         return None
     return Canal(nome=p["canal"], z_curva_m=np.asarray(p["z_curva_m"], float), v_curva_m3=np.asarray(p["v_curva_m3"], float),
-                 bacia_toca_borda=p.get("bacia_toca_borda"), **{k: p.get(k) for k in CAMPOS})
+                 bacia_toca_borda=p.get("bacia_toca_borda"), **{k: p.get(k) for k in CAMPOS},
+                 **{k: p.get(k) for k in OPCIONAIS})
 
 
 def _manning_retangular(largura: float, prof: float, s: float, n: float) -> float:
@@ -74,6 +80,13 @@ def capacidade_m3s(c: Canal, cenario: str) -> float:
     return _manning_retangular(float(c.largura_m), float(c.profundidade_m), float(c.declividade), n)
 
 
+def bomba_m3s(c: Canal, cenario: str) -> float:
+    """Central: todas as bombas. Pessimista: uma bomba parada (emenda 4 do pré-registro)."""
+    if cenario != "central" and c.bomba_pessimista_m3s is not None:
+        return float(c.bomba_pessimista_m3s)
+    return float(c.bomba_m3s or 0.0)
+
+
 def simular_canal(P_mm_passo: np.ndarray, mare_mdt_m: np.ndarray, c: Canal, cenario: str, dt_min: float = 10.0,
                   C: float = 0.86, V0: float = 0.0) -> dict:
     P = np.asarray(P_mm_passo, dtype=float)
@@ -82,6 +95,7 @@ def simular_canal(P_mm_passo: np.ndarray, mare_mdt_m: np.ndarray, c: Canal, cena
         raise ValueError("chuva e maré completas, um valor por passo (ausente nunca vira zero)")
     dt_s = dt_min * 60.0
     cap = capacidade_m3s(c, cenario)
+    bomba = bomba_m3s(c, cenario)
     zc, vc = c.z_curva_m, c.v_curva_m3
     vmax, zmax = float(vc[-1]), float(zc[-1])
 
@@ -100,7 +114,7 @@ def simular_canal(P_mm_passo: np.ndarray, mare_mdt_m: np.ndarray, c: Canal, cena
             fator = math.sqrt(min(1.0, max(0.0, (z - max(M[k], c.base_mdt_m)) / (z - c.base_mdt_m))))
         else:
             fator = 0.0
-        q = cap * fator + (c.bomba_m3s or 0.0)
+        q = cap * fator + bomba
         saida = min(v_disp, q * dt_s)
         V = v_disp - saida
         if not c.comporta and M[k] > c.base_mdt_m:

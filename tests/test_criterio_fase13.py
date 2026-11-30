@@ -46,3 +46,18 @@ def test_canal_step_igual_ao_simular_canal():
     for k in range(3):
         V, z = CF.canal_step(V, np.array([P[k]]), np.array([M[k]]), c, K.capacidade_m3s(c, "central") * 600.0)
         assert z[0] == pytest.approx(ref["z_m"][k]) and V[0] == pytest.approx(ref["V_m3"][k])
+
+
+def test_canal_step_com_bomba_pessimista_igual_ao_simular_canal():
+    c = K.Canal(nome="t", cota_rua_mdt_m=1.5, margem_mdt_m=1.4, base_mdt_m=1.0, area_bacia_m2=1_000_000.0,
+                z_curva_m=np.array([0.0, 0.5, 1.0]), v_curva_m3=np.array([0.0, 10_000.0, 30_000.0]), vazao_m3s=1.0,
+                largura_m=2.0, profundidade_m=1.0, declividade=0.01, n_central=0.015, n_pessimista=0.05,
+                comporta="CADASTRO", bomba_m3s=3.0, bomba_pessimista_m3s=2.0)
+    P, M = np.array([10.0, 30.0, 0.0]), np.array([0.5, 2.6, 2.6])
+    for cen in ("central", "pessimista"):
+        ref = K.simular_canal(P, M, c, cen)
+        V = np.zeros(1)
+        for k in range(3):
+            V, z = CF.canal_step(V, np.array([P[k]]), np.array([M[k]]), c, K.capacidade_m3s(c, cen) * 600.0,
+                                 bomba_step=K.bomba_m3s(c, cen) * 600.0)
+            assert z[0] == pytest.approx(ref["z_m"][k]) and V[0] == pytest.approx(ref["V_m3"][k])

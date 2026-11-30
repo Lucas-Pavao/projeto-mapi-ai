@@ -78,14 +78,15 @@ def ponto_step(V, P, f, area, bocas, cano_step, q_step, C=C_ESC):
     return np.maximum(0.0, v - np.minimum(cap * f, v))
 
 
-def canal_step(Vc, P, mare, c: K.Canal, cap_step, C=C_ESC):
+def canal_step(Vc, P, mare, c: K.Canal, cap_step, C=C_ESC, bomba_step=None):
     """Um passo do canal (mesma conta de canal.simular_canal) para um vetor de linhas. Devolve (V, z)."""
     zc, vc, b = c.z_curva_m, c.v_curva_m3, c.base_mdt_m
     v = Vc + C * P * c.area_bacia_m2 / 1000.0
     z = b + np.interp(v, vc, zc)
     den = np.maximum(z - b, 1e-12)
     fat = np.where(z > b, np.sqrt(np.clip((z - np.maximum(mare, b)) / den, 0.0, 1.0)), 0.0)
-    v = v - np.minimum(v, cap_step * fat + (c.bomba_m3s or 0.0) * 600.0)
+    bomba = (c.bomba_m3s or 0.0) * 600.0 if bomba_step is None else bomba_step
+    v = v - np.minimum(v, cap_step * fat + bomba)
     if not c.comporta:
         v = np.maximum(v, np.where(mare > b, np.interp(np.maximum(mare - b, 0.0), zc, vc), 0.0))
     return v, b + np.interp(v, vc, zc)
@@ -113,6 +114,7 @@ class Config:
             self.cano = None if cap.cano_m3s is None else cap.cano_m3s * 600.0 * f_state
         self.canal = canal if "D" in self.r else None
         self.cap_canal = None if self.canal is None else K.capacidade_m3s(canal, "central" if hi else "pessimista") * 600.0
+        self.bomba_canal = None if self.canal is None else K.bomba_m3s(canal, "central" if hi else "pessimista") * 600.0
         s = SAIDA.get(slug)
         self.sill, self.diam, self.modo_hoje = (None, None, "OFF") if s is None else s
         self.rua = RUA_MDT[slug]
@@ -138,7 +140,7 @@ class Config:
     def step(self, V, Vc, P, mare):
         zc = None
         if self.canal is not None:
-            Vc, zc = canal_step(Vc, P, mare, self.canal, self.cap_canal)
+            Vc, zc = canal_step(Vc, P, mare, self.canal, self.cap_canal, bomba_step=self.bomba_canal)
         f = self.fator(mare, zc)
         V = ponto_step(V, P, f, self.area, self.bocas, self.cano, self.q)
         return V, Vc, zc
