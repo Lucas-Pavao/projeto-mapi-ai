@@ -2,6 +2,7 @@
 Configuração única da previsão de chuva (Fase 3 do plano de 16/11). Grava em models/v4/rain e reports/v4/rain.
 O alvo é chuva MEDIDA: nada aqui leva a etiqueta de dado sintético.
 """
+import os
 from pathlib import Path
 
 import pandas as pd
@@ -10,18 +11,30 @@ from mapi_ai.v3 import config as C3
 
 SEED = 42
 ROOT = C3.ROOT
-DATA_DIR = ROOT / "data" / "rain"
-MODELS_DIR = ROOT / "models" / "v4" / "rain"
-REPORTS_DIR = ROOT / "reports" / "v4" / "rain"
+# Variante (bloco B do dado genérico): rain_v1 (padrão, igual a antes) ou rain_v3, o mesmo desenho com a chuva do próprio
+# ponto (p_10 a p_180 e tendência) e o alvo pela estação válida mais próxima (ADR 0037 da api), em pastas próprias.
+VARIANTES = {
+    "rain_v1": {"metodo": "MAXIMO", "data": ROOT / "data" / "rain", "models": ROOT / "models" / "v4" / "rain",
+                "reports": ROOT / "reports" / "v4" / "rain"},
+    "rain_v3": {"metodo": "MAIS_PROXIMA", "data": ROOT / "data" / "rain_v3", "models": ROOT / "models" / "rain_v3",
+                "reports": ROOT / "reports" / "rain_v3"},
+}
+MODEL_VERSION = os.environ.get("MAPI_RAIN_VERSION", "rain_v1")
+if MODEL_VERSION not in VARIANTES:
+    raise ValueError(f"MAPI_RAIN_VERSION desconhecida: {MODEL_VERSION}")
+METODO_PONTO = VARIANTES[MODEL_VERSION]["metodo"]
+INPUT_DIR = ROOT / "data" / "rain"                  # leituras, estações e Open-Meteo: as mesmas nas duas variantes
+DATA_DIR = VARIANTES[MODEL_VERSION]["data"]
+MODELS_DIR = VARIANTES[MODEL_VERSION]["models"]
+REPORTS_DIR = VARIANTES[MODEL_VERSION]["reports"]
 FIGURES_DIR = REPORTS_DIR / "figures"
-READINGS = DATA_DIR / "ped_10min.csv.gz"            # observation_current, fonte CEMADEN_PED: station_id, epoch, mm
-STATIONS = DATA_DIR / "ped_stations.csv"
-OM_HIST = DATA_DIR / "open_meteo_forecast_hist.csv.gz"   # historical-forecast-api: rodadas emendadas, 0 a ~6 h
-OM_PREV = DATA_DIR / "open_meteo_forecast_prev.csv.gz"   # previous-runs-api: rodada da véspera (emitida >= 24 h antes)
+READINGS = INPUT_DIR / "ped_10min.csv.gz"           # observation_current, fonte CEMADEN_PED: station_id, epoch, mm
+STATIONS = INPUT_DIR / "ped_stations.csv"
+OM_HIST = INPUT_DIR / "open_meteo_forecast_hist.csv.gz"  # historical-forecast-api: rodadas emendadas, 0 a ~6 h
+OM_PREV = INPUT_DIR / "open_meteo_forecast_prev.csv.gz"  # previous-runs-api: rodada da véspera (emitida >= 24 h antes)
 POINTS = ROOT / "data" / "in1165" / "flood_points.csv"
 DATASET = DATA_DIR / "dataset.pkl.gz"               # derivado; não versionado (regenera com python -m mapi_ai.rain.dataset)
 ATTRIBUTION = "DADOS DA REDE OBSERVACIONAL DO CEMADEN/MCTIC"
-MODEL_VERSION = "rain_v1"
 
 HORIZONS = (1, 3, 6)                                # horas
 QUANTILES = (0.5, 0.8, 0.95)

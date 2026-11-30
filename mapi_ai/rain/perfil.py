@@ -20,7 +20,7 @@ from mapi_ai.rain import config as C
 from mapi_ai.rain import dataset as D
 from mapi_ai.rain import features as F
 
-OUT = C.ROOT / "reports" / "perfil_chuva"
+OUT = C.ROOT / "reports" / "perfil_chuva" if C.MODEL_VERSION == "rain_v1" else C.REPORTS_DIR / "perfil_chuva"
 MODEL_PATH = C.MODELS_DIR / "rain_v1p_pico10.joblib"
 CHOSEN = {1: "gb_rede", 3: "gb_rede_om", 6: "gb_rede_om"}
 QS = (0.5, 0.95)

@@ -16,16 +16,20 @@ from mapi_ai.rain import models as M
 
 
 class RainForecaster:
-    def __init__(self):
-        self.meta = json.loads((C.MODELS_DIR / "metadata.json").read_text())
+    def __init__(self, models_dir=None):
+        """models_dir: pasta do modelo (padrão: a da variante da config). O método da chuva do ponto vem do metadata do
+        modelo, para o serviço montar as entradas com a mesma regra do treino (rain_v1: MAXIMO; rain_v3: MAIS_PROXIMA)."""
+        models_dir = models_dir or C.MODELS_DIR
+        self.meta = json.loads((models_dir / "metadata.json").read_text())
+        self.metodo = self.meta.get("metodo_ponto", "MAXIMO")
         self.chosen = {int(h[:-1]): v["model"] for h, v in self.meta["horizons"].items()}
         self.alert = {int(h[:-1]): v["alert_threshold_FORTE"] for h, v in self.meta["horizons"].items()}
-        self.models = {n: joblib.load(C.MODELS_DIR / f"{n}.joblib") for n in set(self.chosen.values())}
+        self.models = {n: joblib.load(models_dir / f"{n}.joblib") for n in set(self.chosen.values())}
         # pico de 10 min por horizonte (rain_v1p; onda 16, Fase 4.2); ausente = acumulado espalhado por igual
         # rede do treino (46 estações da PED): estação sem leitura fica no denominador da fração de rede válida, como no
         # treino; estação que só existe ao vivo fica de fora até o próximo treino (onda 16, Fase 7.2)
         self.network = pd.read_csv(C.STATIONS)[["station_id", "lat", "lon"]]
-        pk = C.MODELS_DIR / "rain_v1p_pico10.joblib"
+        pk = models_dir / "rain_v1p_pico10.joblib"
         self.peak = joblib.load(pk) if pk.exists() else None
 
     def peaks(self, x) -> dict | None:
@@ -65,7 +69,7 @@ class RainForecaster:
             o = pd.DataFrame(open_meteo).dropna(subset=["mm"])
             if len(o):
                 om = pd.Series(o.mm.to_numpy(dtype=float), index=pd.to_datetime(o.hour_end_utc, utc=True))
-        x = F.features_at(r[["station_id", "ts", "mm"]], stations, latitude, longitude, [t], om)
+        x = F.features_at(r[["station_id", "ts", "mm"]], stations, latitude, longitude, [t], om, metodo=self.metodo)
         row = x.iloc[0]
         if row[F.POINT_FEATURES].isna().all():
             raise MissingFeaturesError(F.POINT_FEATURES)

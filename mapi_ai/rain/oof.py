@@ -16,7 +16,8 @@ from mapi_ai.rain import config as C
 from mapi_ai.rain import dataset as D
 from mapi_ai.rain import models as M
 
-OUT = C.ROOT / "data" / "v4" / "rain_forecast_oof.csv.gz"
+OUT = (C.ROOT / "data" / "v4" / "rain_forecast_oof.csv.gz" if C.MODEL_VERSION == "rain_v1"
+       else C.DATA_DIR / "rain_forecast_oof.csv.gz")
 K = 4
 
 

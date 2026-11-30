@@ -87,12 +87,27 @@ def _since_onset(m: pd.DataFrame) -> pd.DataFrame:
     return mins.where(mins <= 180)
 
 
+METODOS = ("MAXIMO", "MAIS_PROXIMA")
+
+
+def _do_ponto(df: pd.DataFrame, metodo: str) -> pd.Series:
+    """Valor do ponto entre as estações próximas (colunas em ordem de distância): o maior (MAXIMO, ADR 0022) ou o da mais
+    próxima com valor (MAIS_PROXIMA, ADR 0037). NaN onde nenhuma tem valor."""
+    if metodo == "MAXIMO":
+        return df.max(axis=1, skipna=True)
+    if metodo == "MAIS_PROXIMA":
+        return df.bfill(axis=1).iloc[:, 0] if df.shape[1] else pd.Series(np.nan, index=df.index)
+    raise ValueError(f"método da chuva do ponto desconhecido: {metodo}")
+
+
 def features_at(readings: pd.DataFrame, stations: pd.DataFrame, lat: float, lon: float, times,
-                om_hourly: pd.Series | None = None) -> pd.DataFrame:
+                om_hourly: pd.Series | None = None, metodo: str = "MAXIMO") -> pd.DataFrame:
     """
     Entradas nos instantes `times` (UTC, múltiplos de 10 min) para o ponto (lat, lon).
     om_hourly: previsão do Open-Meteo para a célula do ponto, mm por hora, índice = fim da hora (UTC); opcional.
     """
+    if metodo not in METODOS:
+        raise ValueError(f"método da chuva do ponto desconhecido: {metodo}")
     times = pd.DatetimeIndex(pd.to_datetime(times, utc=True))
     geo = station_geometry(stations, lat, lon)
     ids = list(geo.station_id)
@@ -101,8 +116,8 @@ def features_at(readings: pd.DataFrame, stations: pd.DataFrame, lat: float, lon:
     near = list(geo.station_id[geo.near])
     out = pd.DataFrame(index=times)
     for n in (10, 30, 60, 180):
-        out[f"p_{n}"] = w[n][near].max(axis=1, skipna=True).reindex(times) if near else np.nan
-    prev30 = (w[60] - w[30])[near].max(axis=1).reindex(times) if near else np.nan
+        out[f"p_{n}"] = _do_ponto(w[n][near], metodo).reindex(times) if near else np.nan
+    prev30 = _do_ponto((w[60] - w[30])[near], metodo).reindex(times) if near else np.nan
     out["p_trend"] = out["p_30"] - prev30
     since = _since_onset(m)
     for s in SECTORS:
@@ -150,7 +165,7 @@ def om_sum(om_hourly: pd.Series, times: pd.DatetimeIndex, h: int) -> np.ndarray:
 
 
 def point_targets(readings: pd.DataFrame, stations: pd.DataFrame, lat: float, lon: float, times,
-                  horizons=(1, 3, 6), thresholds=None) -> pd.DataFrame:
+                  horizons=(1, 3, 6), thresholds=None, metodo: str = "MAXIMO") -> pd.DataFrame:
     """
     Alvo medido: chuva do ponto em (t, t+H] = maior acumulado entre as estações a até 5 km válidas no fim da janela;
     NaN se nenhuma estação próxima esteve válida. Evento: alguma hora cheia dentro de (t, t+H] com chuva do ponto
@@ -169,9 +184,9 @@ def point_targets(readings: pd.DataFrame, stations: pd.DataFrame, lat: float, lo
         n = h * 6
         fut = (cum.shift(-n) - cum)                                   # soma em (t, t+h]
         ok = valid.shift(-n, fill_value=False) & valid                # válida no início e no fim
-        out[f"y_{h}h"] = fut.where(ok).max(axis=1).reindex(times)
+        out[f"y_{h}h"] = _do_ponto(fut.where(ok), metodo).reindex(times)
         r60 = vals.rolling(6, min_periods=6).sum().where(valid)       # hora cheia terminando em cada slot
-        peak = r60.max(axis=1)
+        peak = _do_ponto(r60, metodo)
         # maior hora cheia dentro de (t, t+h]: janelas que terminam em (t+60 min, t+h]
         fmax = peak[::-1].rolling(max(1, n - 5), min_periods=1).max()[::-1].shift(-6)
         out[f"peak_{h}h"] = fmax.reindex(times)

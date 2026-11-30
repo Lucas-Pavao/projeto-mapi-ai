@@ -1,0 +1,723 @@
+{
+  "cenario": "estavel",
+  "ciclos_min_apos_ancora": [
+    1,
+    4,
+    7
+  ],
+  "treino_v1b_ciclo": 4,
+  "attribution": "DADOS DA REDE OBSERVACIONAL DO CEMADEN/MCTIC",
+  "eventos_FORTE_no_teste": 13,
+  "eventos_em_dias_distintos": 10,
+  "horizons": {
+    "1h": {
+      "modelo": "gb_rede",
+      "laboratorio_rain_v1": {
+        "limiar": 0.1634041874274308,
+        "todas": {
+          "precisao": 0.23809523809523808,
+          "recall": 0.14492753623188406,
+          "csi": 0.09900990099009901,
+          "acertos": 10,
+          "perdidos": 59,
+          "falsos": 32
+        },
+        "ja_chove": {
+          "precisao": 0.23809523809523808,
+          "recall": 0.16666666666666666,
+          "csi": 0.10869565217391304,
+          "acertos": 10,
+          "perdidos": 50,
+          "falsos": 32
+        },
+        "ainda_nao_chove": {
+          "precisao": 0.0,
+          "recall": 0.0,
+          "csi": 0.0,
+          "acertos": 0,
+          "perdidos": 9,
+          "falsos": 0
+        },
+        "eventos": {
+          "eventos": 13,
+          "detectados": 4,
+          "detectados_pct": 30.76923076923077,
+          "antecedencia_mediana_min": 0.0,
+          "antecedencia_ic95": [
+            0.0,
+            10.0
+          ],
+          "antecedencia_p10_min": 0.0,
+          "antecedencia_p90_min": 34.00000000000002,
+          "antecedencia_mediana_dos_detectados_min": 25.0,
+          "avisados_ainda_sem_chuva_pct": 0.0,
+          "antecedencia_ate_inicio_da_chuva_mediana_min": -470.0,
+          "avisados_antes_do_inicio_da_chuva_pct": 0.0,
+          "episodios_falsos": 10,
+          "falsos_por_evento": 0.7692307692307693,
+          "horas_de_aviso_por_ponto_ano": 1.1189447931071161
+        },
+        "antecedencia": {
+          "eventos": 13,
+          "avisados": 4,
+          "mediana_min": 0.0,
+          "ic95": [
+            0.0,
+            10.0
+          ],
+          "p10_min": 0.0,
+          "p90_min": 34.00000000000002
+        }
+      },
+      "simulacao_rain_v1": {
+        "limiar": 0.1634041874274308,
+        "todas": {
+          "precisao": 0.25,
+          "recall": 0.14492753623188406,
+          "csi": 0.10101010101010101,
+          "acertos": 10,
+          "perdidos": 59,
+          "falsos": 30
+        },
+        "ja_chove": {
+          "precisao": 0.25,
+          "recall": 0.16666666666666666,
+          "csi": 0.1111111111111111,
+          "acertos": 10,
+          "perdidos": 50,
+          "falsos": 30
+        },
+        "ainda_nao_chove": {
+          "precisao": 0.0,
+          "recall": 0.0,
+          "csi": 0.0,
+          "acertos": 0,
+          "perdidos": 9,
+          "falsos": 0
+        },
+        "eventos": {
+          "eventos": 13,
+          "detectados": 3,
+          "detectados_pct": 23.076923076923077,
+          "antecedencia_mediana_min": 0.0,
+          "antecedencia_ic95": [
+            0.0,
+            0.0
+          ],
+          "antecedencia_p10_min": 0.0,
+          "antecedencia_p90_min": 34.00000000000002,
+          "antecedencia_mediana_dos_detectados_min": 40.0,
+          "avisados_ainda_sem_chuva_pct": 0.0,
+          "antecedencia_ate_inicio_da_chuva_mediana_min": -560.0,
+          "avisados_antes_do_inicio_da_chuva_pct": 0.0,
+          "episodios_falsos": 10,
+          "falsos_por_evento": 0.7692307692307693,
+          "horas_de_aviso_por_ponto_ano": 1.0656617077210633
+        },
+        "antecedencia": {
+          "eventos": 13,
+          "avisados": 3,
+          "mediana_min": 0.0,
+          "ic95": [
+            0.0,
+            0.0
+          ],
+          "p10_min": 0.0,
+          "p90_min": 27.00000000000002
+        }
+      },
+      "simulacao_rain_v1b": {
+        "limiar": 0.14208999228923563,
+        "todas": {
+          "precisao": 0.19696969696969696,
+          "recall": 0.18840579710144928,
+          "csi": 0.10655737704918032,
+          "acertos": 13,
+          "perdidos": 56,
+          "falsos": 53
+        },
+        "ja_chove": {
+          "precisao": 0.22413793103448276,
+          "recall": 0.21666666666666667,
+          "csi": 0.12380952380952381,
+          "acertos": 13,
+          "perdidos": 47,
+          "falsos": 45
+        },
+        "ainda_nao_chove": {
+          "precisao": 0.0,
+          "recall": 0.0,
+          "csi": 0.0,
+          "acertos": 0,
+          "perdidos": 9,
+          "falsos": 8
+        },
+        "eventos": {
+          "eventos": 13,
+          "detectados": 4,
+          "detectados_pct": 30.76923076923077,
+          "antecedencia_mediana_min": 0.0,
+          "antecedencia_ic95": [
+            0.0,
+            10.0
+          ],
+          "antecedencia_p10_min": 0.0,
+          "antecedencia_p90_min": 44.00000000000002,
+          "antecedencia_mediana_dos_detectados_min": 35.0,
+          "avisados_ainda_sem_chuva_pct": 0.0,
+          "antecedencia_ate_inicio_da_chuva_mediana_min": -465.0,
+          "avisados_antes_do_inicio_da_chuva_pct": 0.0,
+          "episodios_falsos": 13,
+          "falsos_por_evento": 1.0,
+          "horas_de_aviso_por_ponto_ano": 1.7583418177397543
+        },
+        "antecedencia": {
+          "eventos": 13,
+          "avisados": 4,
+          "mediana_min": 0.0,
+          "ic95": [
+            0.0,
+            3.0
+          ],
+          "p10_min": 0.0,
+          "p90_min": 37.60000000000002
+        }
+      },
+      "limiar_rain_v1b_validacao": {
+        "limiar": 0.14208999228923563,
+        "csi_validacao": 0.06097560975609756
+      },
+      "dif_v1b_menos_v1_sim": {
+        "diff_mediana_min": 0.0,
+        "ic95_lo": 0.0,
+        "ic95_hi": 3.0
+      },
+      "dif_sim_menos_lab_v1": {
+        "diff_mediana_min": 0.0,
+        "ic95_lo": -10.0,
+        "ic95_hi": 0.0
+      },
+      "fica": "rain_v1",
+      "antecedencia_por_evento": {
+        "lab": [
+          0.0,
+          10.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          40.0,
+          0.0,
+          40.0,
+          10.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "sim_v1": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          36.0,
+          0.0,
+          33.0,
+          3.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "sim_v1b": [
+          0.0,
+          16.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          43.0,
+          0.0,
+          43.0,
+          3.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "3h": {
+      "modelo": "gb_rede_om",
+      "laboratorio_rain_v1": {
+        "limiar": 0.09842542745421252,
+        "todas": {
+          "precisao": 0.2052401746724891,
+          "recall": 0.18875502008032127,
+          "csi": 0.10904872389791183,
+          "acertos": 47,
+          "perdidos": 202,
+          "falsos": 182
+        },
+        "ja_chove": {
+          "precisao": 0.23039215686274508,
+          "recall": 0.24736842105263157,
+          "csi": 0.13544668587896252,
+          "acertos": 47,
+          "perdidos": 143,
+          "falsos": 157
+        },
+        "ainda_nao_chove": {
+          "precisao": 0.0,
+          "recall": 0.0,
+          "csi": 0.0,
+          "acertos": 0,
+          "perdidos": 59,
+          "falsos": 25
+        },
+        "eventos": {
+          "eventos": 13,
+          "detectados": 5,
+          "detectados_pct": 38.46153846153847,
+          "antecedencia_mediana_min": 0.0,
+          "antecedencia_ic95": [
+            0.0,
+            130.0
+          ],
+          "antecedencia_p10_min": 0.0,
+          "antecedencia_p90_min": 180.0,
+          "antecedencia_mediana_dos_detectados_min": 180.0,
+          "avisados_ainda_sem_chuva_pct": 0.0,
+          "antecedencia_ate_inicio_da_chuva_mediana_min": -260.0,
+          "avisados_antes_do_inicio_da_chuva_pct": 0.0,
+          "episodios_falsos": 32,
+          "falsos_por_evento": 2.4615384615384617,
+          "horas_de_aviso_por_ponto_ano": 6.100913276703086
+        },
+        "antecedencia": {
+          "eventos": 13,
+          "avisados": 5,
+          "mediana_min": 0.0,
+          "ic95": [
+            0.0,
+            130.0
+          ],
+          "p10_min": 0.0,
+          "p90_min": 180.0
+        }
+      },
+      "simulacao_rain_v1": {
+        "limiar": 0.09842542745421252,
+        "todas": {
+          "precisao": 0.2009132420091324,
+          "recall": 0.17670682730923695,
+          "csi": 0.10377358490566038,
+          "acertos": 44,
+          "perdidos": 205,
+          "falsos": 175
+        },
+        "ja_chove": {
+          "precisao": 0.2268041237113402,
+          "recall": 0.23157894736842105,
+          "csi": 0.12941176470588237,
+          "acertos": 44,
+          "perdidos": 146,
+          "falsos": 150
+        },
+        "ainda_nao_chove": {
+          "precisao": 0.0,
+          "recall": 0.0,
+          "csi": 0.0,
+          "acertos": 0,
+          "perdidos": 59,
+          "falsos": 25
+        },
+        "eventos": {
+          "eventos": 13,
+          "detectados": 5,
+          "detectados_pct": 38.46153846153847,
+          "antecedencia_mediana_min": 0.0,
+          "antecedencia_ic95": [
+            0.0,
+            130.0
+          ],
+          "antecedencia_p10_min": 0.0,
+          "antecedencia_p90_min": 180.0,
+          "antecedencia_mediana_dos_detectados_min": 180.0,
+          "avisados_ainda_sem_chuva_pct": 0.0,
+          "antecedencia_ate_inicio_da_chuva_mediana_min": -260.0,
+          "avisados_antes_do_inicio_da_chuva_pct": 0.0,
+          "episodios_falsos": 36,
+          "falsos_por_evento": 2.769230769230769,
+          "horas_de_aviso_por_ponto_ano": 5.834497849772821
+        },
+        "antecedencia": {
+          "eventos": 13,
+          "avisados": 5,
+          "mediana_min": 0.0,
+          "ic95": [
+            0.0,
+            126.0
+          ],
+          "p10_min": 0.0,
+          "p90_min": 175.4
+        }
+      },
+      "simulacao_rain_v1b": {
+        "limiar": 0.0793733035782971,
+        "todas": {
+          "precisao": 0.2364341085271318,
+          "recall": 0.24497991967871485,
+          "csi": 0.1367713004484305,
+          "acertos": 61,
+          "perdidos": 188,
+          "falsos": 197
+        },
+        "ja_chove": {
+          "precisao": 0.25311203319502074,
+          "recall": 0.32105263157894737,
+          "csi": 0.16486486486486487,
+          "acertos": 61,
+          "perdidos": 129,
+          "falsos": 180
+        },
+        "ainda_nao_chove": {
+          "precisao": 0.0,
+          "recall": 0.0,
+          "csi": 0.0,
+          "acertos": 0,
+          "perdidos": 59,
+          "falsos": 17
+        },
+        "eventos": {
+          "eventos": 13,
+          "detectados": 5,
+          "detectados_pct": 38.46153846153847,
+          "antecedencia_mediana_min": 0.0,
+          "antecedencia_ic95": [
+            0.0,
+            130.0
+          ],
+          "antecedencia_p10_min": 0.0,
+          "antecedencia_p90_min": 178.0,
+          "antecedencia_mediana_dos_detectados_min": 170.0,
+          "avisados_ainda_sem_chuva_pct": 0.0,
+          "antecedencia_ate_inicio_da_chuva_mediana_min": -260.0,
+          "avisados_antes_do_inicio_da_chuva_pct": 0.0,
+          "episodios_falsos": 28,
+          "falsos_por_evento": 2.1538461538461537,
+          "horas_de_aviso_por_ponto_ano": 6.873518014800856
+        },
+        "antecedencia": {
+          "eventos": 13,
+          "avisados": 5,
+          "mediana_min": 0.0,
+          "ic95": [
+            0.0,
+            126.0
+          ],
+          "p10_min": 0.0,
+          "p90_min": 174.6
+        }
+      },
+      "limiar_rain_v1b_validacao": {
+        "limiar": 0.0793733035782971,
+        "csi_validacao": 0.06407766990291262
+      },
+      "dif_v1b_menos_v1_sim": {
+        "diff_mediana_min": 0.0,
+        "ic95_lo": 0.0,
+        "ic95_hi": 0.0
+      },
+      "dif_sim_menos_lab_v1": {
+        "diff_mediana_min": 0.0,
+        "ic95_lo": -14.0,
+        "ic95_hi": 0.0
+      },
+      "fica": "rain_v1",
+      "antecedencia_por_evento": {
+        "lab": [
+          0.0,
+          30.0,
+          0.0,
+          180.0,
+          0.0,
+          0.0,
+          180.0,
+          0.0,
+          180.0,
+          130.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "sim_v1": [
+          0.0,
+          16.0,
+          0.0,
+          176.0,
+          0.0,
+          0.0,
+          176.0,
+          0.0,
+          173.0,
+          126.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "sim_v1b": [
+          0.0,
+          16.0,
+          0.0,
+          179.0,
+          0.0,
+          0.0,
+          176.0,
+          0.0,
+          169.0,
+          126.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "6h": {
+      "modelo": "gb_rede_om",
+      "laboratorio_rain_v1": {
+        "limiar": 0.03676665781935092,
+        "todas": {
+          "precisao": 0.06861381548446917,
+          "recall": 0.3064182194616977,
+          "csi": 0.0593900481540931,
+          "acertos": 148,
+          "perdidos": 335,
+          "falsos": 2009
+        },
+        "ja_chove": {
+          "precisao": 0.10586552217453506,
+          "recall": 0.4289855072463768,
+          "csi": 0.09278996865203762,
+          "acertos": 148,
+          "perdidos": 197,
+          "falsos": 1250
+        },
+        "ainda_nao_chove": {
+          "precisao": 0.0,
+          "recall": 0.0,
+          "csi": 0.0,
+          "acertos": 0,
+          "perdidos": 138,
+          "falsos": 759
+        },
+        "eventos": {
+          "eventos": 13,
+          "detectados": 7,
+          "detectados_pct": 53.84615384615385,
+          "antecedencia_mediana_min": 240.0,
+          "antecedencia_ic95": [
+            0.0,
+            360.0
+          ],
+          "antecedencia_p10_min": 0.0,
+          "antecedencia_p90_min": 360.0,
+          "antecedencia_mediana_dos_detectados_min": 360.0,
+          "avisados_ainda_sem_chuva_pct": 0.0,
+          "antecedencia_ate_inicio_da_chuva_mediana_min": -90.0,
+          "avisados_antes_do_inicio_da_chuva_pct": 15.384615384615385,
+          "episodios_falsos": 279,
+          "falsos_por_evento": 21.46153846153846,
+          "horas_de_aviso_por_ponto_ano": 57.46580758885833
+        },
+        "antecedencia": {
+          "eventos": 13,
+          "avisados": 7,
+          "mediana_min": 240.0,
+          "ic95": [
+            0.0,
+            360.0
+          ],
+          "p10_min": 0.0,
+          "p90_min": 360.0
+        }
+      },
+      "simulacao_rain_v1": {
+        "limiar": 0.03676665781935092,
+        "todas": {
+          "precisao": 0.06779661016949153,
+          "recall": 0.3064182194616977,
+          "csi": 0.05877680698967434,
+          "acertos": 148,
+          "perdidos": 335,
+          "falsos": 2035
+        },
+        "ja_chove": {
+          "precisao": 0.10511363636363637,
+          "recall": 0.4289855072463768,
+          "csi": 0.09221183800623053,
+          "acertos": 148,
+          "perdidos": 197,
+          "falsos": 1260
+        },
+        "ainda_nao_chove": {
+          "precisao": 0.0,
+          "recall": 0.0,
+          "csi": 0.0,
+          "acertos": 0,
+          "perdidos": 138,
+          "falsos": 775
+        },
+        "eventos": {
+          "eventos": 13,
+          "detectados": 7,
+          "detectados_pct": 53.84615384615385,
+          "antecedencia_mediana_min": 240.0,
+          "antecedencia_ic95": [
+            0.0,
+            360.0
+          ],
+          "antecedencia_p10_min": 0.0,
+          "antecedencia_p90_min": 360.0,
+          "antecedencia_mediana_dos_detectados_min": 360.0,
+          "avisados_ainda_sem_chuva_pct": 0.0,
+          "antecedencia_ate_inicio_da_chuva_mediana_min": -90.0,
+          "avisados_antes_do_inicio_da_chuva_pct": 15.384615384615385,
+          "episodios_falsos": 284,
+          "falsos_por_evento": 21.846153846153847,
+          "horas_de_aviso_por_ponto_ano": 58.15848769887702
+        },
+        "antecedencia": {
+          "eventos": 13,
+          "avisados": 7,
+          "mediana_min": 233.0,
+          "ic95": [
+            0.0,
+            356.0
+          ],
+          "p10_min": 0.0,
+          "p90_min": 359.0
+        }
+      },
+      "simulacao_rain_v1b": {
+        "limiar": 0.036248995457465454,
+        "todas": {
+          "precisao": 0.06749201277955272,
+          "recall": 0.3498964803312629,
+          "csi": 0.05997161107168204,
+          "acertos": 169,
+          "perdidos": 314,
+          "falsos": 2335
+        },
+        "ja_chove": {
+          "precisao": 0.10390428211586902,
+          "recall": 0.4782608695652174,
+          "csi": 0.09332579185520362,
+          "acertos": 165,
+          "perdidos": 180,
+          "falsos": 1423
+        },
+        "ainda_nao_chove": {
+          "precisao": 0.004366812227074236,
+          "recall": 0.028985507246376812,
+          "csi": 0.0038095238095238095,
+          "acertos": 4,
+          "perdidos": 134,
+          "falsos": 912
+        },
+        "eventos": {
+          "eventos": 13,
+          "detectados": 8,
+          "detectados_pct": 61.53846153846154,
+          "antecedencia_mediana_min": 310.0,
+          "antecedencia_ic95": [
+            0.0,
+            360.0
+          ],
+          "antecedencia_p10_min": 0.0,
+          "antecedencia_p90_min": 360.0,
+          "antecedencia_mediana_dos_detectados_min": 350.0,
+          "avisados_ainda_sem_chuva_pct": 7.6923076923076925,
+          "antecedencia_ate_inicio_da_chuva_mediana_min": -80.0,
+          "avisados_antes_do_inicio_da_chuva_pct": 15.384615384615385,
+          "episodios_falsos": 312,
+          "falsos_por_evento": 24.0,
+          "horas_de_aviso_por_ponto_ano": 66.71042290333855
+        },
+        "antecedencia": {
+          "eventos": 13,
+          "avisados": 8,
+          "mediana_min": 309.0,
+          "ic95": [
+            0.0,
+            356.0
+          ],
+          "p10_min": 0.0,
+          "p90_min": 359.0
+        }
+      },
+      "limiar_rain_v1b_validacao": {
+        "limiar": 0.036248995457465454,
+        "csi_validacao": 0.0429664508534432
+      },
+      "dif_v1b_menos_v1_sim": {
+        "diff_mediana_min": 76.0,
+        "ic95_lo": 0.0,
+        "ic95_hi": 213.0
+      },
+      "dif_sim_menos_lab_v1": {
+        "diff_mediana_min": -7.0,
+        "ic95_lo": -7.0,
+        "ic95_hi": 0.0
+      },
+      "fica": "rain_v1",
+      "antecedencia_por_evento": {
+        "lab": [
+          0.0,
+          360.0,
+          360.0,
+          340.0,
+          0.0,
+          290.0,
+          360.0,
+          0.0,
+          360.0,
+          240.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "sim_v1": [
+          0.0,
+          356.0,
+          359.0,
+          336.0,
+          0.0,
+          286.0,
+          359.0,
+          0.0,
+          359.0,
+          233.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "sim_v1b": [
+          0.0,
+          359.0,
+          356.0,
+          336.0,
+          0.0,
+          309.0,
+          359.0,
+          0.0,
+          359.0,
+          316.0,
+          0.0,
+          213.0,
+          0.0
+        ]
+      }
+    }
+  },
+  "segundos": 301.1
+}

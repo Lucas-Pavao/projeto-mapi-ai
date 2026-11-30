@@ -39,3 +39,7 @@ models/scaler.joblib
 models/baseline_*.joblib
 models/water_level_lstm.h5
 models/metadata.json
+
+# rain_v3 (bloco B do dado genérico): só os modelos vão para a imagem; os derivados de treino e a simulação ficam fora
+data/rain_v3/
+models/rain_v3/simulacao

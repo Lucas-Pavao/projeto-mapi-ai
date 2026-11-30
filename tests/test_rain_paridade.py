@@ -1,5 +1,6 @@
 """
-Paridade treino × serviço do rain_v1 (onda 16, Fase 7.2). Para instantes passados, as entradas do serviço (6 h de leitura, a
+Paridade treino × serviço do rain_v1 (onda 16, Fase 7.2) e do rain_v3 em sombra (bloco B do dado genérico): cada um com a
+sua série da chuva do ponto (rain_v1: MAXIMO; rain_v3: MAIS_PROXIMA, lida do metadata do modelo). Para instantes passados, as entradas do serviço (6 h de leitura, a
 lista de dicionários que a API manda) e as do treino (features_at sobre semanas de histórico) têm de bater.
 Tolerância escrita antes: somas e máximos em mm, |diferença| <= 1e-6; frações, contagens e minutos, iguais; NaN dos dois lados.
 """
@@ -28,16 +29,23 @@ def dados():
         r = _readings()
     except FileNotFoundError:
         pytest.skip("sem leituras da PED no ambiente")
-    return r, pd.read_csv(C.STATIONS), RainForecaster()
+    return r, pd.read_csv(C.STATIONS), {v: RainForecaster(models_dir=C.VARIANTES[v]["models"]) for v in ("rain_v1", "rain_v3")}
 
 
+def test_cada_modelo_le_o_seu_metodo(dados):
+    _, _, rfs = dados
+    assert rfs["rain_v1"].metodo == "MAXIMO" and rfs["rain_v3"].metodo == "MAIS_PROXIMA"
+
+
+@pytest.mark.parametrize("versao", ["rain_v1", "rain_v3"])
 @pytest.mark.parametrize("t", INSTANTES)
-def test_entradas_do_servico_batem_com_as_do_treino(dados, t):
-    readings, stations, rf = dados
+def test_entradas_do_servico_batem_com_as_do_treino(dados, t, versao):
+    readings, stations, rfs = dados
+    rf = rfs[versao]
     t = pd.Timestamp(t)
     hist = readings[(pd.to_datetime(readings.ts, utc=True) > t - pd.Timedelta(days=21)) & (pd.to_datetime(readings.ts, utc=True) <= t)]
     for p in PONTOS.itertuples():
-        treino = F.features_at(hist, stations, p.latitude, p.longitude, [t]).iloc[0]
+        treino = F.features_at(hist, stations, p.latitude, p.longitude, [t], metodo=rf.metodo).iloc[0]
         win = hist[pd.to_datetime(hist.ts, utc=True) > t - F.LOOKBACK]
         st = stations.set_index("station_id")
         lista = [{"station_id": s, "latitude": st.loc[s, "lat"], "longitude": st.loc[s, "lon"], "ts": ts, "mm": mm}
@@ -60,8 +68,10 @@ def test_entradas_do_servico_batem_com_as_do_treino(dados, t):
                 assert abs(a - b) <= TOL_MM, (p.slug, str(t), f, a, b)
 
 
-def test_estacao_so_ao_vivo_fica_de_fora_e_e_listada(dados):
-    _, stations, rf = dados
+@pytest.mark.parametrize("versao", ["rain_v1", "rain_v3"])
+def test_estacao_so_ao_vivo_fica_de_fora_e_e_listada(dados, versao):
+    _, stations, rfs = dados
+    rf = rfs[versao]
     p = PONTOS.iloc[0]
     s0 = stations.iloc[int(((stations.lat - p.latitude) ** 2 + (stations.lon - p.longitude) ** 2).idxmin())]
     t = pd.Timestamp("2025-05-02T09:40:00Z")
