@@ -1,0 +1,380 @@
+{
+ "pontos": {
+  "AV_RECIFE_IBURA": {
+   "x": 287645.97,
+   "y": 9103260.48,
+   "rua_mdt_m": 1.31,
+   "drenagem": {
+    "0.1": {
+     "x": 287667.0,
+     "y": 9103143.5,
+     "cota_mdt_m": 1.106,
+     "area_acumulada_m2": 704428.0,
+     "caminho_m": 127.8,
+     "dist_euclid_m": 118.9,
+     "dist_esig_m": 13.6,
+     "bacia_toca_borda": false,
+     "motivo": null
+    },
+    "0.25": {
+     "x": 287667.0,
+     "y": 9103143.5,
+     "cota_mdt_m": 1.106,
+     "area_acumulada_m2": 704428.0,
+     "caminho_m": 127.8,
+     "dist_euclid_m": 118.9,
+     "dist_esig_m": 13.6,
+     "bacia_toca_borda": false,
+     "motivo": null
+    },
+    "0.5": {
+     "x": 287667.0,
+     "y": 9103143.5,
+     "cota_mdt_m": 1.106,
+     "area_acumulada_m2": 704428.0,
+     "caminho_m": 127.8,
+     "dist_euclid_m": 118.9,
+     "dist_esig_m": 13.6,
+     "bacia_toca_borda": false,
+     "motivo": null
+    },
+    "1.0": {
+     "x": 287785.0,
+     "y": 9103425.5,
+     "cota_mdt_m": 1.179,
+     "area_acumulada_m2": 1089116.0,
+     "caminho_m": 551.3,
+     "dist_euclid_m": 215.7,
+     "dist_esig_m": 138.7,
+     "bacia_toca_borda": false,
+     "motivo": null
+    },
+    "2.0": {
+     "x": 288163.0,
+     "y": 9103703.5,
+     "cota_mdt_m": 0.529,
+     "area_acumulada_m2": 4918500.0,
+     "caminho_m": 1308.4,
+     "dist_euclid_m": 680.8,
+     "dist_esig_m": 0.1,
+     "bacia_toca_borda": false,
+     "motivo": null
+    }
+   },
+   "soleira_mdt_m": 0.529,
+   "hand_m": 0.781,
+   "motivo": null
+  },
+  "CIN_UFPE": {
+   "x": 284972.63,
+   "y": 9109074.33,
+   "rua_mdt_m": 7.679,
+   "drenagem": {
+    "0.1": {
+     "x": 285041.6,
+     "y": 9109061.3,
+     "cota_mdt_m": 7.723,
+     "area_acumulada_m2": 254724.0,
+     "caminho_m": 82.1,
+     "dist_euclid_m": 70.2,
+     "dist_esig_m": 237.4,
+     "bacia_toca_borda": false,
+     "motivo": null
+    },
+    "0.25": {
+     "x": 285041.6,
+     "y": 9109061.3,
+     "cota_mdt_m": 7.723,
+     "area_acumulada_m2": 254724.0,
+     "caminho_m": 82.1,
+     "dist_euclid_m": 70.2,
+     "dist_esig_m": 237.4,
+     "bacia_toca_borda": false,
+     "motivo": null
+    },
+    "0.5": {
+     "x": 285517.6,
+     "y": 9109029.3,
+     "cota_mdt_m": 6.954,
+     "area_acumulada_m2": 500128.0,
+     "caminho_m": 1111.8,
+     "dist_euclid_m": 546.9,
+     "dist_esig_m": 514.0,
+     "bacia_toca_borda": false,
+     "motivo": null
+    },
+    "1.0": {
+     "caminho_m": 1998.1,
+     "motivo": "SEM_DRENAGEM"
+    },
+    "2.0": {
+     "caminho_m": 1998.1,
+     "motivo": "SEM_DRENAGEM"
+    }
+   },
+   "soleira_mdt_m": null,
+   "hand_m": null,
+   "motivo": "SEM_DRENAGEM"
+  },
+  "AGAMENON_DERBY": {
+   "x": 290956.74,
+   "y": 9109211.57,
+   "rua_mdt_m": 2.43,
+   "drenagem": {
+    "0.1": {
+     "x": 290901.7,
+     "y": 9109136.6,
+     "cota_mdt_m": 1.444,
+     "area_acumulada_m2": 2452440.0,
+     "caminho_m": 109.9,
+     "dist_euclid_m": 93.0,
+     "dist_esig_m": 23.1,
+     "bacia_toca_borda": false,
+     "motivo": null
+    },
+    "0.25": {
+     "x": 290901.7,
+     "y": 9109136.6,
+     "cota_mdt_m": 1.444,
+     "area_acumulada_m2": 2452440.0,
+     "caminho_m": 109.9,
+     "dist_euclid_m": 93.0,
+     "dist_esig_m": 23.1,
+     "bacia_toca_borda": false,
+     "motivo": null
+    },
+    "0.5": {
+     "x": 290901.7,
+     "y": 9109136.6,
+     "cota_mdt_m": 1.444,
+     "area_acumulada_m2": 2452440.0,
+     "caminho_m": 109.9,
+     "dist_euclid_m": 93.0,
+     "dist_esig_m": 23.1,
+     "bacia_toca_borda": false,
+     "motivo": null
+    },
+    "1.0": {
+     "x": 290901.7,
+     "y": 9109136.6,
+     "cota_mdt_m": 1.444,
+     "area_acumulada_m2": 2452440.0,
+     "caminho_m": 109.9,
+     "dist_euclid_m": 93.0,
+     "dist_esig_m": 23.1,
+     "bacia_toca_borda": false,
+     "motivo": null
+    },
+    "2.0": {
+     "x": 290901.7,
+     "y": 9109136.6,
+     "cota_mdt_m": 1.444,
+     "area_acumulada_m2": 2452440.0,
+     "caminho_m": 109.9,
+     "dist_euclid_m": 93.0,
+     "dist_esig_m": 23.1,
+     "bacia_toca_borda": false,
+     "motivo": null
+    }
+   },
+   "soleira_mdt_m": 1.444,
+   "hand_m": 0.986,
+   "motivo": null
+  },
+  "JABOATAO_CENTRO": {
+   "x": 278084.5,
+   "y": 9102785.98,
+   "rua_mdt_m": 41.61,
+   "drenagem": {
+    "0.1": {
+     "x": 278105.5,
+     "y": 9102757.0,
+     "cota_mdt_m": 37.23,
+     "area_acumulada_m2": 8693040.0,
+     "caminho_m": 68.3,
+     "dist_euclid_m": 35.8,
+     "dist_esig_m": 5227.6,
+     "bacia_toca_borda": true,
+     "motivo": null
+    },
+    "0.25": {
+     "x": 278105.5,
+     "y": 9102757.0,
+     "cota_mdt_m": 37.23,
+     "area_acumulada_m2": 8693040.0,
+     "caminho_m": 68.3,
+     "dist_euclid_m": 35.8,
+     "dist_esig_m": 5227.6,
+     "bacia_toca_borda": true,
+     "motivo": null
+    },
+    "0.5": {
+     "x": 278105.5,
+     "y": 9102757.0,
+     "cota_mdt_m": 37.23,
+     "area_acumulada_m2": 8693040.0,
+     "caminho_m": 68.3,
+     "dist_euclid_m": 35.8,
+     "dist_esig_m": 5227.6,
+     "bacia_toca_borda": true,
+     "motivo": null
+    },
+    "1.0": {
+     "x": 278105.5,
+     "y": 9102757.0,
+     "cota_mdt_m": 37.23,
+     "area_acumulada_m2": 8693040.0,
+     "caminho_m": 68.3,
+     "dist_euclid_m": 35.8,
+     "dist_esig_m": 5227.6,
+     "bacia_toca_borda": true,
+     "motivo": null
+    },
+    "2.0": {
+     "x": 278105.5,
+     "y": 9102757.0,
+     "cota_mdt_m": 37.23,
+     "area_acumulada_m2": 8693040.0,
+     "caminho_m": 68.3,
+     "dist_euclid_m": 35.8,
+     "dist_esig_m": 5227.6,
+     "bacia_toca_borda": true,
+     "motivo": null
+    }
+   },
+   "soleira_mdt_m": 37.23,
+   "hand_m": 4.38,
+   "motivo": null
+  },
+  "MASCARENHAS_IMBIRIBEIRA": {
+   "x": 289376.91,
+   "y": 9103362.69,
+   "rua_mdt_m": 2.18,
+   "drenagem": {
+    "0.1": {
+     "x": 289375.9,
+     "y": 9103473.7,
+     "cota_mdt_m": 2.056,
+     "area_acumulada_m2": 242328.0,
+     "caminho_m": 154.1,
+     "dist_euclid_m": 111.0,
+     "dist_esig_m": 502.6,
+     "bacia_toca_borda": false,
+     "motivo": null
+    },
+    "0.25": {
+     "x": 289369.9,
+     "y": 9103435.7,
+     "cota_mdt_m": 2.014,
+     "area_acumulada_m2": 272840.0,
+     "caminho_m": 196.2,
+     "dist_euclid_m": 73.3,
+     "dist_esig_m": 492.5,
+     "bacia_toca_borda": false,
+     "motivo": null
+    },
+    "0.5": {
+     "x": 289211.9,
+     "y": 9103061.7,
+     "cota_mdt_m": 2.041,
+     "area_acumulada_m2": 730668.0,
+     "caminho_m": 713.4,
+     "dist_euclid_m": 343.3,
+     "dist_esig_m": 340.7,
+     "bacia_toca_borda": false,
+     "motivo": null
+    },
+    "1.0": {
+     "x": 288871.9,
+     "y": 9103141.7,
+     "cota_mdt_m": 1.415,
+     "area_acumulada_m2": 2931744.0,
+     "caminho_m": 1100.0,
+     "dist_euclid_m": 551.2,
+     "dist_esig_m": 0.8,
+     "bacia_toca_borda": false,
+     "motivo": null
+    },
+    "2.0": {
+     "x": 288871.9,
+     "y": 9103141.7,
+     "cota_mdt_m": 1.415,
+     "area_acumulada_m2": 2931744.0,
+     "caminho_m": 1100.0,
+     "dist_euclid_m": 551.2,
+     "dist_esig_m": 0.8,
+     "bacia_toca_borda": false,
+     "motivo": null
+    }
+   },
+   "soleira_mdt_m": 1.415,
+   "hand_m": 0.765,
+   "motivo": null
+  }
+ },
+ "a_rede_km2": 2.0,
+ "conferencia_esig": {
+  "0.1": {
+   "AV_RECIFE_IBURA": 13.6,
+   "CIN_UFPE": 237.4,
+   "AGAMENON_DERBY": 23.1,
+   "MASCARENHAS_IMBIRIBEIRA": 502.6
+  },
+  "0.25": {
+   "AV_RECIFE_IBURA": 13.6,
+   "CIN_UFPE": 237.4,
+   "AGAMENON_DERBY": 23.1,
+   "MASCARENHAS_IMBIRIBEIRA": 492.5
+  },
+  "0.5": {
+   "AV_RECIFE_IBURA": 13.6,
+   "CIN_UFPE": 514.0,
+   "AGAMENON_DERBY": 23.1,
+   "MASCARENHAS_IMBIRIBEIRA": 340.7
+  },
+  "1.0": {
+   "AV_RECIFE_IBURA": 138.7,
+   "CIN_UFPE": null,
+   "AGAMENON_DERBY": 23.1,
+   "MASCARENHAS_IMBIRIBEIRA": 0.8
+  },
+  "2.0": {
+   "AV_RECIFE_IBURA": 0.1,
+   "CIN_UFPE": null,
+   "AGAMENON_DERBY": 23.1,
+   "MASCARENHAS_IMBIRIBEIRA": 0.8
+  }
+ },
+ "params": {
+  "res_m": 2.0,
+  "janela_m": 6000.0,
+  "max_caminho_m": 2000.0,
+  "a_rede_candidatos_km2": [
+   0.1,
+   0.25,
+   0.5,
+   1.0,
+   2.0
+  ],
+  "a_rede_proposto_km2": 0.5,
+  "raio_rua_m": 3.0,
+  "limite_esig_m": 50.0,
+  "minimo_confere": 3,
+  "confere_esig": [
+   "AV_RECIFE_IBURA",
+   "CIN_UFPE",
+   "AGAMENON_DERBY",
+   "MASCARENHAS_IMBIRIBEIRA"
+  ],
+  "regra": "D8 do Whitebox no MDT de 2 m (média), a partir da célula do ponto, até a primeira célula com área acumulada >= A_rede; soleira = cota do MDT de 2 m nessa célula, antes do preenchimento",
+  "motor": "WhiteboxTools v2.4.0 (FillDepressions --fix_flats, D8Pointer, D8FlowAccumulation)"
+ },
+ "hashes": {
+  "mosaico_vrt": "100e44ae18b3c714092f9ce31b73cb7bc4772db35b5f681a53bb5a8b26592d47",
+  "coordenadas": "e2094ce1c48db41652fd4ebaa48d726ec026c1e5fdd208b9773f777f64139c69",
+  "generico_py": "eb7ab36d2feb5b2cd48f3de73da07e57305bc23327fef2cc786f78d917567993",
+  "MA_c1.geojson": "0eff3eda29cc3ed36fe6fd8c21300e7c6e16bca191b6115f47985c9c38793969",
+  "MA_c3.geojson": "2f5db2e0f88d702690b89cf6b2f58329a014006fe0a163a497d9469aa60a47ac"
+ },
+ "imagem_gdal": "ghcr.io/osgeo/gdal:ubuntu-small-3.10.0@sha256:383e17c221d48031c5ac4fe7500d95adccb05d719a9685542c1e8d2d84ef50e0"
+}
