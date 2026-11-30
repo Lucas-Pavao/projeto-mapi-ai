@@ -1,0 +1,9 @@
+MAXIMO A (sem maré) FORTE 9.52 ALERTA/ano por C_ef [50.66, 22.7]
+MAXIMO A+B FORTE 9.52 ALERTA/ano por C_ef [52.49, 27.16]
+MAIS_PROXIMA A (sem maré) FORTE 3.24 ALERTA/ano por C_ef [22.29, 8.92]
+MAIS_PROXIMA A+B FORTE 3.24 ALERTA/ano por C_ef [24.12, 9.73]
+IDW A (sem maré) FORTE 2.84 ALERTA/ano por C_ef [15.81, 5.27]
+IDW A+B FORTE 2.84 ALERTA/ano por C_ef [17.23, 5.88]
+MAIS_PROXIMA A (sem maré) choques {'entupimento_-40%': [36.28, 20.06]}
+MAIS_PROXIMA A+B choques {'entupimento_-40%': [37.09, 22.09], 'mare_+0,3_m': [26.75, 11.96]}
+MAIS_PROXIMA A+B Δ {'-0.37': [27.56, 12.16], '+0.37': [22.7, 8.92]}

@@ -1,0 +1,14 @@
+MAXIMO A (sem maré) FORTE 12.73 ALERTA/ano por C_ef [44.46, 0.0, 0.0]
+MAXIMO A+B FORTE 12.73 ALERTA/ano por C_ef [127.31, 78.21, 71.33]
+MAXIMO A+D FORTE 12.73 ALERTA/ano por C_ef [101.65, 51.33, 36.78]
+MAIS_PROXIMA A (sem maré) FORTE 4.45 ALERTA/ano por C_ef [21.02, 0.0, 0.0]
+MAIS_PROXIMA A+B FORTE 4.45 ALERTA/ano por C_ef [76.18, 42.44, 39.41]
+MAIS_PROXIMA A+D FORTE 4.45 ALERTA/ano por C_ef [60.22, 24.25, 16.17]
+IDW A (sem maré) FORTE 3.64 ALERTA/ano por C_ef [15.16, 0.0, 0.0]
+IDW A+B FORTE 3.64 ALERTA/ano por C_ef [75.98, 44.46, 42.84]
+IDW A+D FORTE 3.64 ALERTA/ano por C_ef [54.56, 18.79, 12.33]
+MAIS_PROXIMA A (sem maré) choques {'entupimento_-40%': [41.22, 0.4, 0.0]}
+MAIS_PROXIMA A+B choques {'entupimento_-40%': [95.99, 49.71, 40.21], 'mare_+0,3_m': [121.85, 99.83, 97.81]}
+MAIS_PROXIMA A+B Δ {'-0.37': [133.37, 115.39, 113.17], '+0.37': [39.81, 3.44, 1.82]}
+MAIS_PROXIMA A+D choques {'entupimento_-40%': [80.83, 30.92, 19.6], 'mare_+0,3_m': [62.24, 25.46, 17.38], 'uma_bomba_parada': [63.86, 28.09, 20.41], 'sem_comporta': [182.48, 155.2, 150.55]}
+MAIS_PROXIMA A+D Δ {'-0.37': [62.85, 25.66, 18.19], '+0.37': [58.4, 22.43, 13.54]}
