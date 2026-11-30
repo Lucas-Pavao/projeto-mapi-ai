@@ -18,6 +18,8 @@ from mapi_ai import bucket10 as B10
 ARQUIVO = Path(__file__).resolve().parents[2] / "data" / "capacidade" / "capacidade_efetiva.json"
 # calibração inversa adotada (Fase 4.3; docs/PRE-REGISTRO-CALIBRACAO-INVERSA.md): {slug: kappa}; vazio = regra da faixa
 CALIBRACAO = Path(__file__).resolve().parents[2] / "data" / "capacidade" / "calibracao_adotada.json"
+# captação a montante (Fase 13, regra A): projeto-mapi-api/scripts/capacidade-galeria/captacao_montante.py
+CAPTACAO = Path(__file__).resolve().parents[2] / "data" / "capacidade" / "captacao_montante.json"
 
 
 @dataclass(frozen=True)
@@ -27,6 +29,7 @@ class Faixa:
     base: str
     area_m2: float | None = None
     kappa: float | None = None
+    q_min_assoreado_m3s: float | None = None   # Fase 13, regra C (emenda 2): sem cadastro e sem dado de limpeza
 
     def q(self, kappa: float) -> float:
         return float(self.q_min_m3s ** (1 - kappa) * self.q_max_m3s ** kappa)
@@ -46,7 +49,20 @@ def faixa(slug: str | None, path: Path | None = None, cal_path: Path | None = No
     if not p:
         return None
     k = _load(cal_path or CALIBRACAO).get("pontos", {}).get(slug, {}).get("kappa")
-    return Faixa(float(p["q_min_m3s"]), float(p["q_max_m3s"]), p["base"], p.get("area_m2"), k)
+    return Faixa(float(p["q_min_m3s"]), float(p["q_max_m3s"]), p["base"], p.get("area_m2"), k, p.get("q_min_assoreado_m3s"))
+
+
+def captacao(slug: str | None, path: Path | None = None) -> tuple[B10.Captacao, B10.Captacao, dict] | None:
+    """(captação com as pontas máximas, com as mínimas, registro bruto) ou None (ponto sem a regra A)."""
+    if not slug:
+        return None
+    p = _load(path or CAPTACAO).get("pontos", {}).get(slug)
+    if not p or not p.get("area_qualquer_via_m2"):
+        return None
+    b_max = tuple((float(b["area_m2"]), float(b["q_max_m3s"])) for b in p.get("bocas", []))
+    b_min = tuple((float(b["area_m2"]), float(b["q_min_m3s"])) for b in p.get("bocas", []))
+    a = float(p["area_qualquer_via_m2"])
+    return (B10.Captacao(a, b_max, p.get("cano_q_max_m3s")), B10.Captacao(a, b_min, p.get("cano_q_min_m3s")), p)
 
 
 def params(f: Faixa | None, tr_anos: float, te_min: float) -> tuple[B10.Params10, B10.Params10]:

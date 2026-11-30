@@ -61,6 +61,45 @@ class Terreno:
     z_curva_m: np.ndarray    # altura acima do fundo (m), crescente
     v_curva_m3: np.ndarray   # volume acumulado (m3), não decrescente
     rua_rel_m: float         # cota da rua - fundo (m)
+    captacao: "Captacao | None" = None   # regra A da Fase 13 (área por qualquer via e bocas a montante); None = como antes
+
+
+@dataclass(frozen=True)
+class Captacao:
+    """Captação a montante (onda 16, Fase 13, regra A): área que chega ao ponto por qualquer via e, por boca de lobo a
+    montante, (área que chega primeiro a ela em m2, capacidade em m3/s). cano_m3s: capacidade do cano que recebe a água
+    captada e a do ponto (None = sem cano no cadastro: só a entrada limita)."""
+    area_m2: float
+    bocas: tuple = ()
+    cano_m3s: float | None = None
+
+
+def _entrada_capacidade(P: np.ndarray, A: float, C: float, dt_min: float, q_passo: float, cap: Captacao | None):
+    """(entrada no ponto, capacidade no ponto) em m3 por passo. Sem captação: C·P·A e q_passo constante."""
+    qin = C * P * A / 1000.0
+    if cap is None:
+        return qin, np.full(len(P), q_passo)
+    dt_s = dt_min * 60.0
+    captado = np.zeros(len(P))
+    for a_i, q_i in cap.bocas:
+        captado += np.minimum(q_i * dt_s, C * P * a_i / 1000.0)
+    qcap = np.full(len(P), q_passo)
+    if cap.cano_m3s is not None:
+        qcap = np.minimum(qcap, np.maximum(0.0, cap.cano_m3s * dt_s - captado))
+    return np.maximum(0.0, qin - captado), qcap
+
+
+def fator_carga(fora_mdt_m: np.ndarray, soleira_mdt_m: float, rua_mdt_m: float) -> np.ndarray:
+    """
+    Saída afogada pela diferença de carga (onda 16, Fase 13, regra B): fração da capacidade livre por passo,
+    sqrt(clamp((rua - max(fora, soleira)) / (rua - soleira), 0, 1)), tudo no MDT. Pela fórmula de Manning (Q ∝ √S_f,
+    S_f = Δh/L) o comprimento se cancela na razão. A carga é a da água chegando à rua (simplificação declarada).
+    """
+    f = np.asarray(fora_mdt_m, dtype=float)
+    livre = float(rua_mdt_m) - float(soleira_mdt_m)
+    if livre <= 0:
+        raise ValueError("a rua precisa ficar acima da soleira")
+    return np.sqrt(np.clip((float(rua_mdt_m) - np.maximum(f, float(soleira_mdt_m))) / livre, 0.0, 1.0))
 
 
 def fator_refluxo(mare_nr_m: np.ndarray, soleira_nr_m: float, diametro_m: float) -> np.ndarray:
@@ -76,7 +115,7 @@ def fator_refluxo(mare_nr_m: np.ndarray, soleira_nr_m: float, diametro_m: float)
 
 
 def simular(P_mm_passo: np.ndarray, t: Terreno, p: Params10, i_cap_mm_h: float | None = None, V0: float = 0.0,
-            f_passo: np.ndarray | None = None):
+            f_passo: np.ndarray | None = None, captacao: Captacao | None = None):
     """
     Devolve (h_mm[k], V_m3[k], n_fora_da_curva). P em mm por passo, sem NaN.
     i_cap_mm_h: capacidade em mm/h; padrão = IDF na duração Te (só o teste de equivalência com o horário a troca).
@@ -86,12 +125,13 @@ def simular(P_mm_passo: np.ndarray, t: Terreno, p: Params10, i_cap_mm_h: float |
     if np.isnan(P).any():
         raise ValueError("P com NaN: a série precisa estar completa (ausente nunca vira zero)")
     i_cap = p.i_cap_mm_h if i_cap_mm_h is None else i_cap_mm_h
-    A = t.area_m2
+    captacao = captacao if captacao is not None else t.captacao
+    A = t.area_m2 if captacao is None else captacao.area_m2
     vc = t.v_curva_m3 * p.curve_scale
     vmax = float(vc[-1])
     zmax = float(t.z_curva_m[-1])
     q = p.C * i_cap * A / 1000.0 * p.dt_min / 60.0 if (i_cap_mm_h is not None or p.q_cap_m3s is None) else p.q_passo_m3(A)
-    qin = p.C * P * A / 1000.0
+    qin, qcap = _entrada_capacidade(P, A, p.C, p.dt_min, q, captacao)
     n = len(P)
     h = np.zeros(n)
     Vs = np.zeros(n)
@@ -102,7 +142,7 @@ def simular(P_mm_passo: np.ndarray, t: Terreno, p: Params10, i_cap_mm_h: float |
         raise ValueError("f_passo precisa ter um valor por passo")
     for k in range(n):
         v_disp = V + qin[k]
-        qk = q * fp[k]
+        qk = qcap[k] * fp[k]
         qout = qk if qk < v_disp else v_disp
         V = v_disp - qout
         if V <= 0.0:
@@ -122,7 +162,7 @@ def simular(P_mm_passo: np.ndarray, t: Terreno, p: Params10, i_cap_mm_h: float |
 
 
 def simular_passos(P_mm_passo: np.ndarray, t: Terreno, p: Params10, V0: float = 0.0, f: float = 1.0,
-                   f_passo: np.ndarray | None = None) -> dict:
+                   f_passo: np.ndarray | None = None, captacao: Captacao | None = None) -> dict:
     """
     Mesma conta de `simular`, devolvendo a decomposição por passo (alerta por regressão, Etapa 3.1):
     entrada e saída em m3/h, capacidade da galeria em m3/h, volume em m3 e lâmina em mm.
@@ -134,12 +174,14 @@ def simular_passos(P_mm_passo: np.ndarray, t: Terreno, p: Params10, V0: float = 
     P = np.asarray(P_mm_passo, dtype=float)
     if np.isnan(P).any():
         raise ValueError("P com NaN: a série precisa estar completa (ausente nunca vira zero)")
-    A = t.area_m2
+    captacao = captacao if captacao is not None else t.captacao
+    A = t.area_m2 if captacao is None else captacao.area_m2
     vc = t.v_curva_m3 * p.curve_scale
     vmax, zmax = float(vc[-1]), float(t.z_curva_m[-1])
     por_hora = 60.0 / p.dt_min
     q = f * p.q_passo_m3(A)
-    qin = p.C * P * A / 1000.0
+    qin, qcap = _entrada_capacidade(P, A, p.C, p.dt_min, p.q_passo_m3(A), captacao)
+    qcap = f * qcap
     n = len(P)
     fp = np.ones(n) if f_passo is None else np.asarray(f_passo, dtype=float)
     if len(fp) != n:
@@ -148,7 +190,7 @@ def simular_passos(P_mm_passo: np.ndarray, t: Terreno, p: Params10, V0: float = 
     V, fora = float(V0), 0
     for k in range(n):
         v_disp = V + qin[k]
-        qk = q * fp[k]
+        qk = qcap[k] * fp[k]
         qout = qk if qk < v_disp else v_disp
         qout_s[k] = qout
         V = max(0.0, v_disp - qout)
@@ -164,18 +206,19 @@ def simular_passos(P_mm_passo: np.ndarray, t: Terreno, p: Params10, V0: float = 
         if d > 0:
             h[k] = 1000.0 * d
     return {"h_mm": h, "V_m3": Vs, "inflow_m3_h": qin * por_hora, "outflow_m3_h": qout_s * por_hora,
-            "capacity_m3_h": q * por_hora, "capacity_step_m3_h": q * fp * por_hora, "outflow_factor": fp,
+            "capacity_m3_h": q * por_hora, "capacity_step_m3_h": qcap * fp * por_hora, "outflow_factor": fp,
             "n_fora_da_curva": fora}
 
 
 def avaliar(P_medido: np.ndarray, t: Terreno, p: Params10, chuva_prevista_1h_q50: float | None,
             chuva_prevista_1h_q80: float | None, passos_projecao: int = 6, i_cap_mm_h: float | None = None,
-            f_medido: np.ndarray | None = None, f_projecao: np.ndarray | None = None) -> dict:
+            f_medido: np.ndarray | None = None, f_projecao: np.ndarray | None = None,
+            captacao: Captacao | None = None) -> dict:
     """
     Lâmina medida (última posição da série) e projeção dos próximos 60 min com a chuva prevista distribuída por igual
     nos 6 passos (declarado), uma vez com q50 e outra com q80. A projeção parte do volume do fim da série medida.
     """
-    h, V, fora = simular(P_medido, t, p, i_cap_mm_h=i_cap_mm_h, f_passo=f_medido)
+    h, V, fora = simular(P_medido, t, p, i_cap_mm_h=i_cap_mm_h, f_passo=f_medido, captacao=captacao)
     h_now = float(h[-1]) if len(h) else 0.0
     V_end = float(V[-1]) if len(V) else 0.0
     out = {"version": VERSION, "h_now_mm": h_now, "h_series_mm": h.tolist(), "n_fora_da_curva": int(fora),
@@ -186,7 +229,7 @@ def avaliar(P_medido: np.ndarray, t: Terreno, p: Params10, chuva_prevista_1h_q50
             out["projection"][nome] = None
             continue
         Pp = np.full(passos_projecao, float(q) / passos_projecao)
-        hp, _, fp = simular(Pp, t, p, i_cap_mm_h=i_cap_mm_h, V0=V_end, f_passo=f_projecao)
+        hp, _, fp = simular(Pp, t, p, i_cap_mm_h=i_cap_mm_h, V0=V_end, f_passo=f_projecao, captacao=captacao)
         cruz = np.flatnonzero(hp >= p.hcrit_mm)
         out["projection"][nome] = {"h_mm": hp.tolist(), "rain_1h_mm": float(q),
                                     "minutes_to_hcrit": int((cruz[0] + 1) * p.dt_min) if cruz.size else None,

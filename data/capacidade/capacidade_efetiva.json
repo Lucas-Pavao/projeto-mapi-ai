@@ -68,6 +68,7 @@
   "CIN_UFPE": {
    "componentes": {},
    "observacao": [],
+   "q_min_assoreado_m3s": 1.2398,
    "base": "sem cadastro: capacidade de projeto, IDF TR 2 a 10 anos em Te = 10 min",
    "q_min_m3s": 2.0664,
    "q_max_m3s": 2.8223,
@@ -104,6 +105,7 @@
   "JABOATAO_CENTRO": {
    "componentes": {},
    "observacao": [],
+   "q_min_assoreado_m3s": 0.0465,
    "base": "sem cadastro: capacidade de projeto, IDF TR 2 a 10 anos em Te = 10 min",
    "q_min_m3s": 0.0775,
    "q_max_m3s": 0.1058,

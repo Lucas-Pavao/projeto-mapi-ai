@@ -1,0 +1,80 @@
+{
+ "pre_registro": "projeto-mapi-api/docs/PRE-REGISTRO-FISICA-CANAIS.md (regra A)",
+ "pontos": {
+  "AV_RECIFE_IBURA": {
+   "area_qualquer_via_m2": 10878.936263826394,
+   "bocas": [],
+   "bocas_da_entrada_excluidas": [
+    3600,
+    3601,
+    3602
+   ],
+   "cano_q_min_m3s": 0.4658,
+   "cano_q_max_m3s": 0.8959,
+   "motivo": null
+  },
+  "CIN_UFPE": {
+   "area_qualquer_via_m2": 82482.51676157665,
+   "bocas": [],
+   "bocas_da_entrada_excluidas": [],
+   "cano_q_min_m3s": null,
+   "cano_q_max_m3s": null,
+   "motivo": null
+  },
+  "AGAMENON_DERBY": {
+   "area_qualquer_via_m2": 2720.984058633295,
+   "bocas": [
+    {
+     "objectid": 9869,
+     "area_m2": 865.9949264154478,
+     "dist_ponto_m": 50.4,
+     "q_min_m3s": 0.027885,
+     "q_max_m3s": 0.111542
+    },
+    {
+     "objectid": 9870,
+     "area_m2": 82.99951373265839,
+     "dist_ponto_m": 29.0,
+     "q_min_m3s": 0.027885,
+     "q_max_m3s": 0.111542
+    },
+    {
+     "objectid": 10011,
+     "area_m2": 57.99966019872514,
+     "dist_ponto_m": 75.2,
+     "q_min_m3s": 0.027885,
+     "q_max_m3s": 0.111542
+    }
+   ],
+   "bocas_da_entrada_excluidas": [],
+   "cano_q_min_m3s": null,
+   "cano_q_max_m3s": null,
+   "motivo": null
+  },
+  "JABOATAO_CENTRO": {
+   "area_qualquer_via_m2": null,
+   "bocas": [],
+   "bocas_da_entrada_excluidas": [],
+   "cano_q_min_m3s": null,
+   "cano_q_max_m3s": null,
+   "motivo": "nenhum pixel de via a 20 m"
+  },
+  "MASCARENHAS_IMBIRIBEIRA": {
+   "area_qualquer_via_m2": 40158.76472276902,
+   "bocas": [],
+   "bocas_da_entrada_excluidas": [],
+   "cano_q_min_m3s": 0.1377,
+   "cano_q_max_m3s": 0.2648,
+   "motivo": null
+  }
+ },
+ "params": {
+  "regra": "regra (c) da Fase 3 (20 m, via a <= 6 m) e bocas do ESIG (TIPO = BL) a <= 3 m",
+  "raio_boca_m": 3.0,
+  "motor": "whitebox"
+ },
+ "hashes": {
+  "captacao_container": "b69fba56632fd637019740f93c809d348bc5d965c4d419124f237fb5ce5f974d",
+  "capacidade_efetiva": "ec66dc7e5922e26ba8b63e607a0e7cce8aae612074155df8531beec4a2c31135"
+ }
+}

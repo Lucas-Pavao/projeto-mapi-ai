@@ -1,0 +1,6007 @@
+{
+"chuva": {
+"attribution": "DADOS DA REDE OBSERVACIONAL DO CEMADEN/MCTIC",
+"bucket_params": {
+"C": 0.86,
+"f": 1.0,
+"i_cap_mm_h": 125.4,
+"q_cap_max_m3s": 0.5991,
+"q_cap_min_m3s": 0.5991,
+"te_min": 10.0,
+"tr_anos": 5.0
+},
+"code_dirty": "false",
+"code_version": "2ebb1ef5edef7214b08584ea21d2b9bcab4902a0",
+"distribution": "chuva prevista em (t, t+h]: pico de 10 min previsto (rain_v1p, limitado ao acumulado) no passo do meio e o resto por igual nos outros passos; sem o modelo do pico, por igual (PRE-REGISTRO-PERFIL-CHUVA.md)",
+"experimental": true,
+"experimental_note": "experimental: a valida\u00e7\u00e3o externa (Etapa 2.3, dias da Defesa Civil) ainda n\u00e3o foi aprovada; o balde n\u00e3o est\u00e1 calibrado",
+"explanation": {
+"capacity": {
+"base": "capacidade de projeto: IDF de Silva e Ara\u00fajo (2013), Te 10 min",
+"i_eq_max_mm_h": 125.4,
+"i_eq_min_mm_h": 125.4,
+"kappa_calibrado": null,
+"q_max_m3s": 0.5991,
+"q_min_m3s": 0.5991,
+"rule": "ALERTA: l\u00e2mina q50 com Q_max >= 15 cm; ATEN\u00c7\u00c3O: l\u00e2mina q95 com Q_min >= 15 cm"
+},
+"capacity_m3_h": 2156.84,
+"counterfactual": {
+"base_rain_1h_mm": 8.21,
+"extra_mm": 101.67,
+"reached": true,
+"text": "mais 101,7 mm de chuva na pr\u00f3xima hora, al\u00e9m dos 8,2 mm previstos (q50), levariam a l\u00e2mina a 15 cm"
+},
+"decomposition": [
+{
+"capacity_m3_h": 2156.836,
+"capacity_step_m3_h": 2156.836,
+"inflow_m3_h": 309.6,
+"kind": "medido",
+"minutes_from_now": -170,
+"outflow_factor": 1.0,
+"outflow_m3_h": 309.6,
+"rain_mm": 3.0,
+"sheet_cm": 0.0,
+"t": "2025-05-10T09:10:00Z",
+"tide_nr_m": null,
+"volume_m3": 0.0
+},
+{
+"capacity_m3_h": 2156.836,
+"capacity_step_m3_h": 2156.836,
+"inflow_m3_h": 309.6,
+"kind": "medido",
+"minutes_from_now": -160,
+"outflow_factor": 1.0,
+"outflow_m3_h": 309.6,
+"rain_mm": 3.0,
+"sheet_cm": 0.0,
+"t": "2025-05-10T09:20:00Z",
+"tide_nr_m": null,
+"volume_m3": 0.0
+},
+{
+"capacity_m3_h": 2156.836,
+"capacity_step_m3_h": 2156.836,
+"inflow_m3_h": 309.6,
+"kind": "medido",
+"minutes_from_now": -150,
+"outflow_factor": 1.0,
+"outflow_m3_h": 309.6,
+"rain_mm": 3.0,
+"sheet_cm": 0.0,
+"t": "2025-05-10T09:30:00Z",
+"tide_nr_m": null,
+"volume_m3": 0.0
+},
+{
+"capacity_m3_h": 2156.836,
+"capacity_step_m3_h": 2156.836,
+"inflow_m3_h": 309.6,
+"kind": "medido",
+"minutes_from_now": -140,
+"outflow_factor": 1.0,
+"outflow_m3_h": 309.6,
+"rain_mm": 3.0,
+"sheet_cm": 0.0,
+"t": "2025-05-10T09:40:00Z",
+"tide_nr_m": null,
+"volume_m3": 0.0
+},
+{
+"capacity_m3_h": 2156.836,
+"capacity_step_m3_h": 2156.836,
+"inflow_m3_h": 309.6,
+"kind": "medido",
+"minutes_from_now": -130,
+"outflow_factor": 1.0,
+"outflow_m3_h": 309.6,
+"rain_mm": 3.0,
+"sheet_cm": 0.0,
+"t": "2025-05-10T09:50:00Z",
+"tide_nr_m": null,
+"volume_m3": 0.0
+},
+{
+"capacity_m3_h": 2156.836,
+"capacity_step_m3_h": 2156.836,
+"inflow_m3_h": 309.6,
+"kind": "medido",
+"minutes_from_now": -120,
+"outflow_factor": 1.0,
+"outflow_m3_h": 309.6,
+"rain_mm": 3.0,
+"sheet_cm": 0.0,
+"t": "2025-05-10T10:00:00Z",
+"tide_nr_m": null,
+"volume_m3": 0.0
+},
+{
+"capacity_m3_h": 2156.836,
+"capacity_step_m3_h": 2156.836,
+"inflow_m3_h": 309.6,
+"kind": "medido",
+"minutes_from_now": -110,
+"outflow_factor": 1.0,
+"outflow_m3_h": 309.6,
+"rain_mm": 3.0,
+"sheet_cm": 0.0,
+"t": "2025-05-10T10:10:00Z",
+"tide_nr_m": null,
+"volume_m3": 0.0
+},
+{
+"capacity_m3_h": 2156.836,
+"capacity_step_m3_h": 2156.836,
+"inflow_m3_h": 309.6,
+"kind": "medido",
+"minutes_from_now": -100,
+"outflow_factor": 1.0,
+"outflow_m3_h": 309.6,
+"rain_mm": 3.0,
+"sheet_cm": 0.0,
+"t": "2025-05-10T10:20:00Z",
+"tide_nr_m": null,
+"volume_m3": 0.0
+},
+{
+"capacity_m3_h": 2156.836,
+"capacity_step_m3_h": 2156.836,
+"inflow_m3_h": 309.6,
+"kind": "medido",
+"minutes_from_now": -90,
+"outflow_factor": 1.0,
+"outflow_m3_h": 309.6,
+"rain_mm": 3.0,
+"sheet_cm": 0.0,
+"t": "2025-05-10T10:30:00Z",
+"tide_nr_m": null,
+"volume_m3": 0.0
+},
+{
+"capacity_m3_h": 2156.836,
+"capacity_step_m3_h": 2156.836,
+"inflow_m3_h": 309.6,
+"kind": "medido",
+"minutes_from_now": -80,
+"outflow_factor": 1.0,
+"outflow_m3_h": 309.6,
+"rain_mm": 3.0,
+"sheet_cm": 0.0,
+"t": "2025-05-10T10:40:00Z",
+"tide_nr_m": null,
+"volume_m3": 0.0
+},
+{
+"capacity_m3_h": 2156.836,
+"capacity_step_m3_h": 2156.836,
+"inflow_m3_h": 309.6,
+"kind": "medido",
+"minutes_from_now": -70,
+"outflow_factor": 1.0,
+"outflow_m3_h": 309.6,
+"rain_mm": 3.0,
+"sheet_cm": 0.0,
+"t": "2025-05-10T10:50:00Z",
+"tide_nr_m": null,
+"volume_m3": 0.0
+},
+{
+"capacity_m3_h": 2156.836,
+"capacity_step_m3_h": 2156.836,
+"inflow_m3_h": 309.6,
+"kind": "medido",
+"minutes_from_now": -60,
+"outflow_factor": 1.0,
+"outflow_m3_h": 309.6,
+"rain_mm": 3.0,
+"sheet_cm": 0.0,
+"t": "2025-05-10T11:00:00Z",
+"tide_nr_m": null,
+"volume_m3": 0.0
+},
+{
+"capacity_m3_h": 2156.836,
+"capacity_step_m3_h": 2156.836,
+"inflow_m3_h": 309.6,
+"kind": "medido",
+"minutes_from_now": -50,
+"outflow_factor": 1.0,
+"outflow_m3_h": 309.6,
+"rain_mm": 3.0,
+"sheet_cm": 0.0,
+"t": "2025-05-10T11:10:00Z",
+"tide_nr_m": null,
+"volume_m3": 0.0
+},
+{
+"capacity_m3_h": 2156.836,
+"capacity_step_m3_h": 2156.836,
+"inflow_m3_h": 309.6,
+"kind": "medido",
+"minutes_from_now": -40,
+"outflow_factor": 1.0,
+"outflow_m3_h": 309.6,
+"rain_mm": 3.0,
+"sheet_cm": 0.0,
+"t": "2025-05-10T11:20:00Z",
+"tide_nr_m": null,
+"volume_m3": 0.0
+},
+{
+"capacity_m3_h": 2156.836,
+"capacity_step_m3_h": 2156.836,
+"inflow_m3_h": 309.6,
+"kind": "medido",
+"minutes_from_now": -30,
+"outflow_factor": 1.0,
+"outflow_m3_h": 309.6,
+"rain_mm": 3.0,
+"sheet_cm": 0.0,
+"t": "2025-05-10T11:30:00Z",
+"tide_nr_m": null,
+"volume_m3": 0.0
+},
+{
+"capacity_m3_h": 2156.836,
+"capacity_step_m3_h": 2156.836,
+"inflow_m3_h": 309.6,
+"kind": "medido",
+"minutes_from_now": -20,
+"outflow_factor": 1.0,
+"outflow_m3_h": 309.6,
+"rain_mm": 3.0,
+"sheet_cm": 0.0,
+"t": "2025-05-10T11:40:00Z",
+"tide_nr_m": null,
+"volume_m3": 0.0
+},
+{
+"capacity_m3_h": 2156.836,
+"capacity_step_m3_h": 2156.836,
+"inflow_m3_h": 309.6,
+"kind": "medido",
+"minutes_from_now": -10,
+"outflow_factor": 1.0,
+"outflow_m3_h": 309.6,
+"rain_mm": 3.0,
+"sheet_cm": 0.0,
+"t": "2025-05-10T11:50:00Z",
+"tide_nr_m": null,
+"volume_m3": 0.0
+},
+{
+"capacity_m3_h": 2156.836,
+"capacity_step_m3_h": 2156.836,
+"inflow_m3_h": 309.6,
+"kind": "medido",
+"minutes_from_now": 0,
+"outflow_factor": 1.0,
+"outflow_m3_h": 309.6,
+"rain_mm": 3.0,
+"sheet_cm": 0.0,
+"t": "2025-05-10T12:00:00Z",
+"tide_nr_m": null,
+"volume_m3": 0.0
+},
+{
+"capacity_m3_h": 2156.836,
+"capacity_step_m3_h": 2156.836,
+"inflow_m3_h": 44.054,
+"kind": "previsto",
+"minutes_from_now": 10,
+"outflow_factor": 1.0,
+"outflow_m3_h": 44.054,
+"rain_mm": 0.427,
+"sheet_cm": 0.0,
+"t": "2025-05-10T12:10:00Z",
+"tide_nr_m": null,
+"volume_m3": 0.0
+},
+{
+"capacity_m3_h": 2156.836,
+"capacity_step_m3_h": 2156.836,
+"inflow_m3_h": 44.054,
+"kind": "previsto",
+"minutes_from_now": 20,
+"outflow_factor": 1.0,
+"outflow_m3_h": 44.054,
+"rain_mm": 0.427,
+"sheet_cm": 0.0,
+"t": "2025-05-10T12:20:00Z",
+"tide_nr_m": null,
+"volume_m3": 0.0
+},
+{
+"capacity_m3_h": 2156.836,
+"capacity_step_m3_h": 2156.836,
+"inflow_m3_h": 44.054,
+"kind": "previsto",
+"minutes_from_now": 30,
+"outflow_factor": 1.0,
+"outflow_m3_h": 44.054,
+"rain_mm": 0.427,
+"sheet_cm": 0.0,
+"t": "2025-05-10T12:30:00Z",
+"tide_nr_m": null,
+"volume_m3": 0.0
+},
+{
+"capacity_m3_h": 2156.836,
+"capacity_step_m3_h": 2156.836,
+"inflow_m3_h": 44.054,
+"kind": "previsto",
+"minutes_from_now": 40,
+"outflow_factor": 1.0,
+"outflow_m3_h": 44.054,
+"rain_mm": 0.427,
+"sheet_cm": 0.0,
+"t": "2025-05-10T12:40:00Z",
+"tide_nr_m": null,
+"volume_m3": 0.0
+},
+{
+"capacity_m3_h": 2156.836,
+"capacity_step_m3_h": 2156.836,
+"inflow_m3_h": 44.054,
+"kind": "previsto",
+"minutes_from_now": 50,
+"outflow_factor": 1.0,
+"outflow_m3_h": 44.054,
+"rain_mm": 0.427,
+"sheet_cm": 0.0,
+"t": "2025-05-10T12:50:00Z",
+"tide_nr_m": null,
+"volume_m3": 0.0
+},
+{
+"capacity_m3_h": 2156.836,
+"capacity_step_m3_h": 2156.836,
+"inflow_m3_h": 44.054,
+"kind": "previsto",
+"minutes_from_now": 60,
+"outflow_factor": 1.0,
+"outflow_m3_h": 44.054,
+"rain_mm": 0.427,
+"sheet_cm": 0.0,
+"t": "2025-05-10T13:00:00Z",
+"tide_nr_m": null,
+"volume_m3": 0.0
+},
+{
+"capacity_m3_h": 2156.836,
+"capacity_step_m3_h": 2156.836,
+"inflow_m3_h": 44.054,
+"kind": "previsto",
+"minutes_from_now": 70,
+"outflow_factor": 1.0,
+"outflow_m3_h": 44.054,
+"rain_mm": 0.427,
+"sheet_cm": 0.0,
+"t": "2025-05-10T13:10:00Z",
+"tide_nr_m": null,
+"volume_m3": 0.0
+},
+{
+"capacity_m3_h": 2156.836,
+"capacity_step_m3_h": 2156.836,
+"inflow_m3_h": 44.054,
+"kind": "previsto",
+"minutes_from_now": 80,
+"outflow_factor": 1.0,
+"outflow_m3_h": 44.054,
+"rain_mm": 0.427,
+"sheet_cm": 0.0,
+"t": "2025-05-10T13:20:00Z",
+"tide_nr_m": null,
+"volume_m3": 0.0
+},
+{
+"capacity_m3_h": 2156.836,
+"capacity_step_m3_h": 2156.836,
+"inflow_m3_h": 44.054,
+"kind": "previsto",
+"minutes_from_now": 90,
+"outflow_factor": 1.0,
+"outflow_m3_h": 44.054,
+"rain_mm": 0.427,
+"sheet_cm": 0.0,
+"t": "2025-05-10T13:30:00Z",
+"tide_nr_m": null,
+"volume_m3": 0.0
+},
+{
+"capacity_m3_h": 2156.836,
+"capacity_step_m3_h": 2156.836,
+"inflow_m3_h": 44.054,
+"kind": "previsto",
+"minutes_from_now": 100,
+"outflow_factor": 1.0,
+"outflow_m3_h": 44.054,
+"rain_mm": 0.427,
+"sheet_cm": 0.0,
+"t": "2025-05-10T13:40:00Z",
+"tide_nr_m": null,
+"volume_m3": 0.0
+},
+{
+"capacity_m3_h": 2156.836,
+"capacity_step_m3_h": 2156.836,
+"inflow_m3_h": 44.054,
+"kind": "previsto",
+"minutes_from_now": 110,
+"outflow_factor": 1.0,
+"outflow_m3_h": 44.054,
+"rain_mm": 0.427,
+"sheet_cm": 0.0,
+"t": "2025-05-10T13:50:00Z",
+"tide_nr_m": null,
+"volume_m3": 0.0
+},
+{
+"capacity_m3_h": 2156.836,
+"capacity_step_m3_h": 2156.836,
+"inflow_m3_h": 44.054,
+"kind": "previsto",
+"minutes_from_now": 120,
+"outflow_factor": 1.0,
+"outflow_m3_h": 44.054,
+"rain_mm": 0.427,
+"sheet_cm": 0.0,
+"t": "2025-05-10T14:00:00Z",
+"tide_nr_m": null,
+"volume_m3": 0.0
+},
+{
+"capacity_m3_h": 2156.836,
+"capacity_step_m3_h": 2156.836,
+"inflow_m3_h": 44.054,
+"kind": "previsto",
+"minutes_from_now": 130,
+"outflow_factor": 1.0,
+"outflow_m3_h": 44.054,
+"rain_mm": 0.427,
+"sheet_cm": 0.0,
+"t": "2025-05-10T14:10:00Z",
+"tide_nr_m": null,
+"volume_m3": 0.0
+},
+{
+"capacity_m3_h": 2156.836,
+"capacity_step_m3_h": 2156.836,
+"inflow_m3_h": 44.054,
+"kind": "previsto",
+"minutes_from_now": 140,
+"outflow_factor": 1.0,
+"outflow_m3_h": 44.054,
+"rain_mm": 0.427,
+"sheet_cm": 0.0,
+"t": "2025-05-10T14:20:00Z",
+"tide_nr_m": null,
+"volume_m3": 0.0
+},
+{
+"capacity_m3_h": 2156.836,
+"capacity_step_m3_h": 2156.836,
+"inflow_m3_h": 44.054,
+"kind": "previsto",
+"minutes_from_now": 150,
+"outflow_factor": 1.0,
+"outflow_m3_h": 44.054,
+"rain_mm": 0.427,
+"sheet_cm": 0.0,
+"t": "2025-05-10T14:30:00Z",
+"tide_nr_m": null,
+"volume_m3": 0.0
+},
+{
+"capacity_m3_h": 2156.836,
+"capacity_step_m3_h": 2156.836,
+"inflow_m3_h": 44.054,
+"kind": "previsto",
+"minutes_from_now": 160,
+"outflow_factor": 1.0,
+"outflow_m3_h": 44.054,
+"rain_mm": 0.427,
+"sheet_cm": 0.0,
+"t": "2025-05-10T14:40:00Z",
+"tide_nr_m": null,
+"volume_m3": 0.0
+},
+{
+"capacity_m3_h": 2156.836,
+"capacity_step_m3_h": 2156.836,
+"inflow_m3_h": 44.054,
+"kind": "previsto",
+"minutes_from_now": 170,
+"outflow_factor": 1.0,
+"outflow_m3_h": 44.054,
+"rain_mm": 0.427,
+"sheet_cm": 0.0,
+"t": "2025-05-10T14:50:00Z",
+"tide_nr_m": null,
+"volume_m3": 0.0
+},
+{
+"capacity_m3_h": 2156.836,
+"capacity_step_m3_h": 2156.836,
+"inflow_m3_h": 468.43,
+"kind": "previsto",
+"minutes_from_now": 180,
+"outflow_factor": 1.0,
+"outflow_m3_h": 468.43,
+"rain_mm": 4.539,
+"sheet_cm": 0.0,
+"t": "2025-05-10T15:00:00Z",
+"tide_nr_m": null,
+"volume_m3": 0.0
+},
+{
+"capacity_m3_h": 2156.836,
+"capacity_step_m3_h": 2156.836,
+"inflow_m3_h": 44.054,
+"kind": "previsto",
+"minutes_from_now": 190,
+"outflow_factor": 1.0,
+"outflow_m3_h": 44.054,
+"rain_mm": 0.427,
+"sheet_cm": 0.0,
+"t": "2025-05-10T15:10:00Z",
+"tide_nr_m": null,
+"volume_m3": 0.0
+},
+{
+"capacity_m3_h": 2156.836,
+"capacity_step_m3_h": 2156.836,
+"inflow_m3_h": 44.054,
+"kind": "previsto",
+"minutes_from_now": 200,
+"outflow_factor": 1.0,
+"outflow_m3_h": 44.054,
+"rain_mm": 0.427,
+"sheet_cm": 0.0,
+"t": "2025-05-10T15:20:00Z",
+"tide_nr_m": null,
+"volume_m3": 0.0
+},
+{
+"capacity_m3_h": 2156.836,
+"capacity_step_m3_h": 2156.836,
+"inflow_m3_h": 44.054,
+"kind": "previsto",
+"minutes_from_now": 210,
+"outflow_factor": 1.0,
+"outflow_m3_h": 44.054,
+"rain_mm": 0.427,
+"sheet_cm": 0.0,
+"t": "2025-05-10T15:30:00Z",
+"tide_nr_m": null,
+"volume_m3": 0.0
+},
+{
+"capacity_m3_h": 2156.836,
+"capacity_step_m3_h": 2156.836,
+"inflow_m3_h": 44.054,
+"kind": "previsto",
+"minutes_from_now": 220,
+"outflow_factor": 1.0,
+"outflow_m3_h": 44.054,
+"rain_mm": 0.427,
+"sheet_cm": 0.0,
+"t": "2025-05-10T15:40:00Z",
+"tide_nr_m": null,
+"volume_m3": 0.0
+},
+{
+"capacity_m3_h": 2156.836,
+"capacity_step_m3_h": 2156.836,
+"inflow_m3_h": 44.054,
+"kind": "previsto",
+"minutes_from_now": 230,
+"outflow_factor": 1.0,
+"outflow_m3_h": 44.054,
+"rain_mm": 0.427,
+"sheet_cm": 0.0,
+"t": "2025-05-10T15:50:00Z",
+"tide_nr_m": null,
+"volume_m3": 0.0
+},
+{
+"capacity_m3_h": 2156.836,
+"capacity_step_m3_h": 2156.836,
+"inflow_m3_h": 44.054,
+"kind": "previsto",
+"minutes_from_now": 240,
+"outflow_factor": 1.0,
+"outflow_m3_h": 44.054,
+"rain_mm": 0.427,
+"sheet_cm": 0.0,
+"t": "2025-05-10T16:00:00Z",
+"tide_nr_m": null,
+"volume_m3": 0.0
+},
+{
+"capacity_m3_h": 2156.836,
+"capacity_step_m3_h": 2156.836,
+"inflow_m3_h": 44.054,
+"kind": "previsto",
+"minutes_from_now": 250,
+"outflow_factor": 1.0,
+"outflow_m3_h": 44.054,
+"rain_mm": 0.427,
+"sheet_cm": 0.0,
+"t": "2025-05-10T16:10:00Z",
+"tide_nr_m": null,
+"volume_m3": 0.0
+},
+{
+"capacity_m3_h": 2156.836,
+"capacity_step_m3_h": 2156.836,
+"inflow_m3_h": 44.054,
+"kind": "previsto",
+"minutes_from_now": 260,
+"outflow_factor": 1.0,
+"outflow_m3_h": 44.054,
+"rain_mm": 0.427,
+"sheet_cm": 0.0,
+"t": "2025-05-10T16:20:00Z",
+"tide_nr_m": null,
+"volume_m3": 0.0
+},
+{
+"capacity_m3_h": 2156.836,
+"capacity_step_m3_h": 2156.836,
+"inflow_m3_h": 44.054,
+"kind": "previsto",
+"minutes_from_now": 270,
+"outflow_factor": 1.0,
+"outflow_m3_h": 44.054,
+"rain_mm": 0.427,
+"sheet_cm": 0.0,
+"t": "2025-05-10T16:30:00Z",
+"tide_nr_m": null,
+"volume_m3": 0.0
+},
+{
+"capacity_m3_h": 2156.836,
+"capacity_step_m3_h": 2156.836,
+"inflow_m3_h": 44.054,
+"kind": "previsto",
+"minutes_from_now": 280,
+"outflow_factor": 1.0,
+"outflow_m3_h": 44.054,
+"rain_mm": 0.427,
+"sheet_cm": 0.0,
+"t": "2025-05-10T16:40:00Z",
+"tide_nr_m": null,
+"volume_m3": 0.0
+},
+{
+"capacity_m3_h": 2156.836,
+"capacity_step_m3_h": 2156.836,
+"inflow_m3_h": 44.054,
+"kind": "previsto",
+"minutes_from_now": 290,
+"outflow_factor": 1.0,
+"outflow_m3_h": 44.054,
+"rain_mm": 0.427,
+"sheet_cm": 0.0,
+"t": "2025-05-10T16:50:00Z",
+"tide_nr_m": null,
+"volume_m3": 0.0
+},
+{
+"capacity_m3_h": 2156.836,
+"capacity_step_m3_h": 2156.836,
+"inflow_m3_h": 44.054,
+"kind": "previsto",
+"minutes_from_now": 300,
+"outflow_factor": 1.0,
+"outflow_m3_h": 44.054,
+"rain_mm": 0.427,
+"sheet_cm": 0.0,
+"t": "2025-05-10T17:00:00Z",
+"tide_nr_m": null,
+"volume_m3": 0.0
+},
+{
+"capacity_m3_h": 2156.836,
+"capacity_step_m3_h": 2156.836,
+"inflow_m3_h": 44.054,
+"kind": "previsto",
+"minutes_from_now": 310,
+"outflow_factor": 1.0,
+"outflow_m3_h": 44.054,
+"rain_mm": 0.427,
+"sheet_cm": 0.0,
+"t": "2025-05-10T17:10:00Z",
+"tide_nr_m": null,
+"volume_m3": 0.0
+},
+{
+"capacity_m3_h": 2156.836,
+"capacity_step_m3_h": 2156.836,
+"inflow_m3_h": 44.054,
+"kind": "previsto",
+"minutes_from_now": 320,
+"outflow_factor": 1.0,
+"outflow_m3_h": 44.054,
+"rain_mm": 0.427,
+"sheet_cm": 0.0,
+"t": "2025-05-10T17:20:00Z",
+"tide_nr_m": null,
+"volume_m3": 0.0
+},
+{
+"capacity_m3_h": 2156.836,
+"capacity_step_m3_h": 2156.836,
+"inflow_m3_h": 44.054,
+"kind": "previsto",
+"minutes_from_now": 330,
+"outflow_factor": 1.0,
+"outflow_m3_h": 44.054,
+"rain_mm": 0.427,
+"sheet_cm": 0.0,
+"t": "2025-05-10T17:30:00Z",
+"tide_nr_m": null,
+"volume_m3": 0.0
+},
+{
+"capacity_m3_h": 2156.836,
+"capacity_step_m3_h": 2156.836,
+"inflow_m3_h": 44.054,
+"kind": "previsto",
+"minutes_from_now": 340,
+"outflow_factor": 1.0,
+"outflow_m3_h": 44.054,
+"rain_mm": 0.427,
+"sheet_cm": 0.0,
+"t": "2025-05-10T17:40:00Z",
+"tide_nr_m": null,
+"volume_m3": 0.0
+},
+{
+"capacity_m3_h": 2156.836,
+"capacity_step_m3_h": 2156.836,
+"inflow_m3_h": 44.054,
+"kind": "previsto",
+"minutes_from_now": 350,
+"outflow_factor": 1.0,
+"outflow_m3_h": 44.054,
+"rain_mm": 0.427,
+"sheet_cm": 0.0,
+"t": "2025-05-10T17:50:00Z",
+"tide_nr_m": null,
+"volume_m3": 0.0
+},
+{
+"capacity_m3_h": 2156.836,
+"capacity_step_m3_h": 2156.836,
+"inflow_m3_h": 44.054,
+"kind": "previsto",
+"minutes_from_now": 360,
+"outflow_factor": 1.0,
+"outflow_m3_h": 44.054,
+"rain_mm": 0.427,
+"sheet_cm": 0.0,
+"t": "2025-05-10T18:00:00Z",
+"tide_nr_m": null,
+"volume_m3": 0.0
+}
+],
+"factors": {
+"limpeza": {
+"applied_to_level": false,
+"mode": "OFF",
+"reason": "fator desligado na configura\u00e7\u00e3o",
+"reason_detail": null,
+"status": "DESLIGADO",
+"text": "limpeza n\u00e3o considerada (fator desligado)"
+},
+"refluxo": {
+"applied_to_level": false,
+"mode": "OFF",
+"reason": "fator desligado na configura\u00e7\u00e3o",
+"reason_detail": null,
+"status": "DESLIGADO",
+"text": "mar\u00e9 n\u00e3o considerada (fator desligado)"
+},
+"rule": "refluxo: capacidade x clamp((soleira_NR + D - mar\u00e9_NR)/D, 0, 1), soleira_NR = soleira_MDT - vi\u00e9s_MDT + \u0394 (ADR 0009 emenda 3); limpeza: P(l\u00e2mina >= 15 cm) = (1 - p_E)\u00b71[livre] + p_E\u00b71[entupida] (docs/PRE-REGISTRO-ENTUPIMENTO-156.md)"
+},
+"initial_state": {
+"h_now_cm": 0.0,
+"n_fora_da_curva": 0,
+"steps_measured": 36,
+"volume_m3": 0.0
+},
+"profile": {
+"method": "pico de 10 min previsto (rain_v1p) no passo do meio; o resto do acumulado por igual",
+"model": "rain_v1p"
+},
+"sensitivity": {
+"heaviest_parameter": "f",
+"horizon_hours": 6,
+"level_changes": true,
+"levels_seen": [
+"ALERTA",
+"ATENCAO",
+"SEM_ALERTA"
+],
+"max_cm": 190.0,
+"min_cm": 0.0,
+"n_combinations": 162,
+"one_at_a_time": {
+"C": {
+"max_cm": 0.0,
+"min_cm": 0.0,
+"source": "URB Recife (2018) e faixa do documento de par\u00e2metros",
+"values": [
+0.7,
+0.86,
+0.95
+]
+},
+"f": {
+"max_cm": 190.0,
+"min_cm": 0.0,
+"source": "sem fonte (cadastro da galeria n\u00e3o \u00e9 p\u00fablico; faixa de 0 a projeto)",
+"values": [
+0.0,
+0.2,
+0.4,
+0.6,
+0.8,
+1.0
+]
+},
+"te_min": {
+"max_cm": 0.0,
+"min_cm": 0.0,
+"source": "tempo de entrada t\u00edpico de microdrenagem; central 10 min",
+"values": [
+5.0,
+10.0,
+15.0
+]
+},
+"tr_anos": {
+"max_cm": 0.0,
+"min_cm": 0.0,
+"source": "Silva e Ara\u00fajo (2013), Eq. 16; TR \u00e9 escolha de projeto",
+"values": [
+2.0,
+5.0,
+10.0
+]
+}
+},
+"ranges": {
+"C": [
+0.7,
+0.86,
+0.95
+],
+"f": [
+0.0,
+0.2,
+0.4,
+0.6,
+0.8,
+1.0
+],
+"te_min": [
+5.0,
+10.0,
+15.0
+],
+"tr_anos": [
+2.0,
+5.0,
+10.0
+]
+},
+"scenario": "q50",
+"text": "l\u00e2mina m\u00e1xima entre 0,0 e 190,0 cm com f, C e i_T na faixa; o n\u00edvel muda"
+},
+"served_capacity": "q_max",
+"served_horizon_hours": 6,
+"served_scenario": "q50",
+"shap": {
+"available": true,
+"base_mm": 0.9346,
+"horizon_hours": 6,
+"method": "TreeSHAP exato do XGBoost (pred_contribs)",
+"quantile": "q50",
+"raw_prediction_mm": 19.4802,
+"sum_check_mm": 19.4802,
+"top": [
+{
+"contribution_mm": 4.753,
+"feature": "r5_15_mean_60",
+"label": "chuva m\u00e9dia nas esta\u00e7\u00f5es a 5\u201315 km na \u00faltima hora: 18,0 mm",
+"text": "chuva m\u00e9dia nas esta\u00e7\u00f5es a 5\u201315 km na \u00faltima hora: 18,0 mm (+4,8 mm na previs\u00e3o)",
+"unit": "mm",
+"value": 18.0
+},
+{
+"contribution_mm": 4.131,
+"feature": "p_10",
+"label": "chuva no ponto (at\u00e9 5 km) nos \u00faltimos 10 min: 3,0 mm",
+"text": "chuva no ponto (at\u00e9 5 km) nos \u00faltimos 10 min: 3,0 mm (+4,1 mm na previs\u00e3o)",
+"unit": "mm",
+"value": 3.0
+},
+{
+"contribution_mm": 3.59,
+"feature": "p_180",
+"label": "chuva no ponto (at\u00e9 5 km) nos \u00faltimos 180 min: 54,0 mm",
+"text": "chuva no ponto (at\u00e9 5 km) nos \u00faltimos 180 min: 54,0 mm (+3,6 mm na previs\u00e3o)",
+"unit": "mm",
+"value": 54.0
+}
+]
+},
+"tornado": {
+"bars": [
+{
+"label": "capacidade da galeria",
+"minus20_cm": 190.0,
+"parameter": "capacidade",
+"plus20_cm": 0.0,
+"swing_cm": 190.0,
+"values": [
+0.4793,
+0.7189
+]
+},
+{
+"label": "volume da depress\u00e3o (curva cota-volume)",
+"minus20_cm": 21.4,
+"parameter": "curva",
+"plus20_cm": 10.9,
+"swing_cm": 10.5,
+"values": [
+0.8,
+1.2
+]
+},
+{
+"label": "\u00e1rea contribuinte",
+"minus20_cm": 10.1,
+"parameter": "area",
+"plus20_cm": 20.1,
+"swing_cm": 10.0,
+"values": [
+16000.0,
+24000.0
+]
+},
+{
+"label": "coeficiente de escoamento C",
+"minus20_cm": 10.1,
+"parameter": "C",
+"plus20_cm": 19.2,
+"swing_cm": 9.1,
+"values": [
+0.688,
+1.0
+]
+}
+],
+"central_cm": 15.1,
+"delta_pct": 20,
+"heaviest": "capacidade",
+"rain_1h_mm": 109.88,
+"reaches_threshold": true,
+"text": "com 109,9 mm em 1 h a l\u00e2mina fica em 15,1 cm; o que mais mexe nela \u00e9 a capacidade da galeria (de 0,0 a 190,0 cm com \u00b120%)",
+"tied": []
+}
+},
+"h_now_cm": 0.0,
+"h_now_cm_qmin": 0.0,
+"hcrit_cm": 15.0,
+"horizons": [
+{
+"hours": 1,
+"level": "SEM_ALERTA",
+"peak10_q50_mm": 2.95,
+"peak10_q95_mm": 7.9,
+"rain_q50_mm": 8.21,
+"rain_q95_mm": 22.26,
+"sheet_q50_cm": 0.0,
+"sheet_q50_cm_qmin": 0.0,
+"sheet_q95_cm": 0.0,
+"sheet_q95_cm_qmax": 0.0,
+"valid_from": "2025-05-10T12:00:00Z",
+"valid_until": "2025-05-10T13:00:00Z"
+},
+{
+"hours": 3,
+"level": "SEM_ALERTA",
+"peak10_q50_mm": 4.37,
+"peak10_q95_mm": 9.95,
+"rain_q50_mm": 15.87,
+"rain_q95_mm": 47.23,
+"sheet_q50_cm": 0.0,
+"sheet_q50_cm_qmin": 0.0,
+"sheet_q95_cm": 0.0,
+"sheet_q95_cm_qmax": 0.0,
+"valid_from": "2025-05-10T12:00:00Z",
+"valid_until": "2025-05-10T15:00:00Z"
+},
+{
+"hours": 6,
+"level": "SEM_ALERTA",
+"peak10_q50_mm": 4.54,
+"peak10_q95_mm": 11.11,
+"rain_q50_mm": 19.48,
+"rain_q95_mm": 65.72,
+"sheet_q50_cm": 0.0,
+"sheet_q50_cm_qmin": 0.0,
+"sheet_q95_cm": 0.0,
+"sheet_q95_cm_qmax": 0.0,
+"valid_from": "2025-05-10T12:00:00Z",
+"valid_until": "2025-05-10T18:00:00Z"
+}
+],
+"issued_at": "2025-05-10T12:00:00Z",
+"latest_reading_age_minutes": 0.0,
+"latest_reading_utc": "2025-05-10T12:00:00Z",
+"level": "SEM_ALERTA",
+"missing_inputs": [
+"L_frac_wet_60",
+"L_max_30",
+"L_max_60",
+"L_min_since_onset",
+"N_min_since_onset",
+"O_min_since_onset",
+"S_frac_wet_60",
+"S_max_30",
+"S_max_60",
+"S_min_since_onset",
+"om_1h",
+"om_3h",
+"om_6h",
+"r15_40_frac_wet_60",
+"r15_40_max_60",
+"r15_40_mean_60"
+],
+"model_versions": {
+"bucket": {
+"calibrated": false,
+"training_data": "NONE_PHYSICAL",
+"version": "balde-M1a-10min"
+},
+"flood": "flood_reg_v2",
+"rain": {
+"target": "MEASURED",
+"training_data": "MEASURED",
+"version": "rain_v1"
+}
+},
+"rain_last_60min_measured_mm": 18.0,
+"rain_now_10min_mm": 3.0,
+"reason": null,
+"reason_detail": null,
+"reason_text": null,
+"rule": {
+"ALERTA": "a l\u00e2mina m\u00e1xima do cen\u00e1rio q50 (prov\u00e1vel) chega a 15 cm no horizonte",
+"ATENCAO": "s\u00f3 a l\u00e2mina m\u00e1xima do cen\u00e1rio q95 (pessimista) chega a 15 cm no horizonte",
+"SEM_ALERTA": "nenhum dos dois cen\u00e1rios chega a 15 cm no horizonte (n\u00e3o quer dizer sem risco)",
+"SEM_DADO": "falta entrada para calcular; nunca vira SEM_ALERTA"
+},
+"rule_text": "ALERTA se a l\u00e2mina do cen\u00e1rio q50 chega a 15 cm com a capacidade m\u00e1xima da faixa; ATEN\u00c7\u00c3O se a do cen\u00e1rio q95 chega com a capacidade m\u00ednima; SEM ALERTA caso contr\u00e1rio. Limiar fixado em 20/11; capacidade em faixa pelo pr\u00e9-registro de 23/11.",
+"sheet_max": "m\u00e1ximo entre a l\u00e2mina de agora e a l\u00e2mina prevista a cada 10 min no horizonte",
+"slug": "TESTE",
+"sources": [
+"CEMADEN_PED"
+],
+"stations_valid_near": 1,
+"validated": false,
+"version": "flood_reg_v2",
+"worst_horizon_hours": 6
+},
+"forte": {
+"attribution": "DADOS DA REDE OBSERVACIONAL DO CEMADEN/MCTIC",
+"bucket_params": {
+"C": 0.86,
+"f": 1.0,
+"i_cap_mm_h": 125.4,
+"q_cap_max_m3s": 0.5991,
+"q_cap_min_m3s": 0.5991,
+"te_min": 10.0,
+"tr_anos": 5.0
+},
+"code_dirty": "false",
+"code_version": "2ebb1ef5edef7214b08584ea21d2b9bcab4902a0",
+"distribution": "chuva prevista em (t, t+h]: pico de 10 min previsto (rain_v1p, limitado ao acumulado) no passo do meio e o resto por igual nos outros passos; sem o modelo do pico, por igual (PRE-REGISTRO-PERFIL-CHUVA.md)",
+"experimental": true,
+"experimental_note": "experimental: a valida\u00e7\u00e3o externa (Etapa 2.3, dias da Defesa Civil) ainda n\u00e3o foi aprovada; o balde n\u00e3o est\u00e1 calibrado",
+"explanation": {
+"capacity": {
+"base": "capacidade de projeto: IDF de Silva e Ara\u00fajo (2013), Te 10 min",
+"i_eq_max_mm_h": 125.4,
+"i_eq_min_mm_h": 125.4,
+"kappa_calibrado": null,
+"q_max_m3s": 0.5991,
+"q_min_m3s": 0.5991,
+"rule": "ALERTA: l\u00e2mina q50 com Q_max >= 15 cm; ATEN\u00c7\u00c3O: l\u00e2mina q95 com Q_min >= 15 cm"
+},
+"capacity_m3_h": 2156.84,
+"counterfactual": {
+"extra_mm": 0.0,
+"reached": true,
+"text": "a l\u00e2mina prov\u00e1vel j\u00e1 chega a 15 cm na pr\u00f3xima hora"
+},
+"decomposition": [
+{
+"capacity_m3_h": 2156.836,
+"capacity_step_m3_h": 2156.836,
+"inflow_m3_h": 0.0,
+"kind": "medido",
+"minutes_from_now": -170,
+"outflow_factor": 1.0,
+"outflow_m3_h": 0.0,
+"rain_mm": 0.0,
+"sheet_cm": 0.0,
+"t": "2025-05-10T09:10:00Z",
+"tide_nr_m": null,
+"volume_m3": 0.0
+},
+{
+"capacity_m3_h": 2156.836,
+"capacity_step_m3_h": 2156.836,
+"inflow_m3_h": 0.0,
+"kind": "medido",
+"minutes_from_now": -160,
+"outflow_factor": 1.0,
+"outflow_m3_h": 0.0,
+"rain_mm": 0.0,
+"sheet_cm": 0.0,
+"t": "2025-05-10T09:20:00Z",
+"tide_nr_m": null,
+"volume_m3": 0.0
+},
+{
+"capacity_m3_h": 2156.836,
+"capacity_step_m3_h": 2156.836,
+"inflow_m3_h": 0.0,
+"kind": "medido",
+"minutes_from_now": -150,
+"outflow_factor": 1.0,
+"outflow_m3_h": 0.0,
+"rain_mm": 0.0,
+"sheet_cm": 0.0,
+"t": "2025-05-10T09:30:00Z",
+"tide_nr_m": null,
+"volume_m3": 0.0
+},
+{
+"capacity_m3_h": 2156.836,
+"capacity_step_m3_h": 2156.836,
+"inflow_m3_h": 0.0,
+"kind": "medido",
+"minutes_from_now": -140,
+"outflow_factor": 1.0,
+"outflow_m3_h": 0.0,
+"rain_mm": 0.0,
+"sheet_cm": 0.0,
+"t": "2025-05-10T09:40:00Z",
+"tide_nr_m": null,
+"volume_m3": 0.0
+},
+{
+"capacity_m3_h": 2156.836,
+"capacity_step_m3_h": 2156.836,
+"inflow_m3_h": 0.0,
+"kind": "medido",
+"minutes_from_now": -130,
+"outflow_factor": 1.0,
+"outflow_m3_h": 0.0,
+"rain_mm": 0.0,
+"sheet_cm": 0.0,
+"t": "2025-05-10T09:50:00Z",
+"tide_nr_m": null,
+"volume_m3": 0.0
+},
+{
+"capacity_m3_h": 2156.836,
+"capacity_step_m3_h": 2156.836,
+"inflow_m3_h": 0.0,
+"kind": "medido",
+"minutes_from_now": -120,
+"outflow_factor": 1.0,
+"outflow_m3_h": 0.0,
+"rain_mm": 0.0,
+"sheet_cm": 0.0,
+"t": "2025-05-10T10:00:00Z",
+"tide_nr_m": null,
+"volume_m3": 0.0
+},
+{
+"capacity_m3_h": 2156.836,
+"capacity_step_m3_h": 2156.836,
+"inflow_m3_h": 0.0,
+"kind": "medido",
+"minutes_from_now": -110,
+"outflow_factor": 1.0,
+"outflow_m3_h": 0.0,
+"rain_mm": 0.0,
+"sheet_cm": 0.0,
+"t": "2025-05-10T10:10:00Z",
+"tide_nr_m": null,
+"volume_m3": 0.0
+},
+{
+"capacity_m3_h": 2156.836,
+"capacity_step_m3_h": 2156.836,
+"inflow_m3_h": 0.0,
+"kind": "medido",
+"minutes_from_now": -100,
+"outflow_factor": 1.0,
+"outflow_m3_h": 0.0,
+"rain_mm": 0.0,
+"sheet_cm": 0.0,
+"t": "2025-05-10T10:20:00Z",
+"tide_nr_m": null,
+"volume_m3": 0.0
+},
+{
+"capacity_m3_h": 2156.836,
+"capacity_step_m3_h": 2156.836,
+"inflow_m3_h": 0.0,
+"kind": "medido",
+"minutes_from_now": -90,
+"outflow_factor": 1.0,
+"outflow_m3_h": 0.0,
+"rain_mm": 0.0,
+"sheet_cm": 0.0,
+"t": "2025-05-10T10:30:00Z",
+"tide_nr_m": null,
+"volume_m3": 0.0
+},
+{
+"capacity_m3_h": 2156.836,
+"capacity_step_m3_h": 2156.836,
+"inflow_m3_h": 0.0,
+"kind": "medido",
+"minutes_from_now": -80,
+"outflow_factor": 1.0,
+"outflow_m3_h": 0.0,
+"rain_mm": 0.0,
+"sheet_cm": 0.0,
+"t": "2025-05-10T10:40:00Z",
+"tide_nr_m": null,
+"volume_m3": 0.0
+},
+{
+"capacity_m3_h": 2156.836,
+"capacity_step_m3_h": 2156.836,
+"inflow_m3_h": 0.0,
+"kind": "medido",
+"minutes_from_now": -70,
+"outflow_factor": 1.0,
+"outflow_m3_h": 0.0,
+"rain_mm": 0.0,
+"sheet_cm": 0.0,
+"t": "2025-05-10T10:50:00Z",
+"tide_nr_m": null,
+"volume_m3": 0.0
+},
+{
+"capacity_m3_h": 2156.836,
+"capacity_step_m3_h": 2156.836,
+"inflow_m3_h": 0.0,
+"kind": "medido",
+"minutes_from_now": -60,
+"outflow_factor": 1.0,
+"outflow_m3_h": 0.0,
+"rain_mm": 0.0,
+"sheet_cm": 0.0,
+"t": "2025-05-10T11:00:00Z",
+"tide_nr_m": null,
+"volume_m3": 0.0
+},
+{
+"capacity_m3_h": 2156.836,
+"capacity_step_m3_h": 2156.836,
+"inflow_m3_h": 3096.0,
+"kind": "medido",
+"minutes_from_now": -50,
+"outflow_factor": 1.0,
+"outflow_m3_h": 2156.836,
+"rain_mm": 30.0,
+"sheet_cm": 146.53,
+"t": "2025-05-10T11:10:00Z",
+"tide_nr_m": null,
+"volume_m3": 156.527
+},
+{
+"capacity_m3_h": 2156.836,
+"capacity_step_m3_h": 2156.836,
+"inflow_m3_h": 3096.0,
+"kind": "medido",
+"minutes_from_now": -40,
+"outflow_factor": 1.0,
+"outflow_m3_h": 2156.836,
+"rain_mm": 30.0,
+"sheet_cm": 190.0,
+"t": "2025-05-10T11:20:00Z",
+"tide_nr_m": null,
+"volume_m3": 313.055
+},
+{
+"capacity_m3_h": 2156.836,
+"capacity_step_m3_h": 2156.836,
+"inflow_m3_h": 3096.0,
+"kind": "medido",
+"minutes_from_now": -30,
+"outflow_factor": 1.0,
+"outflow_m3_h": 2156.836,
+"rain_mm": 30.0,
+"sheet_cm": 190.0,
+"t": "2025-05-10T11:30:00Z",
+"tide_nr_m": null,
+"volume_m3": 469.582
+},
+{
+"capacity_m3_h": 2156.836,
+"capacity_step_m3_h": 2156.836,
+"inflow_m3_h": 3096.0,
+"kind": "medido",
+"minutes_from_now": -20,
+"outflow_factor": 1.0,
+"outflow_m3_h": 2156.836,
+"rain_mm": 30.0,
+"sheet_cm": 190.0,
+"t": "2025-05-10T11:40:00Z",
+"tide_nr_m": null,
+"volume_m3": 626.109
+},
+{
+"capacity_m3_h": 2156.836,
+"capacity_step_m3_h": 2156.836,
+"inflow_m3_h": 3096.0,
+"kind": "medido",
+"minutes_from_now": -10,
+"outflow_factor": 1.0,
+"outflow_m3_h": 2156.836,
+"rain_mm": 30.0,
+"sheet_cm": 190.0,
+"t": "2025-05-10T11:50:00Z",
+"tide_nr_m": null,
+"volume_m3": 782.636
+},
+{
+"capacity_m3_h": 2156.836,
+"capacity_step_m3_h": 2156.836,
+"inflow_m3_h": 3096.0,
+"kind": "medido",
+"minutes_from_now": 0,
+"outflow_factor": 1.0,
+"outflow_m3_h": 2156.836,
+"rain_mm": 30.0,
+"sheet_cm": 190.0,
+"t": "2025-05-10T12:00:00Z",
+"tide_nr_m": null,
+"volume_m3": 939.164
+},
+{
+"capacity_m3_h": 2156.836,
+"capacity_step_m3_h": 2156.836,
+"inflow_m3_h": 172.702,
+"kind": "previsto",
+"minutes_from_now": 10,
+"outflow_factor": 1.0,
+"outflow_m3_h": 2156.836,
+"rain_mm": 1.673,
+"sheet_cm": 190.0,
+"t": "2025-05-10T12:10:00Z",
+"tide_nr_m": null,
+"volume_m3": 608.475
+},
+{
+"capacity_m3_h": 2156.836,
+"capacity_step_m3_h": 2156.836,
+"inflow_m3_h": 172.702,
+"kind": "previsto",
+"minutes_from_now": 20,
+"outflow_factor": 1.0,
+"outflow_m3_h": 2156.836,
+"rain_mm": 1.673,
+"sheet_cm": 190.0,
+"t": "2025-05-10T12:20:00Z",
+"tide_nr_m": null,
+"volume_m3": 277.786
+},
+{
+"capacity_m3_h": 2156.836,
+"capacity_step_m3_h": 2156.836,
+"inflow_m3_h": 783.561,
+"kind": "previsto",
+"minutes_from_now": 30,
+"outflow_factor": 1.0,
+"outflow_m3_h": 2156.836,
+"rain_mm": 7.593,
+"sheet_cm": 38.91,
+"t": "2025-05-10T12:30:00Z",
+"tide_nr_m": null,
+"volume_m3": 48.907
+},
+{
+"capacity_m3_h": 2156.836,
+"capacity_step_m3_h": 2156.836,
+"inflow_m3_h": 172.702,
+"kind": "previsto",
+"minutes_from_now": 40,
+"outflow_factor": 1.0,
+"outflow_m3_h": 466.141,
+"rain_mm": 1.673,
+"sheet_cm": 0.0,
+"t": "2025-05-10T12:40:00Z",
+"tide_nr_m": null,
+"volume_m3": 0.0
+},
+{
+"capacity_m3_h": 2156.836,
+"capacity_step_m3_h": 2156.836,
+"inflow_m3_h": 172.702,
+"kind": "previsto",
+"minutes_from_now": 50,
+"outflow_factor": 1.0,
+"outflow_m3_h": 172.702,
+"rain_mm": 1.673,
+"sheet_cm": 0.0,
+"t": "2025-05-10T12:50:00Z",
+"tide_nr_m": null,
+"volume_m3": 0.0
+},
+{
+"capacity_m3_h": 2156.836,
+"capacity_step_m3_h": 2156.836,
+"inflow_m3_h": 172.702,
+"kind": "previsto",
+"minutes_from_now": 60,
+"outflow_factor": 1.0,
+"outflow_m3_h": 172.702,
+"rain_mm": 1.673,
+"sheet_cm": 0.0,
+"t": "2025-05-10T13:00:00Z",
+"tide_nr_m": null,
+"volume_m3": 0.0
+}
+],
+"factors": {
+"limpeza": {
+"applied_to_level": false,
+"mode": "OFF",
+"reason": "fator desligado na configura\u00e7\u00e3o",
+"reason_detail": null,
+"status": "DESLIGADO",
+"text": "limpeza n\u00e3o considerada (fator desligado)"
+},
+"refluxo": {
+"applied_to_level": false,
+"mode": "OFF",
+"reason": "fator desligado na configura\u00e7\u00e3o",
+"reason_detail": null,
+"status": "DESLIGADO",
+"text": "mar\u00e9 n\u00e3o considerada (fator desligado)"
+},
+"rule": "refluxo: capacidade x clamp((soleira_NR + D - mar\u00e9_NR)/D, 0, 1), soleira_NR = soleira_MDT - vi\u00e9s_MDT + \u0394 (ADR 0009 emenda 3); limpeza: P(l\u00e2mina >= 15 cm) = (1 - p_E)\u00b71[livre] + p_E\u00b71[entupida] (docs/PRE-REGISTRO-ENTUPIMENTO-156.md)"
+},
+"initial_state": {
+"h_now_cm": 190.0,
+"n_fora_da_curva": 5,
+"steps_measured": 36,
+"volume_m3": 939.16
+},
+"profile": {
+"method": "pico de 10 min previsto (rain_v1p) no passo do meio; o resto do acumulado por igual",
+"model": "rain_v1p"
+},
+"sensitivity": {
+"heaviest_parameter": "f",
+"horizon_hours": 1,
+"level_changes": false,
+"levels_seen": [
+"ALERTA"
+],
+"max_cm": 190.0,
+"min_cm": 190.0,
+"n_combinations": 162,
+"one_at_a_time": {
+"C": {
+"max_cm": 190.0,
+"min_cm": 190.0,
+"source": "URB Recife (2018) e faixa do documento de par\u00e2metros",
+"values": [
+0.7,
+0.86,
+0.95
+]
+},
+"f": {
+"max_cm": 190.0,
+"min_cm": 190.0,
+"source": "sem fonte (cadastro da galeria n\u00e3o \u00e9 p\u00fablico; faixa de 0 a projeto)",
+"values": [
+0.0,
+0.2,
+0.4,
+0.6,
+0.8,
+1.0
+]
+},
+"te_min": {
+"max_cm": 190.0,
+"min_cm": 190.0,
+"source": "tempo de entrada t\u00edpico de microdrenagem; central 10 min",
+"values": [
+5.0,
+10.0,
+15.0
+]
+},
+"tr_anos": {
+"max_cm": 190.0,
+"min_cm": 190.0,
+"source": "Silva e Ara\u00fajo (2013), Eq. 16; TR \u00e9 escolha de projeto",
+"values": [
+2.0,
+5.0,
+10.0
+]
+}
+},
+"ranges": {
+"C": [
+0.7,
+0.86,
+0.95
+],
+"f": [
+0.0,
+0.2,
+0.4,
+0.6,
+0.8,
+1.0
+],
+"te_min": [
+5.0,
+10.0,
+15.0
+],
+"tr_anos": [
+2.0,
+5.0,
+10.0
+]
+},
+"scenario": "q50",
+"text": "l\u00e2mina m\u00e1xima entre 190,0 e 190,0 cm com f, C e i_T na faixa; o n\u00edvel n\u00e3o muda"
+},
+"served_capacity": "q_max",
+"served_horizon_hours": 1,
+"served_scenario": "q50",
+"shap": {
+"available": true,
+"base_mm": 0.2168,
+"horizon_hours": 1,
+"method": "TreeSHAP exato do XGBoost (pred_contribs)",
+"quantile": "q50",
+"raw_prediction_mm": 15.9623,
+"sum_check_mm": 15.9623,
+"top": [
+{
+"contribution_mm": 4.866,
+"feature": "p_10",
+"label": "chuva no ponto (at\u00e9 5 km) nos \u00faltimos 10 min: 30,0 mm",
+"text": "chuva no ponto (at\u00e9 5 km) nos \u00faltimos 10 min: 30,0 mm (+4,9 mm na previs\u00e3o)",
+"unit": "mm",
+"value": 30.0
+},
+{
+"contribution_mm": 2.827,
+"feature": "p_180",
+"label": "chuva no ponto (at\u00e9 5 km) nos \u00faltimos 180 min: 540,0 mm",
+"text": "chuva no ponto (at\u00e9 5 km) nos \u00faltimos 180 min: 540,0 mm (+2,8 mm na previs\u00e3o)",
+"unit": "mm",
+"value": 540.0
+},
+{
+"contribution_mm": 2.67,
+"feature": "p_60",
+"label": "chuva no ponto (at\u00e9 5 km) nos \u00faltimos 60 min: 180,0 mm",
+"text": "chuva no ponto (at\u00e9 5 km) nos \u00faltimos 60 min: 180,0 mm (+2,7 mm na previs\u00e3o)",
+"unit": "mm",
+"value": 180.0
+}
+]
+},
+"tornado": {
+"bars": [
+{
+"label": "capacidade da galeria",
+"minus20_cm": 190.0,
+"parameter": "capacidade",
+"plus20_cm": 190.0,
+"swing_cm": 0.0,
+"values": [
+0.4793,
+0.7189
+]
+},
+{
+"label": "coeficiente de escoamento C",
+"minus20_cm": 190.0,
+"parameter": "C",
+"plus20_cm": 190.0,
+"swing_cm": 0.0,
+"values": [
+0.688,
+1.0
+]
+},
+{
+"label": "\u00e1rea contribuinte",
+"minus20_cm": 190.0,
+"parameter": "area",
+"plus20_cm": 190.0,
+"swing_cm": 0.0,
+"values": [
+16000.0,
+24000.0
+]
+},
+{
+"label": "volume da depress\u00e3o (curva cota-volume)",
+"minus20_cm": 190.0,
+"parameter": "curva",
+"plus20_cm": 190.0,
+"swing_cm": 0.0,
+"values": [
+0.8,
+1.2
+]
+}
+],
+"central_cm": 190.0,
+"delta_pct": 20,
+"heaviest": null,
+"rain_1h_mm": 15.96,
+"reaches_threshold": true,
+"text": "com 16,0 mm em 1 h a l\u00e2mina fica em 190,0 cm; nenhum par\u00e2metro a \u00b120% muda a l\u00e2mina",
+"tied": []
+}
+},
+"h_now_cm": 190.0,
+"h_now_cm_qmin": 190.0,
+"hcrit_cm": 15.0,
+"horizons": [
+{
+"hours": 1,
+"level": "ALERTA",
+"peak10_q50_mm": 7.59,
+"peak10_q95_mm": 14.64,
+"rain_q50_mm": 15.96,
+"rain_q95_mm": 41.34,
+"sheet_q50_cm": 190.0,
+"sheet_q50_cm_qmin": 190.0,
+"sheet_q95_cm": 190.0,
+"sheet_q95_cm_qmax": 190.0,
+"valid_from": "2025-05-10T12:00:00Z",
+"valid_until": "2025-05-10T13:00:00Z"
+},
+{
+"hours": 3,
+"level": "ALERTA",
+"peak10_q50_mm": 6.89,
+"peak10_q95_mm": 15.05,
+"rain_q50_mm": 20.6,
+"rain_q95_mm": 61.39,
+"sheet_q50_cm": 190.0,
+"sheet_q50_cm_qmin": 190.0,
+"sheet_q95_cm": 190.0,
+"sheet_q95_cm_qmax": 190.0,
+"valid_from": "2025-05-10T12:00:00Z",
+"valid_until": "2025-05-10T15:00:00Z"
+},
+{
+"hours": 6,
+"level": "ALERTA",
+"peak10_q50_mm": 6.12,
+"peak10_q95_mm": 15.05,
+"rain_q50_mm": 21.11,
+"rain_q95_mm": 72.48,
+"sheet_q50_cm": 190.0,
+"sheet_q50_cm_qmin": 190.0,
+"sheet_q95_cm": 190.0,
+"sheet_q95_cm_qmax": 190.0,
+"valid_from": "2025-05-10T12:00:00Z",
+"valid_until": "2025-05-10T18:00:00Z"
+}
+],
+"issued_at": "2025-05-10T12:00:00Z",
+"latest_reading_age_minutes": 0.0,
+"latest_reading_utc": "2025-05-10T12:00:00Z",
+"level": "ALERTA",
+"missing_inputs": [
+"L_frac_wet_60",
+"L_max_30",
+"L_max_60",
+"L_min_since_onset",
+"N_min_since_onset",
+"O_min_since_onset",
+"S_frac_wet_60",
+"S_max_30",
+"S_max_60",
+"S_min_since_onset",
+"om_1h",
+"om_3h",
+"om_6h",
+"r15_40_frac_wet_60",
+"r15_40_max_60",
+"r15_40_mean_60"
+],
+"model_versions": {
+"bucket": {
+"calibrated": false,
+"training_data": "NONE_PHYSICAL",
+"version": "balde-M1a-10min"
+},
+"flood": "flood_reg_v2",
+"rain": {
+"target": "MEASURED",
+"training_data": "MEASURED",
+"version": "rain_v1"
+}
+},
+"rain_last_60min_measured_mm": 180.0,
+"rain_now_10min_mm": 30.0,
+"reason": null,
+"reason_detail": null,
+"reason_text": null,
+"rule": {
+"ALERTA": "a l\u00e2mina m\u00e1xima do cen\u00e1rio q50 (prov\u00e1vel) chega a 15 cm no horizonte",
+"ATENCAO": "s\u00f3 a l\u00e2mina m\u00e1xima do cen\u00e1rio q95 (pessimista) chega a 15 cm no horizonte",
+"SEM_ALERTA": "nenhum dos dois cen\u00e1rios chega a 15 cm no horizonte (n\u00e3o quer dizer sem risco)",
+"SEM_DADO": "falta entrada para calcular; nunca vira SEM_ALERTA"
+},
+"rule_text": "ALERTA se a l\u00e2mina do cen\u00e1rio q50 chega a 15 cm com a capacidade m\u00e1xima da faixa; ATEN\u00c7\u00c3O se a do cen\u00e1rio q95 chega com a capacidade m\u00ednima; SEM ALERTA caso contr\u00e1rio. Limiar fixado em 20/11; capacidade em faixa pelo pr\u00e9-registro de 23/11.",
+"sheet_max": "m\u00e1ximo entre a l\u00e2mina de agora e a l\u00e2mina prevista a cada 10 min no horizonte",
+"slug": "TESTE",
+"sources": [
+"CEMADEN_PED"
+],
+"stations_valid_near": 1,
+"validated": false,
+"version": "flood_reg_v2",
+"worst_horizon_hours": 1
+},
+"forte_refluxo_limpeza": {
+"attribution": "DADOS DA REDE OBSERVACIONAL DO CEMADEN/MCTIC",
+"bucket_params": {
+"C": 0.86,
+"f": 1.0,
+"i_cap_mm_h": 125.4,
+"q_cap_max_m3s": 0.5991,
+"q_cap_min_m3s": 0.5991,
+"te_min": 10.0,
+"tr_anos": 5.0
+},
+"code_dirty": "false",
+"code_version": "2ebb1ef5edef7214b08584ea21d2b9bcab4902a0",
+"distribution": "chuva prevista em (t, t+h]: pico de 10 min previsto (rain_v1p, limitado ao acumulado) no passo do meio e o resto por igual nos outros passos; sem o modelo do pico, por igual (PRE-REGISTRO-PERFIL-CHUVA.md)",
+"experimental": true,
+"experimental_note": "experimental: a valida\u00e7\u00e3o externa (Etapa 2.3, dias da Defesa Civil) ainda n\u00e3o foi aprovada; o balde n\u00e3o est\u00e1 calibrado",
+"explanation": {
+"capacity": {
+"base": "capacidade de projeto: IDF de Silva e Ara\u00fajo (2013), Te 10 min",
+"i_eq_max_mm_h": 125.4,
+"i_eq_min_mm_h": 125.4,
+"kappa_calibrado": null,
+"q_max_m3s": 0.5991,
+"q_min_m3s": 0.5991,
+"rule": "ALERTA: l\u00e2mina q50 com Q_max >= 15 cm; ATEN\u00c7\u00c3O: l\u00e2mina q95 com Q_min >= 15 cm"
+},
+"capacity_m3_h": 2156.84,
+"counterfactual": {
+"extra_mm": 0.0,
+"reached": true,
+"text": "a l\u00e2mina prov\u00e1vel j\u00e1 chega a 15 cm na pr\u00f3xima hora"
+},
+"decomposition": [
+{
+"capacity_m3_h": 2156.836,
+"capacity_step_m3_h": 2156.836,
+"inflow_m3_h": 0.0,
+"kind": "medido",
+"minutes_from_now": -170,
+"outflow_factor": 1.0,
+"outflow_m3_h": 0.0,
+"rain_mm": 0.0,
+"sheet_cm": 0.0,
+"t": "2025-05-10T09:10:00Z",
+"tide_nr_m": 1.3,
+"volume_m3": 0.0
+},
+{
+"capacity_m3_h": 2156.836,
+"capacity_step_m3_h": 2156.836,
+"inflow_m3_h": 0.0,
+"kind": "medido",
+"minutes_from_now": -160,
+"outflow_factor": 1.0,
+"outflow_m3_h": 0.0,
+"rain_mm": 0.0,
+"sheet_cm": 0.0,
+"t": "2025-05-10T09:20:00Z",
+"tide_nr_m": 1.317,
+"volume_m3": 0.0
+},
+{
+"capacity_m3_h": 2156.836,
+"capacity_step_m3_h": 2156.836,
+"inflow_m3_h": 0.0,
+"kind": "medido",
+"minutes_from_now": -150,
+"outflow_factor": 1.0,
+"outflow_m3_h": 0.0,
+"rain_mm": 0.0,
+"sheet_cm": 0.0,
+"t": "2025-05-10T09:30:00Z",
+"tide_nr_m": 1.333,
+"volume_m3": 0.0
+},
+{
+"capacity_m3_h": 2156.836,
+"capacity_step_m3_h": 2156.836,
+"inflow_m3_h": 0.0,
+"kind": "medido",
+"minutes_from_now": -140,
+"outflow_factor": 1.0,
+"outflow_m3_h": 0.0,
+"rain_mm": 0.0,
+"sheet_cm": 0.0,
+"t": "2025-05-10T09:40:00Z",
+"tide_nr_m": 1.35,
+"volume_m3": 0.0
+},
+{
+"capacity_m3_h": 2156.836,
+"capacity_step_m3_h": 2156.836,
+"inflow_m3_h": 0.0,
+"kind": "medido",
+"minutes_from_now": -130,
+"outflow_factor": 1.0,
+"outflow_m3_h": 0.0,
+"rain_mm": 0.0,
+"sheet_cm": 0.0,
+"t": "2025-05-10T09:50:00Z",
+"tide_nr_m": 1.367,
+"volume_m3": 0.0
+},
+{
+"capacity_m3_h": 2156.836,
+"capacity_step_m3_h": 2156.836,
+"inflow_m3_h": 0.0,
+"kind": "medido",
+"minutes_from_now": -120,
+"outflow_factor": 1.0,
+"outflow_m3_h": 0.0,
+"rain_mm": 0.0,
+"sheet_cm": 0.0,
+"t": "2025-05-10T10:00:00Z",
+"tide_nr_m": 1.383,
+"volume_m3": 0.0
+},
+{
+"capacity_m3_h": 2156.836,
+"capacity_step_m3_h": 2156.836,
+"inflow_m3_h": 0.0,
+"kind": "medido",
+"minutes_from_now": -110,
+"outflow_factor": 1.0,
+"outflow_m3_h": 0.0,
+"rain_mm": 0.0,
+"sheet_cm": 0.0,
+"t": "2025-05-10T10:10:00Z",
+"tide_nr_m": 1.4,
+"volume_m3": 0.0
+},
+{
+"capacity_m3_h": 2156.836,
+"capacity_step_m3_h": 2156.836,
+"inflow_m3_h": 0.0,
+"kind": "medido",
+"minutes_from_now": -100,
+"outflow_factor": 1.0,
+"outflow_m3_h": 0.0,
+"rain_mm": 0.0,
+"sheet_cm": 0.0,
+"t": "2025-05-10T10:20:00Z",
+"tide_nr_m": 1.417,
+"volume_m3": 0.0
+},
+{
+"capacity_m3_h": 2156.836,
+"capacity_step_m3_h": 2156.836,
+"inflow_m3_h": 0.0,
+"kind": "medido",
+"minutes_from_now": -90,
+"outflow_factor": 1.0,
+"outflow_m3_h": 0.0,
+"rain_mm": 0.0,
+"sheet_cm": 0.0,
+"t": "2025-05-10T10:30:00Z",
+"tide_nr_m": 1.433,
+"volume_m3": 0.0
+},
+{
+"capacity_m3_h": 2156.836,
+"capacity_step_m3_h": 2156.836,
+"inflow_m3_h": 0.0,
+"kind": "medido",
+"minutes_from_now": -80,
+"outflow_factor": 1.0,
+"outflow_m3_h": 0.0,
+"rain_mm": 0.0,
+"sheet_cm": 0.0,
+"t": "2025-05-10T10:40:00Z",
+"tide_nr_m": 1.45,
+"volume_m3": 0.0
+},
+{
+"capacity_m3_h": 2156.836,
+"capacity_step_m3_h": 2129.277,
+"inflow_m3_h": 0.0,
+"kind": "medido",
+"minutes_from_now": -70,
+"outflow_factor": 0.9872,
+"outflow_m3_h": 0.0,
+"rain_mm": 0.0,
+"sheet_cm": 0.0,
+"t": "2025-05-10T10:50:00Z",
+"tide_nr_m": 1.467,
+"volume_m3": 0.0
+},
+{
+"capacity_m3_h": 2156.836,
+"capacity_step_m3_h": 2069.365,
+"inflow_m3_h": 0.0,
+"kind": "medido",
+"minutes_from_now": -60,
+"outflow_factor": 0.9594,
+"outflow_m3_h": 0.0,
+"rain_mm": 0.0,
+"sheet_cm": 0.0,
+"t": "2025-05-10T11:00:00Z",
+"tide_nr_m": 1.483,
+"volume_m3": 0.0
+},
+{
+"capacity_m3_h": 2156.836,
+"capacity_step_m3_h": 2009.452,
+"inflow_m3_h": 3096.0,
+"kind": "medido",
+"minutes_from_now": -50,
+"outflow_factor": 0.9317,
+"outflow_m3_h": 2009.452,
+"rain_mm": 30.0,
+"sheet_cm": 171.09,
+"t": "2025-05-10T11:10:00Z",
+"tide_nr_m": 1.5,
+"volume_m3": 181.091
+},
+{
+"capacity_m3_h": 2156.836,
+"capacity_step_m3_h": 1949.54,
+"inflow_m3_h": 3096.0,
+"kind": "medido",
+"minutes_from_now": -40,
+"outflow_factor": 0.9039,
+"outflow_m3_h": 1949.54,
+"rain_mm": 30.0,
+"sheet_cm": 190.0,
+"t": "2025-05-10T11:20:00Z",
+"tide_nr_m": 1.517,
+"volume_m3": 372.168
+},
+{
+"capacity_m3_h": 2156.836,
+"capacity_step_m3_h": 1889.628,
+"inflow_m3_h": 3096.0,
+"kind": "medido",
+"minutes_from_now": -30,
+"outflow_factor": 0.8761,
+"outflow_m3_h": 1889.628,
+"rain_mm": 30.0,
+"sheet_cm": 190.0,
+"t": "2025-05-10T11:30:00Z",
+"tide_nr_m": 1.533,
+"volume_m3": 573.23
+},
+{
+"capacity_m3_h": 2156.836,
+"capacity_step_m3_h": 1829.716,
+"inflow_m3_h": 3096.0,
+"kind": "medido",
+"minutes_from_now": -20,
+"outflow_factor": 0.8483,
+"outflow_m3_h": 1829.716,
+"rain_mm": 30.0,
+"sheet_cm": 190.0,
+"t": "2025-05-10T11:40:00Z",
+"tide_nr_m": 1.55,
+"volume_m3": 784.277
+},
+{
+"capacity_m3_h": 2156.836,
+"capacity_step_m3_h": 1769.804,
+"inflow_m3_h": 3096.0,
+"kind": "medido",
+"minutes_from_now": -10,
+"outflow_factor": 0.8206,
+"outflow_m3_h": 1769.804,
+"rain_mm": 30.0,
+"sheet_cm": 190.0,
+"t": "2025-05-10T11:50:00Z",
+"tide_nr_m": 1.567,
+"volume_m3": 1005.31
+},
+{
+"capacity_m3_h": 2156.836,
+"capacity_step_m3_h": 1709.892,
+"inflow_m3_h": 3096.0,
+"kind": "medido",
+"minutes_from_now": 0,
+"outflow_factor": 0.7928,
+"outflow_m3_h": 1709.892,
+"rain_mm": 30.0,
+"sheet_cm": 190.0,
+"t": "2025-05-10T12:00:00Z",
+"tide_nr_m": 1.583,
+"volume_m3": 1236.328
+},
+{
+"capacity_m3_h": 2156.836,
+"capacity_step_m3_h": 1649.98,
+"inflow_m3_h": 172.702,
+"kind": "previsto",
+"minutes_from_now": 10,
+"outflow_factor": 0.765,
+"outflow_m3_h": 1649.98,
+"rain_mm": 1.673,
+"sheet_cm": 190.0,
+"t": "2025-05-10T12:10:00Z",
+"tide_nr_m": 1.6,
+"volume_m3": 990.115
+},
+{
+"capacity_m3_h": 2156.836,
+"capacity_step_m3_h": 2156.836,
+"inflow_m3_h": 172.702,
+"kind": "previsto",
+"minutes_from_now": 20,
+"outflow_factor": 1.0,
+"outflow_m3_h": 2156.836,
+"rain_mm": 1.673,
+"sheet_cm": 190.0,
+"t": "2025-05-10T12:20:00Z",
+"tide_nr_m": 1.0,
+"volume_m3": 659.426
+},
+{
+"capacity_m3_h": 2156.836,
+"capacity_step_m3_h": 2156.836,
+"inflow_m3_h": 783.561,
+"kind": "previsto",
+"minutes_from_now": 30,
+"outflow_factor": 1.0,
+"outflow_m3_h": 2156.836,
+"rain_mm": 7.593,
+"sheet_cm": 190.0,
+"t": "2025-05-10T12:30:00Z",
+"tide_nr_m": 1.017,
+"volume_m3": 430.547
+},
+{
+"capacity_m3_h": 2156.836,
+"capacity_step_m3_h": 2156.836,
+"inflow_m3_h": 172.702,
+"kind": "previsto",
+"minutes_from_now": 40,
+"outflow_factor": 1.0,
+"outflow_m3_h": 2156.836,
+"rain_mm": 1.673,
+"sheet_cm": 89.86,
+"t": "2025-05-10T12:40:00Z",
+"tide_nr_m": 1.033,
+"volume_m3": 99.858
+},
+{
+"capacity_m3_h": 2156.836,
+"capacity_step_m3_h": 2156.836,
+"inflow_m3_h": 172.702,
+"kind": "previsto",
+"minutes_from_now": 50,
+"outflow_factor": 1.0,
+"outflow_m3_h": 771.848,
+"rain_mm": 1.673,
+"sheet_cm": 0.0,
+"t": "2025-05-10T12:50:00Z",
+"tide_nr_m": 1.05,
+"volume_m3": 0.0
+},
+{
+"capacity_m3_h": 2156.836,
+"capacity_step_m3_h": 2156.836,
+"inflow_m3_h": 172.702,
+"kind": "previsto",
+"minutes_from_now": 60,
+"outflow_factor": 1.0,
+"outflow_m3_h": 172.702,
+"rain_mm": 1.673,
+"sheet_cm": 0.0,
+"t": "2025-05-10T13:00:00Z",
+"tide_nr_m": 1.067,
+"volume_m3": 0.0
+}
+],
+"factors": {
+"limpeza": {
+"applied_to_level": true,
+"days_since_cleaning": null,
+"f_clogged": 0.0,
+"f_clogged_source": "sem fonte (faixa 0 a 0,5); por isso o padr\u00e3o \u00e9 INFO (ADR 0030)",
+"lambda_re_per_day": 0.02,
+"mean_clogged_days": 30.0,
+"mixture_level": "ALERTA",
+"mixture_worst_horizon_hours": 1,
+"mode": "NIVEL",
+"p_clogged": 0.375,
+"prob_hcrit": {
+"q50": {
+"1": 1.0,
+"3": 1.0,
+"6": 1.0
+},
+"q95": {
+"1": 1.0,
+"3": 1.0,
+"6": 1.0
+}
+},
+"prob_on": 0.5,
+"reason": null,
+"reason_detail": null,
+"regime": "PERMANENTE",
+"sheet_clogged_cm": {
+"q50": {
+"1": 190.0,
+"3": 190.0,
+"6": 190.0
+},
+"q95": {
+"1": 190.0,
+"3": 190.0,
+"6": 190.0
+}
+},
+"status": "OK",
+"text": "chance de a galeria estar entupida: 38% (limpeza desconhecida, regime permanente); se estiver, a l\u00e2mina do cen\u00e1rio servido chegaria a 190,0 cm em 1 h"
+},
+"refluxo": {
+"applied_to_level": true,
+"bias_scenario": {
+"level": "ALERTA",
+"mdt_bias_m": -0.369,
+"note": "cen\u00e1rio de vi\u00e9s do MDT (MDT - RN = -0,369 m em terra): s\u00f3 sensibilidade, n\u00e3o decide",
+"sheet_cm": {
+"q50": {
+"1": 190.0,
+"3": 190.0,
+"6": 190.0
+},
+"q95": {
+"1": 190.0,
+"3": 190.0,
+"6": 190.0
+}
+},
+"sill_nr_m": 1.828,
+"worst_horizon_hours": 1
+},
+"delta_m": 0.821,
+"delta_sheet_cm": {
+"q50": {
+"1": 0.0,
+"3": 0.0,
+"6": 0.0
+},
+"q95": {
+"1": 0.0,
+"3": 0.0,
+"6": 0.0
+}
+},
+"diameter_m": 0.6,
+"mdt_bias_m": 0.0,
+"mode": "NIVEL",
+"periods": [
+{
+"from": "2025-05-10T12:00:00Z",
+"from_local": "09h00",
+"max_reduction_pct": 23.5,
+"mean_reduction_pct": 23.5,
+"to": "2025-05-10T12:10:00Z",
+"to_local": "09h10"
+},
+{
+"from": "2025-05-10T16:50:00Z",
+"from_local": "13h50",
+"max_reduction_pct": 17.9,
+"mean_reduction_pct": 9.6,
+"to": "2025-05-10T18:00:00Z",
+"to_local": "15h00"
+}
+],
+"reason": null,
+"reason_detail": null,
+"reduction_now_pct": 20.7,
+"rule": "capacidade x clamp((soleira_NR + D - mar\u00e9_NR)/D, 0, 1)",
+"served_delta_cm": 0.0,
+"sheet_with_tide_cm": {
+"q50": {
+"1": 190.0,
+"3": 190.0,
+"6": 190.0
+},
+"q95": {
+"1": 190.0,
+"3": 190.0,
+"6": 190.0
+}
+},
+"sheet_without_tide_cm": {
+"q50": {
+"1": 190.0,
+"3": 190.0,
+"6": 190.0
+},
+"q95": {
+"1": 190.0,
+"3": 190.0,
+"6": 190.0
+}
+},
+"sill_mdt_m": 0.638,
+"sill_nr_m": 1.459,
+"status": "OK",
+"text": "a mar\u00e9 reduz a sa\u00edda da galeria em 24% at\u00e9 09h10 (mais 1 per\u00edodo(s) nas pr\u00f3ximas 6 h)",
+"tide_max_horizon_nr_m": 1.6,
+"tide_now_nr_m": 1.583
+},
+"rule": "refluxo: capacidade x clamp((soleira_NR + D - mar\u00e9_NR)/D, 0, 1), soleira_NR = soleira_MDT - vi\u00e9s_MDT + \u0394 (ADR 0009 emenda 3); limpeza: P(l\u00e2mina >= 15 cm) = (1 - p_E)\u00b71[livre] + p_E\u00b71[entupida] (docs/PRE-REGISTRO-ENTUPIMENTO-156.md)"
+},
+"initial_state": {
+"h_now_cm": 190.0,
+"n_fora_da_curva": 5,
+"steps_measured": 36,
+"volume_m3": 1236.33
+},
+"profile": {
+"method": "pico de 10 min previsto (rain_v1p) no passo do meio; o resto do acumulado por igual",
+"model": "rain_v1p"
+},
+"sensitivity": {
+"heaviest_parameter": "f",
+"horizon_hours": 1,
+"level_changes": false,
+"levels_seen": [
+"ALERTA"
+],
+"max_cm": 190.0,
+"min_cm": 190.0,
+"n_combinations": 162,
+"one_at_a_time": {
+"C": {
+"max_cm": 190.0,
+"min_cm": 190.0,
+"source": "URB Recife (2018) e faixa do documento de par\u00e2metros",
+"values": [
+0.7,
+0.86,
+0.95
+]
+},
+"f": {
+"max_cm": 190.0,
+"min_cm": 190.0,
+"source": "sem fonte (cadastro da galeria n\u00e3o \u00e9 p\u00fablico; faixa de 0 a projeto)",
+"values": [
+0.0,
+0.2,
+0.4,
+0.6,
+0.8,
+1.0
+]
+},
+"te_min": {
+"max_cm": 190.0,
+"min_cm": 190.0,
+"source": "tempo de entrada t\u00edpico de microdrenagem; central 10 min",
+"values": [
+5.0,
+10.0,
+15.0
+]
+},
+"tr_anos": {
+"max_cm": 190.0,
+"min_cm": 190.0,
+"source": "Silva e Ara\u00fajo (2013), Eq. 16; TR \u00e9 escolha de projeto",
+"values": [
+2.0,
+5.0,
+10.0
+]
+}
+},
+"ranges": {
+"C": [
+0.7,
+0.86,
+0.95
+],
+"f": [
+0.0,
+0.2,
+0.4,
+0.6,
+0.8,
+1.0
+],
+"te_min": [
+5.0,
+10.0,
+15.0
+],
+"tr_anos": [
+2.0,
+5.0,
+10.0
+]
+},
+"scenario": "q50",
+"text": "l\u00e2mina m\u00e1xima entre 190,0 e 190,0 cm com f, C e i_T na faixa; o n\u00edvel n\u00e3o muda"
+},
+"served_capacity": "q_max",
+"served_horizon_hours": 1,
+"served_scenario": "q50",
+"shap": {
+"available": true,
+"base_mm": 0.2168,
+"horizon_hours": 1,
+"method": "TreeSHAP exato do XGBoost (pred_contribs)",
+"quantile": "q50",
+"raw_prediction_mm": 15.9623,
+"sum_check_mm": 15.9623,
+"top": [
+{
+"contribution_mm": 4.866,
+"feature": "p_10",
+"label": "chuva no ponto (at\u00e9 5 km) nos \u00faltimos 10 min: 30,0 mm",
+"text": "chuva no ponto (at\u00e9 5 km) nos \u00faltimos 10 min: 30,0 mm (+4,9 mm na previs\u00e3o)",
+"unit": "mm",
+"value": 30.0
+},
+{
+"contribution_mm": 2.827,
+"feature": "p_180",
+"label": "chuva no ponto (at\u00e9 5 km) nos \u00faltimos 180 min: 540,0 mm",
+"text": "chuva no ponto (at\u00e9 5 km) nos \u00faltimos 180 min: 540,0 mm (+2,8 mm na previs\u00e3o)",
+"unit": "mm",
+"value": 540.0
+},
+{
+"contribution_mm": 2.67,
+"feature": "p_60",
+"label": "chuva no ponto (at\u00e9 5 km) nos \u00faltimos 60 min: 180,0 mm",
+"text": "chuva no ponto (at\u00e9 5 km) nos \u00faltimos 60 min: 180,0 mm (+2,7 mm na previs\u00e3o)",
+"unit": "mm",
+"value": 180.0
+}
+]
+},
+"tornado": {
+"bars": [
+{
+"label": "capacidade da galeria",
+"minus20_cm": 190.0,
+"parameter": "capacidade",
+"plus20_cm": 190.0,
+"swing_cm": 0.0,
+"values": [
+0.4793,
+0.7189
+]
+},
+{
+"label": "coeficiente de escoamento C",
+"minus20_cm": 190.0,
+"parameter": "C",
+"plus20_cm": 190.0,
+"swing_cm": 0.0,
+"values": [
+0.688,
+1.0
+]
+},
+{
+"label": "\u00e1rea contribuinte",
+"minus20_cm": 190.0,
+"parameter": "area",
+"plus20_cm": 190.0,
+"swing_cm": 0.0,
+"values": [
+16000.0,
+24000.0
+]
+},
+{
+"label": "volume da depress\u00e3o (curva cota-volume)",
+"minus20_cm": 190.0,
+"parameter": "curva",
+"plus20_cm": 190.0,
+"swing_cm": 0.0,
+"values": [
+0.8,
+1.2
+]
+}
+],
+"central_cm": 190.0,
+"delta_pct": 20,
+"heaviest": null,
+"rain_1h_mm": 15.96,
+"reaches_threshold": true,
+"text": "com 16,0 mm em 1 h a l\u00e2mina fica em 190,0 cm; nenhum par\u00e2metro a \u00b120% muda a l\u00e2mina",
+"tied": []
+}
+},
+"h_now_cm": 190.0,
+"h_now_cm_qmin": 190.0,
+"hcrit_cm": 15.0,
+"horizons": [
+{
+"hours": 1,
+"level": "ALERTA",
+"peak10_q50_mm": 7.59,
+"peak10_q95_mm": 14.64,
+"rain_q50_mm": 15.96,
+"rain_q95_mm": 41.34,
+"sheet_q50_cm": 190.0,
+"sheet_q50_cm_qmin": 190.0,
+"sheet_q95_cm": 190.0,
+"sheet_q95_cm_qmax": 190.0,
+"valid_from": "2025-05-10T12:00:00Z",
+"valid_until": "2025-05-10T13:00:00Z"
+},
+{
+"hours": 3,
+"level": "ALERTA",
+"peak10_q50_mm": 6.89,
+"peak10_q95_mm": 15.05,
+"rain_q50_mm": 20.6,
+"rain_q95_mm": 61.39,
+"sheet_q50_cm": 190.0,
+"sheet_q50_cm_qmin": 190.0,
+"sheet_q95_cm": 190.0,
+"sheet_q95_cm_qmax": 190.0,
+"valid_from": "2025-05-10T12:00:00Z",
+"valid_until": "2025-05-10T15:00:00Z"
+},
+{
+"hours": 6,
+"level": "ALERTA",
+"peak10_q50_mm": 6.12,
+"peak10_q95_mm": 15.05,
+"rain_q50_mm": 21.11,
+"rain_q95_mm": 72.48,
+"sheet_q50_cm": 190.0,
+"sheet_q50_cm_qmin": 190.0,
+"sheet_q95_cm": 190.0,
+"sheet_q95_cm_qmax": 190.0,
+"valid_from": "2025-05-10T12:00:00Z",
+"valid_until": "2025-05-10T18:00:00Z"
+}
+],
+"issued_at": "2025-05-10T12:00:00Z",
+"latest_reading_age_minutes": 0.0,
+"latest_reading_utc": "2025-05-10T12:00:00Z",
+"level": "ALERTA",
+"missing_inputs": [
+"L_frac_wet_60",
+"L_max_30",
+"L_max_60",
+"L_min_since_onset",
+"N_min_since_onset",
+"O_min_since_onset",
+"S_frac_wet_60",
+"S_max_30",
+"S_max_60",
+"S_min_since_onset",
+"om_1h",
+"om_3h",
+"om_6h",
+"r15_40_frac_wet_60",
+"r15_40_max_60",
+"r15_40_mean_60"
+],
+"model_versions": {
+"bucket": {
+"calibrated": false,
+"training_data": "NONE_PHYSICAL",
+"version": "balde-M1a-10min"
+},
+"flood": "flood_reg_v2",
+"rain": {
+"target": "MEASURED",
+"training_data": "MEASURED",
+"version": "rain_v1"
+}
+},
+"rain_last_60min_measured_mm": 180.0,
+"rain_now_10min_mm": 30.0,
+"reason": null,
+"reason_detail": null,
+"reason_text": null,
+"rule": {
+"ALERTA": "a l\u00e2mina m\u00e1xima do cen\u00e1rio q50 (prov\u00e1vel) chega a 15 cm no horizonte",
+"ATENCAO": "s\u00f3 a l\u00e2mina m\u00e1xima do cen\u00e1rio q95 (pessimista) chega a 15 cm no horizonte",
+"SEM_ALERTA": "nenhum dos dois cen\u00e1rios chega a 15 cm no horizonte (n\u00e3o quer dizer sem risco)",
+"SEM_DADO": "falta entrada para calcular; nunca vira SEM_ALERTA"
+},
+"rule_text": "ALERTA se a l\u00e2mina do cen\u00e1rio q50 chega a 15 cm com a capacidade m\u00e1xima da faixa; ATEN\u00c7\u00c3O se a do cen\u00e1rio q95 chega com a capacidade m\u00ednima; SEM ALERTA caso contr\u00e1rio. Limiar fixado em 20/11; capacidade em faixa pelo pr\u00e9-registro de 23/11.",
+"sheet_max": "m\u00e1ximo entre a l\u00e2mina de agora e a l\u00e2mina prevista a cada 10 min no horizonte",
+"slug": "TESTE",
+"sources": [
+"CEMADEN_PED"
+],
+"stations_valid_near": 1,
+"validated": false,
+"version": "flood_reg_v2",
+"worst_horizon_hours": 1
+},
+"limpeza_info": {
+"attribution": "DADOS DA REDE OBSERVACIONAL DO CEMADEN/MCTIC",
+"bucket_params": {
+"C": 0.86,
+"f": 1.0,
+"i_cap_mm_h": 125.4,
+"q_cap_max_m3s": 0.5991,
+"q_cap_min_m3s": 0.5991,
+"te_min": 10.0,
+"tr_anos": 5.0
+},
+"code_dirty": "false",
+"code_version": "2ebb1ef5edef7214b08584ea21d2b9bcab4902a0",
+"distribution": "chuva prevista em (t, t+h]: pico de 10 min previsto (rain_v1p, limitado ao acumulado) no passo do meio e o resto por igual nos outros passos; sem o modelo do pico, por igual (PRE-REGISTRO-PERFIL-CHUVA.md)",
+"experimental": true,
+"experimental_note": "experimental: a valida\u00e7\u00e3o externa (Etapa 2.3, dias da Defesa Civil) ainda n\u00e3o foi aprovada; o balde n\u00e3o est\u00e1 calibrado",
+"explanation": {
+"capacity": {
+"base": "capacidade de projeto: IDF de Silva e Ara\u00fajo (2013), Te 10 min",
+"i_eq_max_mm_h": 125.4,
+"i_eq_min_mm_h": 125.4,
+"kappa_calibrado": null,
+"q_max_m3s": 0.5991,
+"q_min_m3s": 0.5991,
+"rule": "ALERTA: l\u00e2mina q50 com Q_max >= 15 cm; ATEN\u00c7\u00c3O: l\u00e2mina q95 com Q_min >= 15 cm"
+},
+"capacity_m3_h": 2156.84,
+"counterfactual": {
+"base_rain_1h_mm": 8.21,
+"extra_mm": 101.67,
+"reached": true,
+"text": "mais 101,7 mm de chuva na pr\u00f3xima hora, al\u00e9m dos 8,2 mm previstos (q50), levariam a l\u00e2mina a 15 cm"
+},
+"decomposition": [
+{
+"capacity_m3_h": 2156.836,
+"capacity_step_m3_h": 2156.836,
+"inflow_m3_h": 309.6,
+"kind": "medido",
+"minutes_from_now": -170,
+"outflow_factor": 1.0,
+"outflow_m3_h": 309.6,
+"rain_mm": 3.0,
+"sheet_cm": 0.0,
+"t": "2025-05-10T09:10:00Z",
+"tide_nr_m": null,
+"volume_m3": 0.0
+},
+{
+"capacity_m3_h": 2156.836,
+"capacity_step_m3_h": 2156.836,
+"inflow_m3_h": 309.6,
+"kind": "medido",
+"minutes_from_now": -160,
+"outflow_factor": 1.0,
+"outflow_m3_h": 309.6,
+"rain_mm": 3.0,
+"sheet_cm": 0.0,
+"t": "2025-05-10T09:20:00Z",
+"tide_nr_m": null,
+"volume_m3": 0.0
+},
+{
+"capacity_m3_h": 2156.836,
+"capacity_step_m3_h": 2156.836,
+"inflow_m3_h": 309.6,
+"kind": "medido",
+"minutes_from_now": -150,
+"outflow_factor": 1.0,
+"outflow_m3_h": 309.6,
+"rain_mm": 3.0,
+"sheet_cm": 0.0,
+"t": "2025-05-10T09:30:00Z",
+"tide_nr_m": null,
+"volume_m3": 0.0
+},
+{
+"capacity_m3_h": 2156.836,
+"capacity_step_m3_h": 2156.836,
+"inflow_m3_h": 309.6,
+"kind": "medido",
+"minutes_from_now": -140,
+"outflow_factor": 1.0,
+"outflow_m3_h": 309.6,
+"rain_mm": 3.0,
+"sheet_cm": 0.0,
+"t": "2025-05-10T09:40:00Z",
+"tide_nr_m": null,
+"volume_m3": 0.0
+},
+{
+"capacity_m3_h": 2156.836,
+"capacity_step_m3_h": 2156.836,
+"inflow_m3_h": 309.6,
+"kind": "medido",
+"minutes_from_now": -130,
+"outflow_factor": 1.0,
+"outflow_m3_h": 309.6,
+"rain_mm": 3.0,
+"sheet_cm": 0.0,
+"t": "2025-05-10T09:50:00Z",
+"tide_nr_m": null,
+"volume_m3": 0.0
+},
+{
+"capacity_m3_h": 2156.836,
+"capacity_step_m3_h": 2156.836,
+"inflow_m3_h": 309.6,
+"kind": "medido",
+"minutes_from_now": -120,
+"outflow_factor": 1.0,
+"outflow_m3_h": 309.6,
+"rain_mm": 3.0,
+"sheet_cm": 0.0,
+"t": "2025-05-10T10:00:00Z",
+"tide_nr_m": null,
+"volume_m3": 0.0
+},
+{
+"capacity_m3_h": 2156.836,
+"capacity_step_m3_h": 2156.836,
+"inflow_m3_h": 309.6,
+"kind": "medido",
+"minutes_from_now": -110,
+"outflow_factor": 1.0,
+"outflow_m3_h": 309.6,
+"rain_mm": 3.0,
+"sheet_cm": 0.0,
+"t": "2025-05-10T10:10:00Z",
+"tide_nr_m": null,
+"volume_m3": 0.0
+},
+{
+"capacity_m3_h": 2156.836,
+"capacity_step_m3_h": 2156.836,
+"inflow_m3_h": 309.6,
+"kind": "medido",
+"minutes_from_now": -100,
+"outflow_factor": 1.0,
+"outflow_m3_h": 309.6,
+"rain_mm": 3.0,
+"sheet_cm": 0.0,
+"t": "2025-05-10T10:20:00Z",
+"tide_nr_m": null,
+"volume_m3": 0.0
+},
+{
+"capacity_m3_h": 2156.836,
+"capacity_step_m3_h": 2156.836,
+"inflow_m3_h": 309.6,
+"kind": "medido",
+"minutes_from_now": -90,
+"outflow_factor": 1.0,
+"outflow_m3_h": 309.6,
+"rain_mm": 3.0,
+"sheet_cm": 0.0,
+"t": "2025-05-10T10:30:00Z",
+"tide_nr_m": null,
+"volume_m3": 0.0
+},
+{
+"capacity_m3_h": 2156.836,
+"capacity_step_m3_h": 2156.836,
+"inflow_m3_h": 309.6,
+"kind": "medido",
+"minutes_from_now": -80,
+"outflow_factor": 1.0,
+"outflow_m3_h": 309.6,
+"rain_mm": 3.0,
+"sheet_cm": 0.0,
+"t": "2025-05-10T10:40:00Z",
+"tide_nr_m": null,
+"volume_m3": 0.0
+},
+{
+"capacity_m3_h": 2156.836,
+"capacity_step_m3_h": 2156.836,
+"inflow_m3_h": 309.6,
+"kind": "medido",
+"minutes_from_now": -70,
+"outflow_factor": 1.0,
+"outflow_m3_h": 309.6,
+"rain_mm": 3.0,
+"sheet_cm": 0.0,
+"t": "2025-05-10T10:50:00Z",
+"tide_nr_m": null,
+"volume_m3": 0.0
+},
+{
+"capacity_m3_h": 2156.836,
+"capacity_step_m3_h": 2156.836,
+"inflow_m3_h": 309.6,
+"kind": "medido",
+"minutes_from_now": -60,
+"outflow_factor": 1.0,
+"outflow_m3_h": 309.6,
+"rain_mm": 3.0,
+"sheet_cm": 0.0,
+"t": "2025-05-10T11:00:00Z",
+"tide_nr_m": null,
+"volume_m3": 0.0
+},
+{
+"capacity_m3_h": 2156.836,
+"capacity_step_m3_h": 2156.836,
+"inflow_m3_h": 309.6,
+"kind": "medido",
+"minutes_from_now": -50,
+"outflow_factor": 1.0,
+"outflow_m3_h": 309.6,
+"rain_mm": 3.0,
+"sheet_cm": 0.0,
+"t": "2025-05-10T11:10:00Z",
+"tide_nr_m": null,
+"volume_m3": 0.0
+},
+{
+"capacity_m3_h": 2156.836,
+"capacity_step_m3_h": 2156.836,
+"inflow_m3_h": 309.6,
+"kind": "medido",
+"minutes_from_now": -40,
+"outflow_factor": 1.0,
+"outflow_m3_h": 309.6,
+"rain_mm": 3.0,
+"sheet_cm": 0.0,
+"t": "2025-05-10T11:20:00Z",
+"tide_nr_m": null,
+"volume_m3": 0.0
+},
+{
+"capacity_m3_h": 2156.836,
+"capacity_step_m3_h": 2156.836,
+"inflow_m3_h": 309.6,
+"kind": "medido",
+"minutes_from_now": -30,
+"outflow_factor": 1.0,
+"outflow_m3_h": 309.6,
+"rain_mm": 3.0,
+"sheet_cm": 0.0,
+"t": "2025-05-10T11:30:00Z",
+"tide_nr_m": null,
+"volume_m3": 0.0
+},
+{
+"capacity_m3_h": 2156.836,
+"capacity_step_m3_h": 2156.836,
+"inflow_m3_h": 309.6,
+"kind": "medido",
+"minutes_from_now": -20,
+"outflow_factor": 1.0,
+"outflow_m3_h": 309.6,
+"rain_mm": 3.0,
+"sheet_cm": 0.0,
+"t": "2025-05-10T11:40:00Z",
+"tide_nr_m": null,
+"volume_m3": 0.0
+},
+{
+"capacity_m3_h": 2156.836,
+"capacity_step_m3_h": 2156.836,
+"inflow_m3_h": 309.6,
+"kind": "medido",
+"minutes_from_now": -10,
+"outflow_factor": 1.0,
+"outflow_m3_h": 309.6,
+"rain_mm": 3.0,
+"sheet_cm": 0.0,
+"t": "2025-05-10T11:50:00Z",
+"tide_nr_m": null,
+"volume_m3": 0.0
+},
+{
+"capacity_m3_h": 2156.836,
+"capacity_step_m3_h": 2156.836,
+"inflow_m3_h": 309.6,
+"kind": "medido",
+"minutes_from_now": 0,
+"outflow_factor": 1.0,
+"outflow_m3_h": 309.6,
+"rain_mm": 3.0,
+"sheet_cm": 0.0,
+"t": "2025-05-10T12:00:00Z",
+"tide_nr_m": null,
+"volume_m3": 0.0
+},
+{
+"capacity_m3_h": 2156.836,
+"capacity_step_m3_h": 2156.836,
+"inflow_m3_h": 44.054,
+"kind": "previsto",
+"minutes_from_now": 10,
+"outflow_factor": 1.0,
+"outflow_m3_h": 44.054,
+"rain_mm": 0.427,
+"sheet_cm": 0.0,
+"t": "2025-05-10T12:10:00Z",
+"tide_nr_m": null,
+"volume_m3": 0.0
+},
+{
+"capacity_m3_h": 2156.836,
+"capacity_step_m3_h": 2156.836,
+"inflow_m3_h": 44.054,
+"kind": "previsto",
+"minutes_from_now": 20,
+"outflow_factor": 1.0,
+"outflow_m3_h": 44.054,
+"rain_mm": 0.427,
+"sheet_cm": 0.0,
+"t": "2025-05-10T12:20:00Z",
+"tide_nr_m": null,
+"volume_m3": 0.0
+},
+{
+"capacity_m3_h": 2156.836,
+"capacity_step_m3_h": 2156.836,
+"inflow_m3_h": 44.054,
+"kind": "previsto",
+"minutes_from_now": 30,
+"outflow_factor": 1.0,
+"outflow_m3_h": 44.054,
+"rain_mm": 0.427,
+"sheet_cm": 0.0,
+"t": "2025-05-10T12:30:00Z",
+"tide_nr_m": null,
+"volume_m3": 0.0
+},
+{
+"capacity_m3_h": 2156.836,
+"capacity_step_m3_h": 2156.836,
+"inflow_m3_h": 44.054,
+"kind": "previsto",
+"minutes_from_now": 40,
+"outflow_factor": 1.0,
+"outflow_m3_h": 44.054,
+"rain_mm": 0.427,
+"sheet_cm": 0.0,
+"t": "2025-05-10T12:40:00Z",
+"tide_nr_m": null,
+"volume_m3": 0.0
+},
+{
+"capacity_m3_h": 2156.836,
+"capacity_step_m3_h": 2156.836,
+"inflow_m3_h": 44.054,
+"kind": "previsto",
+"minutes_from_now": 50,
+"outflow_factor": 1.0,
+"outflow_m3_h": 44.054,
+"rain_mm": 0.427,
+"sheet_cm": 0.0,
+"t": "2025-05-10T12:50:00Z",
+"tide_nr_m": null,
+"volume_m3": 0.0
+},
+{
+"capacity_m3_h": 2156.836,
+"capacity_step_m3_h": 2156.836,
+"inflow_m3_h": 44.054,
+"kind": "previsto",
+"minutes_from_now": 60,
+"outflow_factor": 1.0,
+"outflow_m3_h": 44.054,
+"rain_mm": 0.427,
+"sheet_cm": 0.0,
+"t": "2025-05-10T13:00:00Z",
+"tide_nr_m": null,
+"volume_m3": 0.0
+},
+{
+"capacity_m3_h": 2156.836,
+"capacity_step_m3_h": 2156.836,
+"inflow_m3_h": 44.054,
+"kind": "previsto",
+"minutes_from_now": 70,
+"outflow_factor": 1.0,
+"outflow_m3_h": 44.054,
+"rain_mm": 0.427,
+"sheet_cm": 0.0,
+"t": "2025-05-10T13:10:00Z",
+"tide_nr_m": null,
+"volume_m3": 0.0
+},
+{
+"capacity_m3_h": 2156.836,
+"capacity_step_m3_h": 2156.836,
+"inflow_m3_h": 44.054,
+"kind": "previsto",
+"minutes_from_now": 80,
+"outflow_factor": 1.0,
+"outflow_m3_h": 44.054,
+"rain_mm": 0.427,
+"sheet_cm": 0.0,
+"t": "2025-05-10T13:20:00Z",
+"tide_nr_m": null,
+"volume_m3": 0.0
+},
+{
+"capacity_m3_h": 2156.836,
+"capacity_step_m3_h": 2156.836,
+"inflow_m3_h": 44.054,
+"kind": "previsto",
+"minutes_from_now": 90,
+"outflow_factor": 1.0,
+"outflow_m3_h": 44.054,
+"rain_mm": 0.427,
+"sheet_cm": 0.0,
+"t": "2025-05-10T13:30:00Z",
+"tide_nr_m": null,
+"volume_m3": 0.0
+},
+{
+"capacity_m3_h": 2156.836,
+"capacity_step_m3_h": 2156.836,
+"inflow_m3_h": 44.054,
+"kind": "previsto",
+"minutes_from_now": 100,
+"outflow_factor": 1.0,
+"outflow_m3_h": 44.054,
+"rain_mm": 0.427,
+"sheet_cm": 0.0,
+"t": "2025-05-10T13:40:00Z",
+"tide_nr_m": null,
+"volume_m3": 0.0
+},
+{
+"capacity_m3_h": 2156.836,
+"capacity_step_m3_h": 2156.836,
+"inflow_m3_h": 44.054,
+"kind": "previsto",
+"minutes_from_now": 110,
+"outflow_factor": 1.0,
+"outflow_m3_h": 44.054,
+"rain_mm": 0.427,
+"sheet_cm": 0.0,
+"t": "2025-05-10T13:50:00Z",
+"tide_nr_m": null,
+"volume_m3": 0.0
+},
+{
+"capacity_m3_h": 2156.836,
+"capacity_step_m3_h": 2156.836,
+"inflow_m3_h": 44.054,
+"kind": "previsto",
+"minutes_from_now": 120,
+"outflow_factor": 1.0,
+"outflow_m3_h": 44.054,
+"rain_mm": 0.427,
+"sheet_cm": 0.0,
+"t": "2025-05-10T14:00:00Z",
+"tide_nr_m": null,
+"volume_m3": 0.0
+},
+{
+"capacity_m3_h": 2156.836,
+"capacity_step_m3_h": 2156.836,
+"inflow_m3_h": 44.054,
+"kind": "previsto",
+"minutes_from_now": 130,
+"outflow_factor": 1.0,
+"outflow_m3_h": 44.054,
+"rain_mm": 0.427,
+"sheet_cm": 0.0,
+"t": "2025-05-10T14:10:00Z",
+"tide_nr_m": null,
+"volume_m3": 0.0
+},
+{
+"capacity_m3_h": 2156.836,
+"capacity_step_m3_h": 2156.836,
+"inflow_m3_h": 44.054,
+"kind": "previsto",
+"minutes_from_now": 140,
+"outflow_factor": 1.0,
+"outflow_m3_h": 44.054,
+"rain_mm": 0.427,
+"sheet_cm": 0.0,
+"t": "2025-05-10T14:20:00Z",
+"tide_nr_m": null,
+"volume_m3": 0.0
+},
+{
+"capacity_m3_h": 2156.836,
+"capacity_step_m3_h": 2156.836,
+"inflow_m3_h": 44.054,
+"kind": "previsto",
+"minutes_from_now": 150,
+"outflow_factor": 1.0,
+"outflow_m3_h": 44.054,
+"rain_mm": 0.427,
+"sheet_cm": 0.0,
+"t": "2025-05-10T14:30:00Z",
+"tide_nr_m": null,
+"volume_m3": 0.0
+},
+{
+"capacity_m3_h": 2156.836,
+"capacity_step_m3_h": 2156.836,
+"inflow_m3_h": 44.054,
+"kind": "previsto",
+"minutes_from_now": 160,
+"outflow_factor": 1.0,
+"outflow_m3_h": 44.054,
+"rain_mm": 0.427,
+"sheet_cm": 0.0,
+"t": "2025-05-10T14:40:00Z",
+"tide_nr_m": null,
+"volume_m3": 0.0
+},
+{
+"capacity_m3_h": 2156.836,
+"capacity_step_m3_h": 2156.836,
+"inflow_m3_h": 44.054,
+"kind": "previsto",
+"minutes_from_now": 170,
+"outflow_factor": 1.0,
+"outflow_m3_h": 44.054,
+"rain_mm": 0.427,
+"sheet_cm": 0.0,
+"t": "2025-05-10T14:50:00Z",
+"tide_nr_m": null,
+"volume_m3": 0.0
+},
+{
+"capacity_m3_h": 2156.836,
+"capacity_step_m3_h": 2156.836,
+"inflow_m3_h": 468.43,
+"kind": "previsto",
+"minutes_from_now": 180,
+"outflow_factor": 1.0,
+"outflow_m3_h": 468.43,
+"rain_mm": 4.539,
+"sheet_cm": 0.0,
+"t": "2025-05-10T15:00:00Z",
+"tide_nr_m": null,
+"volume_m3": 0.0
+},
+{
+"capacity_m3_h": 2156.836,
+"capacity_step_m3_h": 2156.836,
+"inflow_m3_h": 44.054,
+"kind": "previsto",
+"minutes_from_now": 190,
+"outflow_factor": 1.0,
+"outflow_m3_h": 44.054,
+"rain_mm": 0.427,
+"sheet_cm": 0.0,
+"t": "2025-05-10T15:10:00Z",
+"tide_nr_m": null,
+"volume_m3": 0.0
+},
+{
+"capacity_m3_h": 2156.836,
+"capacity_step_m3_h": 2156.836,
+"inflow_m3_h": 44.054,
+"kind": "previsto",
+"minutes_from_now": 200,
+"outflow_factor": 1.0,
+"outflow_m3_h": 44.054,
+"rain_mm": 0.427,
+"sheet_cm": 0.0,
+"t": "2025-05-10T15:20:00Z",
+"tide_nr_m": null,
+"volume_m3": 0.0
+},
+{
+"capacity_m3_h": 2156.836,
+"capacity_step_m3_h": 2156.836,
+"inflow_m3_h": 44.054,
+"kind": "previsto",
+"minutes_from_now": 210,
+"outflow_factor": 1.0,
+"outflow_m3_h": 44.054,
+"rain_mm": 0.427,
+"sheet_cm": 0.0,
+"t": "2025-05-10T15:30:00Z",
+"tide_nr_m": null,
+"volume_m3": 0.0
+},
+{
+"capacity_m3_h": 2156.836,
+"capacity_step_m3_h": 2156.836,
+"inflow_m3_h": 44.054,
+"kind": "previsto",
+"minutes_from_now": 220,
+"outflow_factor": 1.0,
+"outflow_m3_h": 44.054,
+"rain_mm": 0.427,
+"sheet_cm": 0.0,
+"t": "2025-05-10T15:40:00Z",
+"tide_nr_m": null,
+"volume_m3": 0.0
+},
+{
+"capacity_m3_h": 2156.836,
+"capacity_step_m3_h": 2156.836,
+"inflow_m3_h": 44.054,
+"kind": "previsto",
+"minutes_from_now": 230,
+"outflow_factor": 1.0,
+"outflow_m3_h": 44.054,
+"rain_mm": 0.427,
+"sheet_cm": 0.0,
+"t": "2025-05-10T15:50:00Z",
+"tide_nr_m": null,
+"volume_m3": 0.0
+},
+{
+"capacity_m3_h": 2156.836,
+"capacity_step_m3_h": 2156.836,
+"inflow_m3_h": 44.054,
+"kind": "previsto",
+"minutes_from_now": 240,
+"outflow_factor": 1.0,
+"outflow_m3_h": 44.054,
+"rain_mm": 0.427,
+"sheet_cm": 0.0,
+"t": "2025-05-10T16:00:00Z",
+"tide_nr_m": null,
+"volume_m3": 0.0
+},
+{
+"capacity_m3_h": 2156.836,
+"capacity_step_m3_h": 2156.836,
+"inflow_m3_h": 44.054,
+"kind": "previsto",
+"minutes_from_now": 250,
+"outflow_factor": 1.0,
+"outflow_m3_h": 44.054,
+"rain_mm": 0.427,
+"sheet_cm": 0.0,
+"t": "2025-05-10T16:10:00Z",
+"tide_nr_m": null,
+"volume_m3": 0.0
+},
+{
+"capacity_m3_h": 2156.836,
+"capacity_step_m3_h": 2156.836,
+"inflow_m3_h": 44.054,
+"kind": "previsto",
+"minutes_from_now": 260,
+"outflow_factor": 1.0,
+"outflow_m3_h": 44.054,
+"rain_mm": 0.427,
+"sheet_cm": 0.0,
+"t": "2025-05-10T16:20:00Z",
+"tide_nr_m": null,
+"volume_m3": 0.0
+},
+{
+"capacity_m3_h": 2156.836,
+"capacity_step_m3_h": 2156.836,
+"inflow_m3_h": 44.054,
+"kind": "previsto",
+"minutes_from_now": 270,
+"outflow_factor": 1.0,
+"outflow_m3_h": 44.054,
+"rain_mm": 0.427,
+"sheet_cm": 0.0,
+"t": "2025-05-10T16:30:00Z",
+"tide_nr_m": null,
+"volume_m3": 0.0
+},
+{
+"capacity_m3_h": 2156.836,
+"capacity_step_m3_h": 2156.836,
+"inflow_m3_h": 44.054,
+"kind": "previsto",
+"minutes_from_now": 280,
+"outflow_factor": 1.0,
+"outflow_m3_h": 44.054,
+"rain_mm": 0.427,
+"sheet_cm": 0.0,
+"t": "2025-05-10T16:40:00Z",
+"tide_nr_m": null,
+"volume_m3": 0.0
+},
+{
+"capacity_m3_h": 2156.836,
+"capacity_step_m3_h": 2156.836,
+"inflow_m3_h": 44.054,
+"kind": "previsto",
+"minutes_from_now": 290,
+"outflow_factor": 1.0,
+"outflow_m3_h": 44.054,
+"rain_mm": 0.427,
+"sheet_cm": 0.0,
+"t": "2025-05-10T16:50:00Z",
+"tide_nr_m": null,
+"volume_m3": 0.0
+},
+{
+"capacity_m3_h": 2156.836,
+"capacity_step_m3_h": 2156.836,
+"inflow_m3_h": 44.054,
+"kind": "previsto",
+"minutes_from_now": 300,
+"outflow_factor": 1.0,
+"outflow_m3_h": 44.054,
+"rain_mm": 0.427,
+"sheet_cm": 0.0,
+"t": "2025-05-10T17:00:00Z",
+"tide_nr_m": null,
+"volume_m3": 0.0
+},
+{
+"capacity_m3_h": 2156.836,
+"capacity_step_m3_h": 2156.836,
+"inflow_m3_h": 44.054,
+"kind": "previsto",
+"minutes_from_now": 310,
+"outflow_factor": 1.0,
+"outflow_m3_h": 44.054,
+"rain_mm": 0.427,
+"sheet_cm": 0.0,
+"t": "2025-05-10T17:10:00Z",
+"tide_nr_m": null,
+"volume_m3": 0.0
+},
+{
+"capacity_m3_h": 2156.836,
+"capacity_step_m3_h": 2156.836,
+"inflow_m3_h": 44.054,
+"kind": "previsto",
+"minutes_from_now": 320,
+"outflow_factor": 1.0,
+"outflow_m3_h": 44.054,
+"rain_mm": 0.427,
+"sheet_cm": 0.0,
+"t": "2025-05-10T17:20:00Z",
+"tide_nr_m": null,
+"volume_m3": 0.0
+},
+{
+"capacity_m3_h": 2156.836,
+"capacity_step_m3_h": 2156.836,
+"inflow_m3_h": 44.054,
+"kind": "previsto",
+"minutes_from_now": 330,
+"outflow_factor": 1.0,
+"outflow_m3_h": 44.054,
+"rain_mm": 0.427,
+"sheet_cm": 0.0,
+"t": "2025-05-10T17:30:00Z",
+"tide_nr_m": null,
+"volume_m3": 0.0
+},
+{
+"capacity_m3_h": 2156.836,
+"capacity_step_m3_h": 2156.836,
+"inflow_m3_h": 44.054,
+"kind": "previsto",
+"minutes_from_now": 340,
+"outflow_factor": 1.0,
+"outflow_m3_h": 44.054,
+"rain_mm": 0.427,
+"sheet_cm": 0.0,
+"t": "2025-05-10T17:40:00Z",
+"tide_nr_m": null,
+"volume_m3": 0.0
+},
+{
+"capacity_m3_h": 2156.836,
+"capacity_step_m3_h": 2156.836,
+"inflow_m3_h": 44.054,
+"kind": "previsto",
+"minutes_from_now": 350,
+"outflow_factor": 1.0,
+"outflow_m3_h": 44.054,
+"rain_mm": 0.427,
+"sheet_cm": 0.0,
+"t": "2025-05-10T17:50:00Z",
+"tide_nr_m": null,
+"volume_m3": 0.0
+},
+{
+"capacity_m3_h": 2156.836,
+"capacity_step_m3_h": 2156.836,
+"inflow_m3_h": 44.054,
+"kind": "previsto",
+"minutes_from_now": 360,
+"outflow_factor": 1.0,
+"outflow_m3_h": 44.054,
+"rain_mm": 0.427,
+"sheet_cm": 0.0,
+"t": "2025-05-10T18:00:00Z",
+"tide_nr_m": null,
+"volume_m3": 0.0
+}
+],
+"factors": {
+"limpeza": {
+"applied_to_level": false,
+"days_since_cleaning": null,
+"f_clogged": 0.0,
+"f_clogged_source": "sem fonte (faixa 0 a 0,5); por isso o padr\u00e3o \u00e9 INFO (ADR 0030)",
+"lambda_re_per_day": 0.02,
+"mean_clogged_days": 30.0,
+"mixture_level": "SEM_ALERTA",
+"mixture_worst_horizon_hours": 6,
+"mode": "INFO",
+"p_clogged": 0.375,
+"prob_hcrit": {
+"q50": {
+"1": 0.375,
+"3": 0.375,
+"6": 0.375
+},
+"q95": {
+"1": 0.375,
+"3": 0.375,
+"6": 0.375
+}
+},
+"prob_on": 0.5,
+"reason": null,
+"reason_detail": null,
+"regime": "PERMANENTE",
+"sheet_clogged_cm": {
+"q50": {
+"1": 190.0,
+"3": 190.0,
+"6": 190.0
+},
+"q95": {
+"1": 190.0,
+"3": 190.0,
+"6": 190.0
+}
+},
+"status": "OK",
+"text": "chance de a galeria estar entupida: 38% (limpeza desconhecida, regime permanente); se estiver, a l\u00e2mina do cen\u00e1rio servido chegaria a 190,0 cm em 6 h (n\u00e3o muda o n\u00edvel: a capacidade da galeria entupida n\u00e3o tem fonte)"
+},
+"refluxo": {
+"applied_to_level": false,
+"mode": "OFF",
+"reason": "fator desligado na configura\u00e7\u00e3o",
+"reason_detail": null,
+"status": "DESLIGADO",
+"text": "mar\u00e9 n\u00e3o considerada (fator desligado)"
+},
+"rule": "refluxo: capacidade x clamp((soleira_NR + D - mar\u00e9_NR)/D, 0, 1), soleira_NR = soleira_MDT - vi\u00e9s_MDT + \u0394 (ADR 0009 emenda 3); limpeza: P(l\u00e2mina >= 15 cm) = (1 - p_E)\u00b71[livre] + p_E\u00b71[entupida] (docs/PRE-REGISTRO-ENTUPIMENTO-156.md)"
+},
+"initial_state": {
+"h_now_cm": 0.0,
+"n_fora_da_curva": 0,
+"steps_measured": 36,
+"volume_m3": 0.0
+},
+"profile": {
+"method": "pico de 10 min previsto (rain_v1p) no passo do meio; o resto do acumulado por igual",
+"model": "rain_v1p"
+},
+"sensitivity": {
+"heaviest_parameter": "f",
+"horizon_hours": 6,
+"level_changes": true,
+"levels_seen": [
+"ALERTA",
+"ATENCAO",
+"SEM_ALERTA"
+],
+"max_cm": 190.0,
+"min_cm": 0.0,
+"n_combinations": 162,
+"one_at_a_time": {
+"C": {
+"max_cm": 0.0,
+"min_cm": 0.0,
+"source": "URB Recife (2018) e faixa do documento de par\u00e2metros",
+"values": [
+0.7,
+0.86,
+0.95
+]
+},
+"f": {
+"max_cm": 190.0,
+"min_cm": 0.0,
+"source": "sem fonte (cadastro da galeria n\u00e3o \u00e9 p\u00fablico; faixa de 0 a projeto)",
+"values": [
+0.0,
+0.2,
+0.4,
+0.6,
+0.8,
+1.0
+]
+},
+"te_min": {
+"max_cm": 0.0,
+"min_cm": 0.0,
+"source": "tempo de entrada t\u00edpico de microdrenagem; central 10 min",
+"values": [
+5.0,
+10.0,
+15.0
+]
+},
+"tr_anos": {
+"max_cm": 0.0,
+"min_cm": 0.0,
+"source": "Silva e Ara\u00fajo (2013), Eq. 16; TR \u00e9 escolha de projeto",
+"values": [
+2.0,
+5.0,
+10.0
+]
+}
+},
+"ranges": {
+"C": [
+0.7,
+0.86,
+0.95
+],
+"f": [
+0.0,
+0.2,
+0.4,
+0.6,
+0.8,
+1.0
+],
+"te_min": [
+5.0,
+10.0,
+15.0
+],
+"tr_anos": [
+2.0,
+5.0,
+10.0
+]
+},
+"scenario": "q50",
+"text": "l\u00e2mina m\u00e1xima entre 0,0 e 190,0 cm com f, C e i_T na faixa; o n\u00edvel muda"
+},
+"served_capacity": "q_max",
+"served_horizon_hours": 6,
+"served_scenario": "q50",
+"shap": {
+"available": true,
+"base_mm": 0.9346,
+"horizon_hours": 6,
+"method": "TreeSHAP exato do XGBoost (pred_contribs)",
+"quantile": "q50",
+"raw_prediction_mm": 19.4802,
+"sum_check_mm": 19.4802,
+"top": [
+{
+"contribution_mm": 4.753,
+"feature": "r5_15_mean_60",
+"label": "chuva m\u00e9dia nas esta\u00e7\u00f5es a 5\u201315 km na \u00faltima hora: 18,0 mm",
+"text": "chuva m\u00e9dia nas esta\u00e7\u00f5es a 5\u201315 km na \u00faltima hora: 18,0 mm (+4,8 mm na previs\u00e3o)",
+"unit": "mm",
+"value": 18.0
+},
+{
+"contribution_mm": 4.131,
+"feature": "p_10",
+"label": "chuva no ponto (at\u00e9 5 km) nos \u00faltimos 10 min: 3,0 mm",
+"text": "chuva no ponto (at\u00e9 5 km) nos \u00faltimos 10 min: 3,0 mm (+4,1 mm na previs\u00e3o)",
+"unit": "mm",
+"value": 3.0
+},
+{
+"contribution_mm": 3.59,
+"feature": "p_180",
+"label": "chuva no ponto (at\u00e9 5 km) nos \u00faltimos 180 min: 54,0 mm",
+"text": "chuva no ponto (at\u00e9 5 km) nos \u00faltimos 180 min: 54,0 mm (+3,6 mm na previs\u00e3o)",
+"unit": "mm",
+"value": 54.0
+}
+]
+},
+"tornado": {
+"bars": [
+{
+"label": "capacidade da galeria",
+"minus20_cm": 190.0,
+"parameter": "capacidade",
+"plus20_cm": 0.0,
+"swing_cm": 190.0,
+"values": [
+0.4793,
+0.7189
+]
+},
+{
+"label": "volume da depress\u00e3o (curva cota-volume)",
+"minus20_cm": 21.4,
+"parameter": "curva",
+"plus20_cm": 10.9,
+"swing_cm": 10.5,
+"values": [
+0.8,
+1.2
+]
+},
+{
+"label": "\u00e1rea contribuinte",
+"minus20_cm": 10.1,
+"parameter": "area",
+"plus20_cm": 20.1,
+"swing_cm": 10.0,
+"values": [
+16000.0,
+24000.0
+]
+},
+{
+"label": "coeficiente de escoamento C",
+"minus20_cm": 10.1,
+"parameter": "C",
+"plus20_cm": 19.2,
+"swing_cm": 9.1,
+"values": [
+0.688,
+1.0
+]
+}
+],
+"central_cm": 15.1,
+"delta_pct": 20,
+"heaviest": "capacidade",
+"rain_1h_mm": 109.88,
+"reaches_threshold": true,
+"text": "com 109,9 mm em 1 h a l\u00e2mina fica em 15,1 cm; o que mais mexe nela \u00e9 a capacidade da galeria (de 0,0 a 190,0 cm com \u00b120%)",
+"tied": []
+}
+},
+"h_now_cm": 0.0,
+"h_now_cm_qmin": 0.0,
+"hcrit_cm": 15.0,
+"horizons": [
+{
+"hours": 1,
+"level": "SEM_ALERTA",
+"peak10_q50_mm": 2.95,
+"peak10_q95_mm": 7.9,
+"rain_q50_mm": 8.21,
+"rain_q95_mm": 22.26,
+"sheet_q50_cm": 0.0,
+"sheet_q50_cm_qmin": 0.0,
+"sheet_q95_cm": 0.0,
+"sheet_q95_cm_qmax": 0.0,
+"valid_from": "2025-05-10T12:00:00Z",
+"valid_until": "2025-05-10T13:00:00Z"
+},
+{
+"hours": 3,
+"level": "SEM_ALERTA",
+"peak10_q50_mm": 4.37,
+"peak10_q95_mm": 9.95,
+"rain_q50_mm": 15.87,
+"rain_q95_mm": 47.23,
+"sheet_q50_cm": 0.0,
+"sheet_q50_cm_qmin": 0.0,
+"sheet_q95_cm": 0.0,
+"sheet_q95_cm_qmax": 0.0,
+"valid_from": "2025-05-10T12:00:00Z",
+"valid_until": "2025-05-10T15:00:00Z"
+},
+{
+"hours": 6,
+"level": "SEM_ALERTA",
+"peak10_q50_mm": 4.54,
+"peak10_q95_mm": 11.11,
+"rain_q50_mm": 19.48,
+"rain_q95_mm": 65.72,
+"sheet_q50_cm": 0.0,
+"sheet_q50_cm_qmin": 0.0,
+"sheet_q95_cm": 0.0,
+"sheet_q95_cm_qmax": 0.0,
+"valid_from": "2025-05-10T12:00:00Z",
+"valid_until": "2025-05-10T18:00:00Z"
+}
+],
+"issued_at": "2025-05-10T12:00:00Z",
+"latest_reading_age_minutes": 0.0,
+"latest_reading_utc": "2025-05-10T12:00:00Z",
+"level": "SEM_ALERTA",
+"missing_inputs": [
+"L_frac_wet_60",
+"L_max_30",
+"L_max_60",
+"L_min_since_onset",
+"N_min_since_onset",
+"O_min_since_onset",
+"S_frac_wet_60",
+"S_max_30",
+"S_max_60",
+"S_min_since_onset",
+"om_1h",
+"om_3h",
+"om_6h",
+"r15_40_frac_wet_60",
+"r15_40_max_60",
+"r15_40_mean_60"
+],
+"model_versions": {
+"bucket": {
+"calibrated": false,
+"training_data": "NONE_PHYSICAL",
+"version": "balde-M1a-10min"
+},
+"flood": "flood_reg_v2",
+"rain": {
+"target": "MEASURED",
+"training_data": "MEASURED",
+"version": "rain_v1"
+}
+},
+"rain_last_60min_measured_mm": 18.0,
+"rain_now_10min_mm": 3.0,
+"reason": null,
+"reason_detail": null,
+"reason_text": null,
+"rule": {
+"ALERTA": "a l\u00e2mina m\u00e1xima do cen\u00e1rio q50 (prov\u00e1vel) chega a 15 cm no horizonte",
+"ATENCAO": "s\u00f3 a l\u00e2mina m\u00e1xima do cen\u00e1rio q95 (pessimista) chega a 15 cm no horizonte",
+"SEM_ALERTA": "nenhum dos dois cen\u00e1rios chega a 15 cm no horizonte (n\u00e3o quer dizer sem risco)",
+"SEM_DADO": "falta entrada para calcular; nunca vira SEM_ALERTA"
+},
+"rule_text": "ALERTA se a l\u00e2mina do cen\u00e1rio q50 chega a 15 cm com a capacidade m\u00e1xima da faixa; ATEN\u00c7\u00c3O se a do cen\u00e1rio q95 chega com a capacidade m\u00ednima; SEM ALERTA caso contr\u00e1rio. Limiar fixado em 20/11; capacidade em faixa pelo pr\u00e9-registro de 23/11.",
+"sheet_max": "m\u00e1ximo entre a l\u00e2mina de agora e a l\u00e2mina prevista a cada 10 min no horizonte",
+"slug": "TESTE",
+"sources": [
+"CEMADEN_PED"
+],
+"stations_valid_near": 1,
+"validated": false,
+"version": "flood_reg_v2",
+"worst_horizon_hours": 6
+},
+"refluxo_nivel": {
+"attribution": "DADOS DA REDE OBSERVACIONAL DO CEMADEN/MCTIC",
+"bucket_params": {
+"C": 0.86,
+"f": 1.0,
+"i_cap_mm_h": 125.4,
+"q_cap_max_m3s": 0.5991,
+"q_cap_min_m3s": 0.5991,
+"te_min": 10.0,
+"tr_anos": 5.0
+},
+"code_dirty": "false",
+"code_version": "2ebb1ef5edef7214b08584ea21d2b9bcab4902a0",
+"distribution": "chuva prevista em (t, t+h]: pico de 10 min previsto (rain_v1p, limitado ao acumulado) no passo do meio e o resto por igual nos outros passos; sem o modelo do pico, por igual (PRE-REGISTRO-PERFIL-CHUVA.md)",
+"experimental": true,
+"experimental_note": "experimental: a valida\u00e7\u00e3o externa (Etapa 2.3, dias da Defesa Civil) ainda n\u00e3o foi aprovada; o balde n\u00e3o est\u00e1 calibrado",
+"explanation": {
+"capacity": {
+"base": "capacidade de projeto: IDF de Silva e Ara\u00fajo (2013), Te 10 min",
+"i_eq_max_mm_h": 125.4,
+"i_eq_min_mm_h": 125.4,
+"kappa_calibrado": null,
+"q_max_m3s": 0.5991,
+"q_min_m3s": 0.5991,
+"rule": "ALERTA: l\u00e2mina q50 com Q_max >= 15 cm; ATEN\u00c7\u00c3O: l\u00e2mina q95 com Q_min >= 15 cm"
+},
+"capacity_m3_h": 2156.84,
+"counterfactual": {
+"base_rain_1h_mm": 8.21,
+"extra_mm": 81.96,
+"reached": true,
+"text": "mais 82,0 mm de chuva na pr\u00f3xima hora, al\u00e9m dos 8,2 mm previstos (q50), levariam a l\u00e2mina a 15 cm"
+},
+"decomposition": [
+{
+"capacity_m3_h": 2156.836,
+"capacity_step_m3_h": 2156.836,
+"inflow_m3_h": 309.6,
+"kind": "medido",
+"minutes_from_now": -170,
+"outflow_factor": 1.0,
+"outflow_m3_h": 309.6,
+"rain_mm": 3.0,
+"sheet_cm": 0.0,
+"t": "2025-05-10T09:10:00Z",
+"tide_nr_m": 1.3,
+"volume_m3": 0.0
+},
+{
+"capacity_m3_h": 2156.836,
+"capacity_step_m3_h": 2156.836,
+"inflow_m3_h": 309.6,
+"kind": "medido",
+"minutes_from_now": -160,
+"outflow_factor": 1.0,
+"outflow_m3_h": 309.6,
+"rain_mm": 3.0,
+"sheet_cm": 0.0,
+"t": "2025-05-10T09:20:00Z",
+"tide_nr_m": 1.317,
+"volume_m3": 0.0
+},
+{
+"capacity_m3_h": 2156.836,
+"capacity_step_m3_h": 2156.836,
+"inflow_m3_h": 309.6,
+"kind": "medido",
+"minutes_from_now": -150,
+"outflow_factor": 1.0,
+"outflow_m3_h": 309.6,
+"rain_mm": 3.0,
+"sheet_cm": 0.0,
+"t": "2025-05-10T09:30:00Z",
+"tide_nr_m": 1.333,
+"volume_m3": 0.0
+},
+{
+"capacity_m3_h": 2156.836,
+"capacity_step_m3_h": 2156.836,
+"inflow_m3_h": 309.6,
+"kind": "medido",
+"minutes_from_now": -140,
+"outflow_factor": 1.0,
+"outflow_m3_h": 309.6,
+"rain_mm": 3.0,
+"sheet_cm": 0.0,
+"t": "2025-05-10T09:40:00Z",
+"tide_nr_m": 1.35,
+"volume_m3": 0.0
+},
+{
+"capacity_m3_h": 2156.836,
+"capacity_step_m3_h": 2156.836,
+"inflow_m3_h": 309.6,
+"kind": "medido",
+"minutes_from_now": -130,
+"outflow_factor": 1.0,
+"outflow_m3_h": 309.6,
+"rain_mm": 3.0,
+"sheet_cm": 0.0,
+"t": "2025-05-10T09:50:00Z",
+"tide_nr_m": 1.367,
+"volume_m3": 0.0
+},
+{
+"capacity_m3_h": 2156.836,
+"capacity_step_m3_h": 2156.836,
+"inflow_m3_h": 309.6,
+"kind": "medido",
+"minutes_from_now": -120,
+"outflow_factor": 1.0,
+"outflow_m3_h": 309.6,
+"rain_mm": 3.0,
+"sheet_cm": 0.0,
+"t": "2025-05-10T10:00:00Z",
+"tide_nr_m": 1.383,
+"volume_m3": 0.0
+},
+{
+"capacity_m3_h": 2156.836,
+"capacity_step_m3_h": 2156.836,
+"inflow_m3_h": 309.6,
+"kind": "medido",
+"minutes_from_now": -110,
+"outflow_factor": 1.0,
+"outflow_m3_h": 309.6,
+"rain_mm": 3.0,
+"sheet_cm": 0.0,
+"t": "2025-05-10T10:10:00Z",
+"tide_nr_m": 1.4,
+"volume_m3": 0.0
+},
+{
+"capacity_m3_h": 2156.836,
+"capacity_step_m3_h": 2156.836,
+"inflow_m3_h": 309.6,
+"kind": "medido",
+"minutes_from_now": -100,
+"outflow_factor": 1.0,
+"outflow_m3_h": 309.6,
+"rain_mm": 3.0,
+"sheet_cm": 0.0,
+"t": "2025-05-10T10:20:00Z",
+"tide_nr_m": 1.417,
+"volume_m3": 0.0
+},
+{
+"capacity_m3_h": 2156.836,
+"capacity_step_m3_h": 2156.836,
+"inflow_m3_h": 309.6,
+"kind": "medido",
+"minutes_from_now": -90,
+"outflow_factor": 1.0,
+"outflow_m3_h": 309.6,
+"rain_mm": 3.0,
+"sheet_cm": 0.0,
+"t": "2025-05-10T10:30:00Z",
+"tide_nr_m": 1.433,
+"volume_m3": 0.0
+},
+{
+"capacity_m3_h": 2156.836,
+"capacity_step_m3_h": 2156.836,
+"inflow_m3_h": 309.6,
+"kind": "medido",
+"minutes_from_now": -80,
+"outflow_factor": 1.0,
+"outflow_m3_h": 309.6,
+"rain_mm": 3.0,
+"sheet_cm": 0.0,
+"t": "2025-05-10T10:40:00Z",
+"tide_nr_m": 1.45,
+"volume_m3": 0.0
+},
+{
+"capacity_m3_h": 2156.836,
+"capacity_step_m3_h": 2129.277,
+"inflow_m3_h": 309.6,
+"kind": "medido",
+"minutes_from_now": -70,
+"outflow_factor": 0.9872,
+"outflow_m3_h": 309.6,
+"rain_mm": 3.0,
+"sheet_cm": 0.0,
+"t": "2025-05-10T10:50:00Z",
+"tide_nr_m": 1.467,
+"volume_m3": 0.0
+},
+{
+"capacity_m3_h": 2156.836,
+"capacity_step_m3_h": 2069.365,
+"inflow_m3_h": 309.6,
+"kind": "medido",
+"minutes_from_now": -60,
+"outflow_factor": 0.9594,
+"outflow_m3_h": 309.6,
+"rain_mm": 3.0,
+"sheet_cm": 0.0,
+"t": "2025-05-10T11:00:00Z",
+"tide_nr_m": 1.483,
+"volume_m3": 0.0
+},
+{
+"capacity_m3_h": 2156.836,
+"capacity_step_m3_h": 2009.452,
+"inflow_m3_h": 309.6,
+"kind": "medido",
+"minutes_from_now": -50,
+"outflow_factor": 0.9317,
+"outflow_m3_h": 309.6,
+"rain_mm": 3.0,
+"sheet_cm": 0.0,
+"t": "2025-05-10T11:10:00Z",
+"tide_nr_m": 1.5,
+"volume_m3": 0.0
+},
+{
+"capacity_m3_h": 2156.836,
+"capacity_step_m3_h": 1949.54,
+"inflow_m3_h": 309.6,
+"kind": "medido",
+"minutes_from_now": -40,
+"outflow_factor": 0.9039,
+"outflow_m3_h": 309.6,
+"rain_mm": 3.0,
+"sheet_cm": 0.0,
+"t": "2025-05-10T11:20:00Z",
+"tide_nr_m": 1.517,
+"volume_m3": 0.0
+},
+{
+"capacity_m3_h": 2156.836,
+"capacity_step_m3_h": 1889.628,
+"inflow_m3_h": 309.6,
+"kind": "medido",
+"minutes_from_now": -30,
+"outflow_factor": 0.8761,
+"outflow_m3_h": 309.6,
+"rain_mm": 3.0,
+"sheet_cm": 0.0,
+"t": "2025-05-10T11:30:00Z",
+"tide_nr_m": 1.533,
+"volume_m3": 0.0
+},
+{
+"capacity_m3_h": 2156.836,
+"capacity_step_m3_h": 1829.716,
+"inflow_m3_h": 309.6,
+"kind": "medido",
+"minutes_from_now": -20,
+"outflow_factor": 0.8483,
+"outflow_m3_h": 309.6,
+"rain_mm": 3.0,
+"sheet_cm": 0.0,
+"t": "2025-05-10T11:40:00Z",
+"tide_nr_m": 1.55,
+"volume_m3": 0.0
+},
+{
+"capacity_m3_h": 2156.836,
+"capacity_step_m3_h": 1769.804,
+"inflow_m3_h": 309.6,
+"kind": "medido",
+"minutes_from_now": -10,
+"outflow_factor": 0.8206,
+"outflow_m3_h": 309.6,
+"rain_mm": 3.0,
+"sheet_cm": 0.0,
+"t": "2025-05-10T11:50:00Z",
+"tide_nr_m": 1.567,
+"volume_m3": 0.0
+},
+{
+"capacity_m3_h": 2156.836,
+"capacity_step_m3_h": 1709.892,
+"inflow_m3_h": 309.6,
+"kind": "medido",
+"minutes_from_now": 0,
+"outflow_factor": 0.7928,
+"outflow_m3_h": 309.6,
+"rain_mm": 3.0,
+"sheet_cm": 0.0,
+"t": "2025-05-10T12:00:00Z",
+"tide_nr_m": 1.583,
+"volume_m3": 0.0
+},
+{
+"capacity_m3_h": 2156.836,
+"capacity_step_m3_h": 1649.98,
+"inflow_m3_h": 44.054,
+"kind": "previsto",
+"minutes_from_now": 10,
+"outflow_factor": 0.765,
+"outflow_m3_h": 44.054,
+"rain_mm": 0.427,
+"sheet_cm": 0.0,
+"t": "2025-05-10T12:10:00Z",
+"tide_nr_m": 1.6,
+"volume_m3": 0.0
+},
+{
+"capacity_m3_h": 2156.836,
+"capacity_step_m3_h": 2156.836,
+"inflow_m3_h": 44.054,
+"kind": "previsto",
+"minutes_from_now": 20,
+"outflow_factor": 1.0,
+"outflow_m3_h": 44.054,
+"rain_mm": 0.427,
+"sheet_cm": 0.0,
+"t": "2025-05-10T12:20:00Z",
+"tide_nr_m": 1.0,
+"volume_m3": 0.0
+},
+{
+"capacity_m3_h": 2156.836,
+"capacity_step_m3_h": 2156.836,
+"inflow_m3_h": 44.054,
+"kind": "previsto",
+"minutes_from_now": 30,
+"outflow_factor": 1.0,
+"outflow_m3_h": 44.054,
+"rain_mm": 0.427,
+"sheet_cm": 0.0,
+"t": "2025-05-10T12:30:00Z",
+"tide_nr_m": 1.017,
+"volume_m3": 0.0
+},
+{
+"capacity_m3_h": 2156.836,
+"capacity_step_m3_h": 2156.836,
+"inflow_m3_h": 44.054,
+"kind": "previsto",
+"minutes_from_now": 40,
+"outflow_factor": 1.0,
+"outflow_m3_h": 44.054,
+"rain_mm": 0.427,
+"sheet_cm": 0.0,
+"t": "2025-05-10T12:40:00Z",
+"tide_nr_m": 1.033,
+"volume_m3": 0.0
+},
+{
+"capacity_m3_h": 2156.836,
+"capacity_step_m3_h": 2156.836,
+"inflow_m3_h": 44.054,
+"kind": "previsto",
+"minutes_from_now": 50,
+"outflow_factor": 1.0,
+"outflow_m3_h": 44.054,
+"rain_mm": 0.427,
+"sheet_cm": 0.0,
+"t": "2025-05-10T12:50:00Z",
+"tide_nr_m": 1.05,
+"volume_m3": 0.0
+},
+{
+"capacity_m3_h": 2156.836,
+"capacity_step_m3_h": 2156.836,
+"inflow_m3_h": 44.054,
+"kind": "previsto",
+"minutes_from_now": 60,
+"outflow_factor": 1.0,
+"outflow_m3_h": 44.054,
+"rain_mm": 0.427,
+"sheet_cm": 0.0,
+"t": "2025-05-10T13:00:00Z",
+"tide_nr_m": 1.067,
+"volume_m3": 0.0
+},
+{
+"capacity_m3_h": 2156.836,
+"capacity_step_m3_h": 2156.836,
+"inflow_m3_h": 44.054,
+"kind": "previsto",
+"minutes_from_now": 70,
+"outflow_factor": 1.0,
+"outflow_m3_h": 44.054,
+"rain_mm": 0.427,
+"sheet_cm": 0.0,
+"t": "2025-05-10T13:10:00Z",
+"tide_nr_m": 1.083,
+"volume_m3": 0.0
+},
+{
+"capacity_m3_h": 2156.836,
+"capacity_step_m3_h": 2156.836,
+"inflow_m3_h": 44.054,
+"kind": "previsto",
+"minutes_from_now": 80,
+"outflow_factor": 1.0,
+"outflow_m3_h": 44.054,
+"rain_mm": 0.427,
+"sheet_cm": 0.0,
+"t": "2025-05-10T13:20:00Z",
+"tide_nr_m": 1.1,
+"volume_m3": 0.0
+},
+{
+"capacity_m3_h": 2156.836,
+"capacity_step_m3_h": 2156.836,
+"inflow_m3_h": 44.054,
+"kind": "previsto",
+"minutes_from_now": 90,
+"outflow_factor": 1.0,
+"outflow_m3_h": 44.054,
+"rain_mm": 0.427,
+"sheet_cm": 0.0,
+"t": "2025-05-10T13:30:00Z",
+"tide_nr_m": 1.117,
+"volume_m3": 0.0
+},
+{
+"capacity_m3_h": 2156.836,
+"capacity_step_m3_h": 2156.836,
+"inflow_m3_h": 44.054,
+"kind": "previsto",
+"minutes_from_now": 100,
+"outflow_factor": 1.0,
+"outflow_m3_h": 44.054,
+"rain_mm": 0.427,
+"sheet_cm": 0.0,
+"t": "2025-05-10T13:40:00Z",
+"tide_nr_m": 1.133,
+"volume_m3": 0.0
+},
+{
+"capacity_m3_h": 2156.836,
+"capacity_step_m3_h": 2156.836,
+"inflow_m3_h": 44.054,
+"kind": "previsto",
+"minutes_from_now": 110,
+"outflow_factor": 1.0,
+"outflow_m3_h": 44.054,
+"rain_mm": 0.427,
+"sheet_cm": 0.0,
+"t": "2025-05-10T13:50:00Z",
+"tide_nr_m": 1.15,
+"volume_m3": 0.0
+},
+{
+"capacity_m3_h": 2156.836,
+"capacity_step_m3_h": 2156.836,
+"inflow_m3_h": 44.054,
+"kind": "previsto",
+"minutes_from_now": 120,
+"outflow_factor": 1.0,
+"outflow_m3_h": 44.054,
+"rain_mm": 0.427,
+"sheet_cm": 0.0,
+"t": "2025-05-10T14:00:00Z",
+"tide_nr_m": 1.167,
+"volume_m3": 0.0
+},
+{
+"capacity_m3_h": 2156.836,
+"capacity_step_m3_h": 2156.836,
+"inflow_m3_h": 44.054,
+"kind": "previsto",
+"minutes_from_now": 130,
+"outflow_factor": 1.0,
+"outflow_m3_h": 44.054,
+"rain_mm": 0.427,
+"sheet_cm": 0.0,
+"t": "2025-05-10T14:10:00Z",
+"tide_nr_m": 1.183,
+"volume_m3": 0.0
+},
+{
+"capacity_m3_h": 2156.836,
+"capacity_step_m3_h": 2156.836,
+"inflow_m3_h": 44.054,
+"kind": "previsto",
+"minutes_from_now": 140,
+"outflow_factor": 1.0,
+"outflow_m3_h": 44.054,
+"rain_mm": 0.427,
+"sheet_cm": 0.0,
+"t": "2025-05-10T14:20:00Z",
+"tide_nr_m": 1.2,
+"volume_m3": 0.0
+},
+{
+"capacity_m3_h": 2156.836,
+"capacity_step_m3_h": 2156.836,
+"inflow_m3_h": 44.054,
+"kind": "previsto",
+"minutes_from_now": 150,
+"outflow_factor": 1.0,
+"outflow_m3_h": 44.054,
+"rain_mm": 0.427,
+"sheet_cm": 0.0,
+"t": "2025-05-10T14:30:00Z",
+"tide_nr_m": 1.217,
+"volume_m3": 0.0
+},
+{
+"capacity_m3_h": 2156.836,
+"capacity_step_m3_h": 2156.836,
+"inflow_m3_h": 44.054,
+"kind": "previsto",
+"minutes_from_now": 160,
+"outflow_factor": 1.0,
+"outflow_m3_h": 44.054,
+"rain_mm": 0.427,
+"sheet_cm": 0.0,
+"t": "2025-05-10T14:40:00Z",
+"tide_nr_m": 1.233,
+"volume_m3": 0.0
+},
+{
+"capacity_m3_h": 2156.836,
+"capacity_step_m3_h": 2156.836,
+"inflow_m3_h": 44.054,
+"kind": "previsto",
+"minutes_from_now": 170,
+"outflow_factor": 1.0,
+"outflow_m3_h": 44.054,
+"rain_mm": 0.427,
+"sheet_cm": 0.0,
+"t": "2025-05-10T14:50:00Z",
+"tide_nr_m": 1.25,
+"volume_m3": 0.0
+},
+{
+"capacity_m3_h": 2156.836,
+"capacity_step_m3_h": 2156.836,
+"inflow_m3_h": 468.43,
+"kind": "previsto",
+"minutes_from_now": 180,
+"outflow_factor": 1.0,
+"outflow_m3_h": 468.43,
+"rain_mm": 4.539,
+"sheet_cm": 0.0,
+"t": "2025-05-10T15:00:00Z",
+"tide_nr_m": 1.267,
+"volume_m3": 0.0
+},
+{
+"capacity_m3_h": 2156.836,
+"capacity_step_m3_h": 2156.836,
+"inflow_m3_h": 44.054,
+"kind": "previsto",
+"minutes_from_now": 190,
+"outflow_factor": 1.0,
+"outflow_m3_h": 44.054,
+"rain_mm": 0.427,
+"sheet_cm": 0.0,
+"t": "2025-05-10T15:10:00Z",
+"tide_nr_m": 1.283,
+"volume_m3": 0.0
+},
+{
+"capacity_m3_h": 2156.836,
+"capacity_step_m3_h": 2156.836,
+"inflow_m3_h": 44.054,
+"kind": "previsto",
+"minutes_from_now": 200,
+"outflow_factor": 1.0,
+"outflow_m3_h": 44.054,
+"rain_mm": 0.427,
+"sheet_cm": 0.0,
+"t": "2025-05-10T15:20:00Z",
+"tide_nr_m": 1.3,
+"volume_m3": 0.0
+},
+{
+"capacity_m3_h": 2156.836,
+"capacity_step_m3_h": 2156.836,
+"inflow_m3_h": 44.054,
+"kind": "previsto",
+"minutes_from_now": 210,
+"outflow_factor": 1.0,
+"outflow_m3_h": 44.054,
+"rain_mm": 0.427,
+"sheet_cm": 0.0,
+"t": "2025-05-10T15:30:00Z",
+"tide_nr_m": 1.317,
+"volume_m3": 0.0
+},
+{
+"capacity_m3_h": 2156.836,
+"capacity_step_m3_h": 2156.836,
+"inflow_m3_h": 44.054,
+"kind": "previsto",
+"minutes_from_now": 220,
+"outflow_factor": 1.0,
+"outflow_m3_h": 44.054,
+"rain_mm": 0.427,
+"sheet_cm": 0.0,
+"t": "2025-05-10T15:40:00Z",
+"tide_nr_m": 1.333,
+"volume_m3": 0.0
+},
+{
+"capacity_m3_h": 2156.836,
+"capacity_step_m3_h": 2156.836,
+"inflow_m3_h": 44.054,
+"kind": "previsto",
+"minutes_from_now": 230,
+"outflow_factor": 1.0,
+"outflow_m3_h": 44.054,
+"rain_mm": 0.427,
+"sheet_cm": 0.0,
+"t": "2025-05-10T15:50:00Z",
+"tide_nr_m": 1.35,
+"volume_m3": 0.0
+},
+{
+"capacity_m3_h": 2156.836,
+"capacity_step_m3_h": 2156.836,
+"inflow_m3_h": 44.054,
+"kind": "previsto",
+"minutes_from_now": 240,
+"outflow_factor": 1.0,
+"outflow_m3_h": 44.054,
+"rain_mm": 0.427,
+"sheet_cm": 0.0,
+"t": "2025-05-10T16:00:00Z",
+"tide_nr_m": 1.367,
+"volume_m3": 0.0
+},
+{
+"capacity_m3_h": 2156.836,
+"capacity_step_m3_h": 2156.836,
+"inflow_m3_h": 44.054,
+"kind": "previsto",
+"minutes_from_now": 250,
+"outflow_factor": 1.0,
+"outflow_m3_h": 44.054,
+"rain_mm": 0.427,
+"sheet_cm": 0.0,
+"t": "2025-05-10T16:10:00Z",
+"tide_nr_m": 1.383,
+"volume_m3": 0.0
+},
+{
+"capacity_m3_h": 2156.836,
+"capacity_step_m3_h": 2156.836,
+"inflow_m3_h": 44.054,
+"kind": "previsto",
+"minutes_from_now": 260,
+"outflow_factor": 1.0,
+"outflow_m3_h": 44.054,
+"rain_mm": 0.427,
+"sheet_cm": 0.0,
+"t": "2025-05-10T16:20:00Z",
+"tide_nr_m": 1.4,
+"volume_m3": 0.0
+},
+{
+"capacity_m3_h": 2156.836,
+"capacity_step_m3_h": 2156.836,
+"inflow_m3_h": 44.054,
+"kind": "previsto",
+"minutes_from_now": 270,
+"outflow_factor": 1.0,
+"outflow_m3_h": 44.054,
+"rain_mm": 0.427,
+"sheet_cm": 0.0,
+"t": "2025-05-10T16:30:00Z",
+"tide_nr_m": 1.417,
+"volume_m3": 0.0
+},
+{
+"capacity_m3_h": 2156.836,
+"capacity_step_m3_h": 2156.836,
+"inflow_m3_h": 44.054,
+"kind": "previsto",
+"minutes_from_now": 280,
+"outflow_factor": 1.0,
+"outflow_m3_h": 44.054,
+"rain_mm": 0.427,
+"sheet_cm": 0.0,
+"t": "2025-05-10T16:40:00Z",
+"tide_nr_m": 1.433,
+"volume_m3": 0.0
+},
+{
+"capacity_m3_h": 2156.836,
+"capacity_step_m3_h": 2156.836,
+"inflow_m3_h": 44.054,
+"kind": "previsto",
+"minutes_from_now": 290,
+"outflow_factor": 1.0,
+"outflow_m3_h": 44.054,
+"rain_mm": 0.427,
+"sheet_cm": 0.0,
+"t": "2025-05-10T16:50:00Z",
+"tide_nr_m": 1.45,
+"volume_m3": 0.0
+},
+{
+"capacity_m3_h": 2156.836,
+"capacity_step_m3_h": 2129.277,
+"inflow_m3_h": 44.054,
+"kind": "previsto",
+"minutes_from_now": 300,
+"outflow_factor": 0.9872,
+"outflow_m3_h": 44.054,
+"rain_mm": 0.427,
+"sheet_cm": 0.0,
+"t": "2025-05-10T17:00:00Z",
+"tide_nr_m": 1.467,
+"volume_m3": 0.0
+},
+{
+"capacity_m3_h": 2156.836,
+"capacity_step_m3_h": 2069.365,
+"inflow_m3_h": 44.054,
+"kind": "previsto",
+"minutes_from_now": 310,
+"outflow_factor": 0.9594,
+"outflow_m3_h": 44.054,
+"rain_mm": 0.427,
+"sheet_cm": 0.0,
+"t": "2025-05-10T17:10:00Z",
+"tide_nr_m": 1.483,
+"volume_m3": 0.0
+},
+{
+"capacity_m3_h": 2156.836,
+"capacity_step_m3_h": 2009.452,
+"inflow_m3_h": 44.054,
+"kind": "previsto",
+"minutes_from_now": 320,
+"outflow_factor": 0.9317,
+"outflow_m3_h": 44.054,
+"rain_mm": 0.427,
+"sheet_cm": 0.0,
+"t": "2025-05-10T17:20:00Z",
+"tide_nr_m": 1.5,
+"volume_m3": 0.0
+},
+{
+"capacity_m3_h": 2156.836,
+"capacity_step_m3_h": 1949.54,
+"inflow_m3_h": 44.054,
+"kind": "previsto",
+"minutes_from_now": 330,
+"outflow_factor": 0.9039,
+"outflow_m3_h": 44.054,
+"rain_mm": 0.427,
+"sheet_cm": 0.0,
+"t": "2025-05-10T17:30:00Z",
+"tide_nr_m": 1.517,
+"volume_m3": 0.0
+},
+{
+"capacity_m3_h": 2156.836,
+"capacity_step_m3_h": 1889.628,
+"inflow_m3_h": 44.054,
+"kind": "previsto",
+"minutes_from_now": 340,
+"outflow_factor": 0.8761,
+"outflow_m3_h": 44.054,
+"rain_mm": 0.427,
+"sheet_cm": 0.0,
+"t": "2025-05-10T17:40:00Z",
+"tide_nr_m": 1.533,
+"volume_m3": 0.0
+},
+{
+"capacity_m3_h": 2156.836,
+"capacity_step_m3_h": 1829.716,
+"inflow_m3_h": 44.054,
+"kind": "previsto",
+"minutes_from_now": 350,
+"outflow_factor": 0.8483,
+"outflow_m3_h": 44.054,
+"rain_mm": 0.427,
+"sheet_cm": 0.0,
+"t": "2025-05-10T17:50:00Z",
+"tide_nr_m": 1.55,
+"volume_m3": 0.0
+},
+{
+"capacity_m3_h": 2156.836,
+"capacity_step_m3_h": 1769.804,
+"inflow_m3_h": 44.054,
+"kind": "previsto",
+"minutes_from_now": 360,
+"outflow_factor": 0.8206,
+"outflow_m3_h": 44.054,
+"rain_mm": 0.427,
+"sheet_cm": 0.0,
+"t": "2025-05-10T18:00:00Z",
+"tide_nr_m": 1.567,
+"volume_m3": 0.0
+}
+],
+"factors": {
+"limpeza": {
+"applied_to_level": false,
+"mode": "OFF",
+"reason": "fator desligado na configura\u00e7\u00e3o",
+"reason_detail": null,
+"status": "DESLIGADO",
+"text": "limpeza n\u00e3o considerada (fator desligado)"
+},
+"refluxo": {
+"applied_to_level": true,
+"bias_scenario": {
+"level": "SEM_ALERTA",
+"mdt_bias_m": -0.369,
+"note": "cen\u00e1rio de vi\u00e9s do MDT (MDT - RN = -0,369 m em terra): s\u00f3 sensibilidade, n\u00e3o decide",
+"sheet_cm": {
+"q50": {
+"1": 0.0,
+"3": 0.0,
+"6": 0.0
+},
+"q95": {
+"1": 0.0,
+"3": 0.0,
+"6": 0.0
+}
+},
+"sill_nr_m": 1.828,
+"worst_horizon_hours": 6
+},
+"delta_m": 0.821,
+"delta_sheet_cm": {
+"q50": {
+"1": 0.0,
+"3": 0.0,
+"6": 0.0
+},
+"q95": {
+"1": 0.0,
+"3": 0.0,
+"6": 0.0
+}
+},
+"diameter_m": 0.6,
+"mdt_bias_m": 0.0,
+"mode": "NIVEL",
+"periods": [
+{
+"from": "2025-05-10T12:00:00Z",
+"from_local": "09h00",
+"max_reduction_pct": 23.5,
+"mean_reduction_pct": 23.5,
+"to": "2025-05-10T12:10:00Z",
+"to_local": "09h10"
+},
+{
+"from": "2025-05-10T16:50:00Z",
+"from_local": "13h50",
+"max_reduction_pct": 17.9,
+"mean_reduction_pct": 9.6,
+"to": "2025-05-10T18:00:00Z",
+"to_local": "15h00"
+}
+],
+"reason": null,
+"reason_detail": null,
+"reduction_now_pct": 20.7,
+"rule": "capacidade x clamp((soleira_NR + D - mar\u00e9_NR)/D, 0, 1)",
+"served_delta_cm": 0.0,
+"sheet_with_tide_cm": {
+"q50": {
+"1": 0.0,
+"3": 0.0,
+"6": 0.0
+},
+"q95": {
+"1": 0.0,
+"3": 0.0,
+"6": 0.0
+}
+},
+"sheet_without_tide_cm": {
+"q50": {
+"1": 0.0,
+"3": 0.0,
+"6": 0.0
+},
+"q95": {
+"1": 0.0,
+"3": 0.0,
+"6": 0.0
+}
+},
+"sill_mdt_m": 0.638,
+"sill_nr_m": 1.459,
+"status": "OK",
+"text": "a mar\u00e9 reduz a sa\u00edda da galeria em 24% at\u00e9 09h10 (mais 1 per\u00edodo(s) nas pr\u00f3ximas 6 h)",
+"tide_max_horizon_nr_m": 1.6,
+"tide_now_nr_m": 1.583
+},
+"rule": "refluxo: capacidade x clamp((soleira_NR + D - mar\u00e9_NR)/D, 0, 1), soleira_NR = soleira_MDT - vi\u00e9s_MDT + \u0394 (ADR 0009 emenda 3); limpeza: P(l\u00e2mina >= 15 cm) = (1 - p_E)\u00b71[livre] + p_E\u00b71[entupida] (docs/PRE-REGISTRO-ENTUPIMENTO-156.md)"
+},
+"initial_state": {
+"h_now_cm": 0.0,
+"n_fora_da_curva": 0,
+"steps_measured": 36,
+"volume_m3": 0.0
+},
+"profile": {
+"method": "pico de 10 min previsto (rain_v1p) no passo do meio; o resto do acumulado por igual",
+"model": "rain_v1p"
+},
+"sensitivity": {
+"heaviest_parameter": "f",
+"horizon_hours": 6,
+"level_changes": true,
+"levels_seen": [
+"ALERTA",
+"ATENCAO",
+"SEM_ALERTA"
+],
+"max_cm": 190.0,
+"min_cm": 0.0,
+"n_combinations": 162,
+"one_at_a_time": {
+"C": {
+"max_cm": 0.0,
+"min_cm": 0.0,
+"source": "URB Recife (2018) e faixa do documento de par\u00e2metros",
+"values": [
+0.7,
+0.86,
+0.95
+]
+},
+"f": {
+"max_cm": 190.0,
+"min_cm": 0.0,
+"source": "sem fonte (cadastro da galeria n\u00e3o \u00e9 p\u00fablico; faixa de 0 a projeto)",
+"values": [
+0.0,
+0.2,
+0.4,
+0.6,
+0.8,
+1.0
+]
+},
+"te_min": {
+"max_cm": 0.0,
+"min_cm": 0.0,
+"source": "tempo de entrada t\u00edpico de microdrenagem; central 10 min",
+"values": [
+5.0,
+10.0,
+15.0
+]
+},
+"tr_anos": {
+"max_cm": 0.0,
+"min_cm": 0.0,
+"source": "Silva e Ara\u00fajo (2013), Eq. 16; TR \u00e9 escolha de projeto",
+"values": [
+2.0,
+5.0,
+10.0
+]
+}
+},
+"ranges": {
+"C": [
+0.7,
+0.86,
+0.95
+],
+"f": [
+0.0,
+0.2,
+0.4,
+0.6,
+0.8,
+1.0
+],
+"te_min": [
+5.0,
+10.0,
+15.0
+],
+"tr_anos": [
+2.0,
+5.0,
+10.0
+]
+},
+"scenario": "q50",
+"text": "l\u00e2mina m\u00e1xima entre 0,0 e 190,0 cm com f, C e i_T na faixa; o n\u00edvel muda"
+},
+"served_capacity": "q_max",
+"served_horizon_hours": 6,
+"served_scenario": "q50",
+"shap": {
+"available": true,
+"base_mm": 0.9346,
+"horizon_hours": 6,
+"method": "TreeSHAP exato do XGBoost (pred_contribs)",
+"quantile": "q50",
+"raw_prediction_mm": 19.4802,
+"sum_check_mm": 19.4802,
+"top": [
+{
+"contribution_mm": 4.753,
+"feature": "r5_15_mean_60",
+"label": "chuva m\u00e9dia nas esta\u00e7\u00f5es a 5\u201315 km na \u00faltima hora: 18,0 mm",
+"text": "chuva m\u00e9dia nas esta\u00e7\u00f5es a 5\u201315 km na \u00faltima hora: 18,0 mm (+4,8 mm na previs\u00e3o)",
+"unit": "mm",
+"value": 18.0
+},
+{
+"contribution_mm": 4.131,
+"feature": "p_10",
+"label": "chuva no ponto (at\u00e9 5 km) nos \u00faltimos 10 min: 3,0 mm",
+"text": "chuva no ponto (at\u00e9 5 km) nos \u00faltimos 10 min: 3,0 mm (+4,1 mm na previs\u00e3o)",
+"unit": "mm",
+"value": 3.0
+},
+{
+"contribution_mm": 3.59,
+"feature": "p_180",
+"label": "chuva no ponto (at\u00e9 5 km) nos \u00faltimos 180 min: 54,0 mm",
+"text": "chuva no ponto (at\u00e9 5 km) nos \u00faltimos 180 min: 54,0 mm (+3,6 mm na previs\u00e3o)",
+"unit": "mm",
+"value": 54.0
+}
+]
+},
+"tornado": {
+"bars": [
+{
+"label": "capacidade da galeria",
+"minus20_cm": 82.5,
+"parameter": "capacidade",
+"plus20_cm": 0.0,
+"swing_cm": 82.5,
+"values": [
+0.4793,
+0.7189
+]
+},
+{
+"label": "volume da depress\u00e3o (curva cota-volume)",
+"minus20_cm": 21.3,
+"parameter": "curva",
+"plus20_cm": 10.9,
+"swing_cm": 10.4,
+"values": [
+0.8,
+1.2
+]
+},
+{
+"label": "\u00e1rea contribuinte",
+"minus20_cm": 10.0,
+"parameter": "area",
+"plus20_cm": 20.0,
+"swing_cm": 10.0,
+"values": [
+16000.0,
+24000.0
+]
+},
+{
+"label": "coeficiente de escoamento C",
+"minus20_cm": 10.0,
+"parameter": "C",
+"plus20_cm": 19.1,
+"swing_cm": 9.1,
+"values": [
+0.688,
+1.0
+]
+}
+],
+"central_cm": 15.0,
+"delta_pct": 20,
+"heaviest": "capacidade",
+"rain_1h_mm": 90.17,
+"reaches_threshold": true,
+"text": "com 90,2 mm em 1 h a l\u00e2mina fica em 15,0 cm; o que mais mexe nela \u00e9 a capacidade da galeria (de 0,0 a 82,5 cm com \u00b120%)",
+"tied": []
+}
+},
+"h_now_cm": 0.0,
+"h_now_cm_qmin": 0.0,
+"hcrit_cm": 15.0,
+"horizons": [
+{
+"hours": 1,
+"level": "SEM_ALERTA",
+"peak10_q50_mm": 2.95,
+"peak10_q95_mm": 7.9,
+"rain_q50_mm": 8.21,
+"rain_q95_mm": 22.26,
+"sheet_q50_cm": 0.0,
+"sheet_q50_cm_qmin": 0.0,
+"sheet_q95_cm": 0.0,
+"sheet_q95_cm_qmax": 0.0,
+"valid_from": "2025-05-10T12:00:00Z",
+"valid_until": "2025-05-10T13:00:00Z"
+},
+{
+"hours": 3,
+"level": "SEM_ALERTA",
+"peak10_q50_mm": 4.37,
+"peak10_q95_mm": 9.95,
+"rain_q50_mm": 15.87,
+"rain_q95_mm": 47.23,
+"sheet_q50_cm": 0.0,
+"sheet_q50_cm_qmin": 0.0,
+"sheet_q95_cm": 0.0,
+"sheet_q95_cm_qmax": 0.0,
+"valid_from": "2025-05-10T12:00:00Z",
+"valid_until": "2025-05-10T15:00:00Z"
+},
+{
+"hours": 6,
+"level": "SEM_ALERTA",
+"peak10_q50_mm": 4.54,
+"peak10_q95_mm": 11.11,
+"rain_q50_mm": 19.48,
+"rain_q95_mm": 65.72,
+"sheet_q50_cm": 0.0,
+"sheet_q50_cm_qmin": 0.0,
+"sheet_q95_cm": 0.0,
+"sheet_q95_cm_qmax": 0.0,
+"valid_from": "2025-05-10T12:00:00Z",
+"valid_until": "2025-05-10T18:00:00Z"
+}
+],
+"issued_at": "2025-05-10T12:00:00Z",
+"latest_reading_age_minutes": 0.0,
+"latest_reading_utc": "2025-05-10T12:00:00Z",
+"level": "SEM_ALERTA",
+"missing_inputs": [
+"L_frac_wet_60",
+"L_max_30",
+"L_max_60",
+"L_min_since_onset",
+"N_min_since_onset",
+"O_min_since_onset",
+"S_frac_wet_60",
+"S_max_30",
+"S_max_60",
+"S_min_since_onset",
+"om_1h",
+"om_3h",
+"om_6h",
+"r15_40_frac_wet_60",
+"r15_40_max_60",
+"r15_40_mean_60"
+],
+"model_versions": {
+"bucket": {
+"calibrated": false,
+"training_data": "NONE_PHYSICAL",
+"version": "balde-M1a-10min"
+},
+"flood": "flood_reg_v2",
+"rain": {
+"target": "MEASURED",
+"training_data": "MEASURED",
+"version": "rain_v1"
+}
+},
+"rain_last_60min_measured_mm": 18.0,
+"rain_now_10min_mm": 3.0,
+"reason": null,
+"reason_detail": null,
+"reason_text": null,
+"rule": {
+"ALERTA": "a l\u00e2mina m\u00e1xima do cen\u00e1rio q50 (prov\u00e1vel) chega a 15 cm no horizonte",
+"ATENCAO": "s\u00f3 a l\u00e2mina m\u00e1xima do cen\u00e1rio q95 (pessimista) chega a 15 cm no horizonte",
+"SEM_ALERTA": "nenhum dos dois cen\u00e1rios chega a 15 cm no horizonte (n\u00e3o quer dizer sem risco)",
+"SEM_DADO": "falta entrada para calcular; nunca vira SEM_ALERTA"
+},
+"rule_text": "ALERTA se a l\u00e2mina do cen\u00e1rio q50 chega a 15 cm com a capacidade m\u00e1xima da faixa; ATEN\u00c7\u00c3O se a do cen\u00e1rio q95 chega com a capacidade m\u00ednima; SEM ALERTA caso contr\u00e1rio. Limiar fixado em 20/11; capacidade em faixa pelo pr\u00e9-registro de 23/11.",
+"sheet_max": "m\u00e1ximo entre a l\u00e2mina de agora e a l\u00e2mina prevista a cada 10 min no horizonte",
+"slug": "TESTE",
+"sources": [
+"CEMADEN_PED"
+],
+"stations_valid_near": 1,
+"validated": false,
+"version": "flood_reg_v2",
+"worst_horizon_hours": 6
+},
+"seco": {
+"attribution": "DADOS DA REDE OBSERVACIONAL DO CEMADEN/MCTIC",
+"bucket_params": {
+"C": 0.86,
+"f": 1.0,
+"i_cap_mm_h": 125.4,
+"q_cap_max_m3s": 0.5991,
+"q_cap_min_m3s": 0.5991,
+"te_min": 10.0,
+"tr_anos": 5.0
+},
+"code_dirty": "false",
+"code_version": "2ebb1ef5edef7214b08584ea21d2b9bcab4902a0",
+"distribution": "chuva prevista em (t, t+h]: pico de 10 min previsto (rain_v1p, limitado ao acumulado) no passo do meio e o resto por igual nos outros passos; sem o modelo do pico, por igual (PRE-REGISTRO-PERFIL-CHUVA.md)",
+"experimental": true,
+"experimental_note": "experimental: a valida\u00e7\u00e3o externa (Etapa 2.3, dias da Defesa Civil) ainda n\u00e3o foi aprovada; o balde n\u00e3o est\u00e1 calibrado",
+"explanation": {
+"capacity": {
+"base": "capacidade de projeto: IDF de Silva e Ara\u00fajo (2013), Te 10 min",
+"i_eq_max_mm_h": 125.4,
+"i_eq_min_mm_h": 125.4,
+"kappa_calibrado": null,
+"q_max_m3s": 0.5991,
+"q_min_m3s": 0.5991,
+"rule": "ALERTA: l\u00e2mina q50 com Q_max >= 15 cm; ATEN\u00c7\u00c3O: l\u00e2mina q95 com Q_min >= 15 cm"
+},
+"capacity_m3_h": 2156.84,
+"counterfactual": {
+"base_rain_1h_mm": 0.0,
+"extra_mm": 106.92,
+"reached": true,
+"text": "mais 106,9 mm de chuva na pr\u00f3xima hora, al\u00e9m dos 0,0 mm previstos (q50), levariam a l\u00e2mina a 15 cm"
+},
+"decomposition": [
+{
+"capacity_m3_h": 2156.836,
+"capacity_step_m3_h": 2156.836,
+"inflow_m3_h": 0.0,
+"kind": "medido",
+"minutes_from_now": -170,
+"outflow_factor": 1.0,
+"outflow_m3_h": 0.0,
+"rain_mm": 0.0,
+"sheet_cm": 0.0,
+"t": "2025-05-10T09:10:00Z",
+"tide_nr_m": null,
+"volume_m3": 0.0
+},
+{
+"capacity_m3_h": 2156.836,
+"capacity_step_m3_h": 2156.836,
+"inflow_m3_h": 0.0,
+"kind": "medido",
+"minutes_from_now": -160,
+"outflow_factor": 1.0,
+"outflow_m3_h": 0.0,
+"rain_mm": 0.0,
+"sheet_cm": 0.0,
+"t": "2025-05-10T09:20:00Z",
+"tide_nr_m": null,
+"volume_m3": 0.0
+},
+{
+"capacity_m3_h": 2156.836,
+"capacity_step_m3_h": 2156.836,
+"inflow_m3_h": 0.0,
+"kind": "medido",
+"minutes_from_now": -150,
+"outflow_factor": 1.0,
+"outflow_m3_h": 0.0,
+"rain_mm": 0.0,
+"sheet_cm": 0.0,
+"t": "2025-05-10T09:30:00Z",
+"tide_nr_m": null,
+"volume_m3": 0.0
+},
+{
+"capacity_m3_h": 2156.836,
+"capacity_step_m3_h": 2156.836,
+"inflow_m3_h": 0.0,
+"kind": "medido",
+"minutes_from_now": -140,
+"outflow_factor": 1.0,
+"outflow_m3_h": 0.0,
+"rain_mm": 0.0,
+"sheet_cm": 0.0,
+"t": "2025-05-10T09:40:00Z",
+"tide_nr_m": null,
+"volume_m3": 0.0
+},
+{
+"capacity_m3_h": 2156.836,
+"capacity_step_m3_h": 2156.836,
+"inflow_m3_h": 0.0,
+"kind": "medido",
+"minutes_from_now": -130,
+"outflow_factor": 1.0,
+"outflow_m3_h": 0.0,
+"rain_mm": 0.0,
+"sheet_cm": 0.0,
+"t": "2025-05-10T09:50:00Z",
+"tide_nr_m": null,
+"volume_m3": 0.0
+},
+{
+"capacity_m3_h": 2156.836,
+"capacity_step_m3_h": 2156.836,
+"inflow_m3_h": 0.0,
+"kind": "medido",
+"minutes_from_now": -120,
+"outflow_factor": 1.0,
+"outflow_m3_h": 0.0,
+"rain_mm": 0.0,
+"sheet_cm": 0.0,
+"t": "2025-05-10T10:00:00Z",
+"tide_nr_m": null,
+"volume_m3": 0.0
+},
+{
+"capacity_m3_h": 2156.836,
+"capacity_step_m3_h": 2156.836,
+"inflow_m3_h": 0.0,
+"kind": "medido",
+"minutes_from_now": -110,
+"outflow_factor": 1.0,
+"outflow_m3_h": 0.0,
+"rain_mm": 0.0,
+"sheet_cm": 0.0,
+"t": "2025-05-10T10:10:00Z",
+"tide_nr_m": null,
+"volume_m3": 0.0
+},
+{
+"capacity_m3_h": 2156.836,
+"capacity_step_m3_h": 2156.836,
+"inflow_m3_h": 0.0,
+"kind": "medido",
+"minutes_from_now": -100,
+"outflow_factor": 1.0,
+"outflow_m3_h": 0.0,
+"rain_mm": 0.0,
+"sheet_cm": 0.0,
+"t": "2025-05-10T10:20:00Z",
+"tide_nr_m": null,
+"volume_m3": 0.0
+},
+{
+"capacity_m3_h": 2156.836,
+"capacity_step_m3_h": 2156.836,
+"inflow_m3_h": 0.0,
+"kind": "medido",
+"minutes_from_now": -90,
+"outflow_factor": 1.0,
+"outflow_m3_h": 0.0,
+"rain_mm": 0.0,
+"sheet_cm": 0.0,
+"t": "2025-05-10T10:30:00Z",
+"tide_nr_m": null,
+"volume_m3": 0.0
+},
+{
+"capacity_m3_h": 2156.836,
+"capacity_step_m3_h": 2156.836,
+"inflow_m3_h": 0.0,
+"kind": "medido",
+"minutes_from_now": -80,
+"outflow_factor": 1.0,
+"outflow_m3_h": 0.0,
+"rain_mm": 0.0,
+"sheet_cm": 0.0,
+"t": "2025-05-10T10:40:00Z",
+"tide_nr_m": null,
+"volume_m3": 0.0
+},
+{
+"capacity_m3_h": 2156.836,
+"capacity_step_m3_h": 2156.836,
+"inflow_m3_h": 0.0,
+"kind": "medido",
+"minutes_from_now": -70,
+"outflow_factor": 1.0,
+"outflow_m3_h": 0.0,
+"rain_mm": 0.0,
+"sheet_cm": 0.0,
+"t": "2025-05-10T10:50:00Z",
+"tide_nr_m": null,
+"volume_m3": 0.0
+},
+{
+"capacity_m3_h": 2156.836,
+"capacity_step_m3_h": 2156.836,
+"inflow_m3_h": 0.0,
+"kind": "medido",
+"minutes_from_now": -60,
+"outflow_factor": 1.0,
+"outflow_m3_h": 0.0,
+"rain_mm": 0.0,
+"sheet_cm": 0.0,
+"t": "2025-05-10T11:00:00Z",
+"tide_nr_m": null,
+"volume_m3": 0.0
+},
+{
+"capacity_m3_h": 2156.836,
+"capacity_step_m3_h": 2156.836,
+"inflow_m3_h": 0.0,
+"kind": "medido",
+"minutes_from_now": -50,
+"outflow_factor": 1.0,
+"outflow_m3_h": 0.0,
+"rain_mm": 0.0,
+"sheet_cm": 0.0,
+"t": "2025-05-10T11:10:00Z",
+"tide_nr_m": null,
+"volume_m3": 0.0
+},
+{
+"capacity_m3_h": 2156.836,
+"capacity_step_m3_h": 2156.836,
+"inflow_m3_h": 0.0,
+"kind": "medido",
+"minutes_from_now": -40,
+"outflow_factor": 1.0,
+"outflow_m3_h": 0.0,
+"rain_mm": 0.0,
+"sheet_cm": 0.0,
+"t": "2025-05-10T11:20:00Z",
+"tide_nr_m": null,
+"volume_m3": 0.0
+},
+{
+"capacity_m3_h": 2156.836,
+"capacity_step_m3_h": 2156.836,
+"inflow_m3_h": 0.0,
+"kind": "medido",
+"minutes_from_now": -30,
+"outflow_factor": 1.0,
+"outflow_m3_h": 0.0,
+"rain_mm": 0.0,
+"sheet_cm": 0.0,
+"t": "2025-05-10T11:30:00Z",
+"tide_nr_m": null,
+"volume_m3": 0.0
+},
+{
+"capacity_m3_h": 2156.836,
+"capacity_step_m3_h": 2156.836,
+"inflow_m3_h": 0.0,
+"kind": "medido",
+"minutes_from_now": -20,
+"outflow_factor": 1.0,
+"outflow_m3_h": 0.0,
+"rain_mm": 0.0,
+"sheet_cm": 0.0,
+"t": "2025-05-10T11:40:00Z",
+"tide_nr_m": null,
+"volume_m3": 0.0
+},
+{
+"capacity_m3_h": 2156.836,
+"capacity_step_m3_h": 2156.836,
+"inflow_m3_h": 0.0,
+"kind": "medido",
+"minutes_from_now": -10,
+"outflow_factor": 1.0,
+"outflow_m3_h": 0.0,
+"rain_mm": 0.0,
+"sheet_cm": 0.0,
+"t": "2025-05-10T11:50:00Z",
+"tide_nr_m": null,
+"volume_m3": 0.0
+},
+{
+"capacity_m3_h": 2156.836,
+"capacity_step_m3_h": 2156.836,
+"inflow_m3_h": 0.0,
+"kind": "medido",
+"minutes_from_now": 0,
+"outflow_factor": 1.0,
+"outflow_m3_h": 0.0,
+"rain_mm": 0.0,
+"sheet_cm": 0.0,
+"t": "2025-05-10T12:00:00Z",
+"tide_nr_m": null,
+"volume_m3": 0.0
+},
+{
+"capacity_m3_h": 2156.836,
+"capacity_step_m3_h": 2156.836,
+"inflow_m3_h": 0.0,
+"kind": "previsto",
+"minutes_from_now": 10,
+"outflow_factor": 1.0,
+"outflow_m3_h": 0.0,
+"rain_mm": 0.0,
+"sheet_cm": 0.0,
+"t": "2025-05-10T12:10:00Z",
+"tide_nr_m": null,
+"volume_m3": 0.0
+},
+{
+"capacity_m3_h": 2156.836,
+"capacity_step_m3_h": 2156.836,
+"inflow_m3_h": 0.0,
+"kind": "previsto",
+"minutes_from_now": 20,
+"outflow_factor": 1.0,
+"outflow_m3_h": 0.0,
+"rain_mm": 0.0,
+"sheet_cm": 0.0,
+"t": "2025-05-10T12:20:00Z",
+"tide_nr_m": null,
+"volume_m3": 0.0
+},
+{
+"capacity_m3_h": 2156.836,
+"capacity_step_m3_h": 2156.836,
+"inflow_m3_h": 0.0,
+"kind": "previsto",
+"minutes_from_now": 30,
+"outflow_factor": 1.0,
+"outflow_m3_h": 0.0,
+"rain_mm": 0.0,
+"sheet_cm": 0.0,
+"t": "2025-05-10T12:30:00Z",
+"tide_nr_m": null,
+"volume_m3": 0.0
+},
+{
+"capacity_m3_h": 2156.836,
+"capacity_step_m3_h": 2156.836,
+"inflow_m3_h": 0.0,
+"kind": "previsto",
+"minutes_from_now": 40,
+"outflow_factor": 1.0,
+"outflow_m3_h": 0.0,
+"rain_mm": 0.0,
+"sheet_cm": 0.0,
+"t": "2025-05-10T12:40:00Z",
+"tide_nr_m": null,
+"volume_m3": 0.0
+},
+{
+"capacity_m3_h": 2156.836,
+"capacity_step_m3_h": 2156.836,
+"inflow_m3_h": 0.0,
+"kind": "previsto",
+"minutes_from_now": 50,
+"outflow_factor": 1.0,
+"outflow_m3_h": 0.0,
+"rain_mm": 0.0,
+"sheet_cm": 0.0,
+"t": "2025-05-10T12:50:00Z",
+"tide_nr_m": null,
+"volume_m3": 0.0
+},
+{
+"capacity_m3_h": 2156.836,
+"capacity_step_m3_h": 2156.836,
+"inflow_m3_h": 0.0,
+"kind": "previsto",
+"minutes_from_now": 60,
+"outflow_factor": 1.0,
+"outflow_m3_h": 0.0,
+"rain_mm": 0.0,
+"sheet_cm": 0.0,
+"t": "2025-05-10T13:00:00Z",
+"tide_nr_m": null,
+"volume_m3": 0.0
+},
+{
+"capacity_m3_h": 2156.836,
+"capacity_step_m3_h": 2156.836,
+"inflow_m3_h": 0.0,
+"kind": "previsto",
+"minutes_from_now": 70,
+"outflow_factor": 1.0,
+"outflow_m3_h": 0.0,
+"rain_mm": 0.0,
+"sheet_cm": 0.0,
+"t": "2025-05-10T13:10:00Z",
+"tide_nr_m": null,
+"volume_m3": 0.0
+},
+{
+"capacity_m3_h": 2156.836,
+"capacity_step_m3_h": 2156.836,
+"inflow_m3_h": 0.0,
+"kind": "previsto",
+"minutes_from_now": 80,
+"outflow_factor": 1.0,
+"outflow_m3_h": 0.0,
+"rain_mm": 0.0,
+"sheet_cm": 0.0,
+"t": "2025-05-10T13:20:00Z",
+"tide_nr_m": null,
+"volume_m3": 0.0
+},
+{
+"capacity_m3_h": 2156.836,
+"capacity_step_m3_h": 2156.836,
+"inflow_m3_h": 0.0,
+"kind": "previsto",
+"minutes_from_now": 90,
+"outflow_factor": 1.0,
+"outflow_m3_h": 0.0,
+"rain_mm": 0.0,
+"sheet_cm": 0.0,
+"t": "2025-05-10T13:30:00Z",
+"tide_nr_m": null,
+"volume_m3": 0.0
+},
+{
+"capacity_m3_h": 2156.836,
+"capacity_step_m3_h": 2156.836,
+"inflow_m3_h": 0.0,
+"kind": "previsto",
+"minutes_from_now": 100,
+"outflow_factor": 1.0,
+"outflow_m3_h": 0.0,
+"rain_mm": 0.0,
+"sheet_cm": 0.0,
+"t": "2025-05-10T13:40:00Z",
+"tide_nr_m": null,
+"volume_m3": 0.0
+},
+{
+"capacity_m3_h": 2156.836,
+"capacity_step_m3_h": 2156.836,
+"inflow_m3_h": 0.0,
+"kind": "previsto",
+"minutes_from_now": 110,
+"outflow_factor": 1.0,
+"outflow_m3_h": 0.0,
+"rain_mm": 0.0,
+"sheet_cm": 0.0,
+"t": "2025-05-10T13:50:00Z",
+"tide_nr_m": null,
+"volume_m3": 0.0
+},
+{
+"capacity_m3_h": 2156.836,
+"capacity_step_m3_h": 2156.836,
+"inflow_m3_h": 0.0,
+"kind": "previsto",
+"minutes_from_now": 120,
+"outflow_factor": 1.0,
+"outflow_m3_h": 0.0,
+"rain_mm": 0.0,
+"sheet_cm": 0.0,
+"t": "2025-05-10T14:00:00Z",
+"tide_nr_m": null,
+"volume_m3": 0.0
+},
+{
+"capacity_m3_h": 2156.836,
+"capacity_step_m3_h": 2156.836,
+"inflow_m3_h": 0.0,
+"kind": "previsto",
+"minutes_from_now": 130,
+"outflow_factor": 1.0,
+"outflow_m3_h": 0.0,
+"rain_mm": 0.0,
+"sheet_cm": 0.0,
+"t": "2025-05-10T14:10:00Z",
+"tide_nr_m": null,
+"volume_m3": 0.0
+},
+{
+"capacity_m3_h": 2156.836,
+"capacity_step_m3_h": 2156.836,
+"inflow_m3_h": 0.0,
+"kind": "previsto",
+"minutes_from_now": 140,
+"outflow_factor": 1.0,
+"outflow_m3_h": 0.0,
+"rain_mm": 0.0,
+"sheet_cm": 0.0,
+"t": "2025-05-10T14:20:00Z",
+"tide_nr_m": null,
+"volume_m3": 0.0
+},
+{
+"capacity_m3_h": 2156.836,
+"capacity_step_m3_h": 2156.836,
+"inflow_m3_h": 0.0,
+"kind": "previsto",
+"minutes_from_now": 150,
+"outflow_factor": 1.0,
+"outflow_m3_h": 0.0,
+"rain_mm": 0.0,
+"sheet_cm": 0.0,
+"t": "2025-05-10T14:30:00Z",
+"tide_nr_m": null,
+"volume_m3": 0.0
+},
+{
+"capacity_m3_h": 2156.836,
+"capacity_step_m3_h": 2156.836,
+"inflow_m3_h": 0.0,
+"kind": "previsto",
+"minutes_from_now": 160,
+"outflow_factor": 1.0,
+"outflow_m3_h": 0.0,
+"rain_mm": 0.0,
+"sheet_cm": 0.0,
+"t": "2025-05-10T14:40:00Z",
+"tide_nr_m": null,
+"volume_m3": 0.0
+},
+{
+"capacity_m3_h": 2156.836,
+"capacity_step_m3_h": 2156.836,
+"inflow_m3_h": 0.0,
+"kind": "previsto",
+"minutes_from_now": 170,
+"outflow_factor": 1.0,
+"outflow_m3_h": 0.0,
+"rain_mm": 0.0,
+"sheet_cm": 0.0,
+"t": "2025-05-10T14:50:00Z",
+"tide_nr_m": null,
+"volume_m3": 0.0
+},
+{
+"capacity_m3_h": 2156.836,
+"capacity_step_m3_h": 2156.836,
+"inflow_m3_h": 2.064,
+"kind": "previsto",
+"minutes_from_now": 180,
+"outflow_factor": 1.0,
+"outflow_m3_h": 2.064,
+"rain_mm": 0.02,
+"sheet_cm": 0.0,
+"t": "2025-05-10T15:00:00Z",
+"tide_nr_m": null,
+"volume_m3": 0.0
+},
+{
+"capacity_m3_h": 2156.836,
+"capacity_step_m3_h": 2156.836,
+"inflow_m3_h": 0.0,
+"kind": "previsto",
+"minutes_from_now": 190,
+"outflow_factor": 1.0,
+"outflow_m3_h": 0.0,
+"rain_mm": 0.0,
+"sheet_cm": 0.0,
+"t": "2025-05-10T15:10:00Z",
+"tide_nr_m": null,
+"volume_m3": 0.0
+},
+{
+"capacity_m3_h": 2156.836,
+"capacity_step_m3_h": 2156.836,
+"inflow_m3_h": 0.0,
+"kind": "previsto",
+"minutes_from_now": 200,
+"outflow_factor": 1.0,
+"outflow_m3_h": 0.0,
+"rain_mm": 0.0,
+"sheet_cm": 0.0,
+"t": "2025-05-10T15:20:00Z",
+"tide_nr_m": null,
+"volume_m3": 0.0
+},
+{
+"capacity_m3_h": 2156.836,
+"capacity_step_m3_h": 2156.836,
+"inflow_m3_h": 0.0,
+"kind": "previsto",
+"minutes_from_now": 210,
+"outflow_factor": 1.0,
+"outflow_m3_h": 0.0,
+"rain_mm": 0.0,
+"sheet_cm": 0.0,
+"t": "2025-05-10T15:30:00Z",
+"tide_nr_m": null,
+"volume_m3": 0.0
+},
+{
+"capacity_m3_h": 2156.836,
+"capacity_step_m3_h": 2156.836,
+"inflow_m3_h": 0.0,
+"kind": "previsto",
+"minutes_from_now": 220,
+"outflow_factor": 1.0,
+"outflow_m3_h": 0.0,
+"rain_mm": 0.0,
+"sheet_cm": 0.0,
+"t": "2025-05-10T15:40:00Z",
+"tide_nr_m": null,
+"volume_m3": 0.0
+},
+{
+"capacity_m3_h": 2156.836,
+"capacity_step_m3_h": 2156.836,
+"inflow_m3_h": 0.0,
+"kind": "previsto",
+"minutes_from_now": 230,
+"outflow_factor": 1.0,
+"outflow_m3_h": 0.0,
+"rain_mm": 0.0,
+"sheet_cm": 0.0,
+"t": "2025-05-10T15:50:00Z",
+"tide_nr_m": null,
+"volume_m3": 0.0
+},
+{
+"capacity_m3_h": 2156.836,
+"capacity_step_m3_h": 2156.836,
+"inflow_m3_h": 0.0,
+"kind": "previsto",
+"minutes_from_now": 240,
+"outflow_factor": 1.0,
+"outflow_m3_h": 0.0,
+"rain_mm": 0.0,
+"sheet_cm": 0.0,
+"t": "2025-05-10T16:00:00Z",
+"tide_nr_m": null,
+"volume_m3": 0.0
+},
+{
+"capacity_m3_h": 2156.836,
+"capacity_step_m3_h": 2156.836,
+"inflow_m3_h": 0.0,
+"kind": "previsto",
+"minutes_from_now": 250,
+"outflow_factor": 1.0,
+"outflow_m3_h": 0.0,
+"rain_mm": 0.0,
+"sheet_cm": 0.0,
+"t": "2025-05-10T16:10:00Z",
+"tide_nr_m": null,
+"volume_m3": 0.0
+},
+{
+"capacity_m3_h": 2156.836,
+"capacity_step_m3_h": 2156.836,
+"inflow_m3_h": 0.0,
+"kind": "previsto",
+"minutes_from_now": 260,
+"outflow_factor": 1.0,
+"outflow_m3_h": 0.0,
+"rain_mm": 0.0,
+"sheet_cm": 0.0,
+"t": "2025-05-10T16:20:00Z",
+"tide_nr_m": null,
+"volume_m3": 0.0
+},
+{
+"capacity_m3_h": 2156.836,
+"capacity_step_m3_h": 2156.836,
+"inflow_m3_h": 0.0,
+"kind": "previsto",
+"minutes_from_now": 270,
+"outflow_factor": 1.0,
+"outflow_m3_h": 0.0,
+"rain_mm": 0.0,
+"sheet_cm": 0.0,
+"t": "2025-05-10T16:30:00Z",
+"tide_nr_m": null,
+"volume_m3": 0.0
+},
+{
+"capacity_m3_h": 2156.836,
+"capacity_step_m3_h": 2156.836,
+"inflow_m3_h": 0.0,
+"kind": "previsto",
+"minutes_from_now": 280,
+"outflow_factor": 1.0,
+"outflow_m3_h": 0.0,
+"rain_mm": 0.0,
+"sheet_cm": 0.0,
+"t": "2025-05-10T16:40:00Z",
+"tide_nr_m": null,
+"volume_m3": 0.0
+},
+{
+"capacity_m3_h": 2156.836,
+"capacity_step_m3_h": 2156.836,
+"inflow_m3_h": 0.0,
+"kind": "previsto",
+"minutes_from_now": 290,
+"outflow_factor": 1.0,
+"outflow_m3_h": 0.0,
+"rain_mm": 0.0,
+"sheet_cm": 0.0,
+"t": "2025-05-10T16:50:00Z",
+"tide_nr_m": null,
+"volume_m3": 0.0
+},
+{
+"capacity_m3_h": 2156.836,
+"capacity_step_m3_h": 2156.836,
+"inflow_m3_h": 0.0,
+"kind": "previsto",
+"minutes_from_now": 300,
+"outflow_factor": 1.0,
+"outflow_m3_h": 0.0,
+"rain_mm": 0.0,
+"sheet_cm": 0.0,
+"t": "2025-05-10T17:00:00Z",
+"tide_nr_m": null,
+"volume_m3": 0.0
+},
+{
+"capacity_m3_h": 2156.836,
+"capacity_step_m3_h": 2156.836,
+"inflow_m3_h": 0.0,
+"kind": "previsto",
+"minutes_from_now": 310,
+"outflow_factor": 1.0,
+"outflow_m3_h": 0.0,
+"rain_mm": 0.0,
+"sheet_cm": 0.0,
+"t": "2025-05-10T17:10:00Z",
+"tide_nr_m": null,
+"volume_m3": 0.0
+},
+{
+"capacity_m3_h": 2156.836,
+"capacity_step_m3_h": 2156.836,
+"inflow_m3_h": 0.0,
+"kind": "previsto",
+"minutes_from_now": 320,
+"outflow_factor": 1.0,
+"outflow_m3_h": 0.0,
+"rain_mm": 0.0,
+"sheet_cm": 0.0,
+"t": "2025-05-10T17:20:00Z",
+"tide_nr_m": null,
+"volume_m3": 0.0
+},
+{
+"capacity_m3_h": 2156.836,
+"capacity_step_m3_h": 2156.836,
+"inflow_m3_h": 0.0,
+"kind": "previsto",
+"minutes_from_now": 330,
+"outflow_factor": 1.0,
+"outflow_m3_h": 0.0,
+"rain_mm": 0.0,
+"sheet_cm": 0.0,
+"t": "2025-05-10T17:30:00Z",
+"tide_nr_m": null,
+"volume_m3": 0.0
+},
+{
+"capacity_m3_h": 2156.836,
+"capacity_step_m3_h": 2156.836,
+"inflow_m3_h": 0.0,
+"kind": "previsto",
+"minutes_from_now": 340,
+"outflow_factor": 1.0,
+"outflow_m3_h": 0.0,
+"rain_mm": 0.0,
+"sheet_cm": 0.0,
+"t": "2025-05-10T17:40:00Z",
+"tide_nr_m": null,
+"volume_m3": 0.0
+},
+{
+"capacity_m3_h": 2156.836,
+"capacity_step_m3_h": 2156.836,
+"inflow_m3_h": 0.0,
+"kind": "previsto",
+"minutes_from_now": 350,
+"outflow_factor": 1.0,
+"outflow_m3_h": 0.0,
+"rain_mm": 0.0,
+"sheet_cm": 0.0,
+"t": "2025-05-10T17:50:00Z",
+"tide_nr_m": null,
+"volume_m3": 0.0
+},
+{
+"capacity_m3_h": 2156.836,
+"capacity_step_m3_h": 2156.836,
+"inflow_m3_h": 0.0,
+"kind": "previsto",
+"minutes_from_now": 360,
+"outflow_factor": 1.0,
+"outflow_m3_h": 0.0,
+"rain_mm": 0.0,
+"sheet_cm": 0.0,
+"t": "2025-05-10T18:00:00Z",
+"tide_nr_m": null,
+"volume_m3": 0.0
+}
+],
+"factors": {
+"limpeza": {
+"applied_to_level": false,
+"mode": "OFF",
+"reason": "fator desligado na configura\u00e7\u00e3o",
+"reason_detail": null,
+"status": "DESLIGADO",
+"text": "limpeza n\u00e3o considerada (fator desligado)"
+},
+"refluxo": {
+"applied_to_level": false,
+"mode": "OFF",
+"reason": "fator desligado na configura\u00e7\u00e3o",
+"reason_detail": null,
+"status": "DESLIGADO",
+"text": "mar\u00e9 n\u00e3o considerada (fator desligado)"
+},
+"rule": "refluxo: capacidade x clamp((soleira_NR + D - mar\u00e9_NR)/D, 0, 1), soleira_NR = soleira_MDT - vi\u00e9s_MDT + \u0394 (ADR 0009 emenda 3); limpeza: P(l\u00e2mina >= 15 cm) = (1 - p_E)\u00b71[livre] + p_E\u00b71[entupida] (docs/PRE-REGISTRO-ENTUPIMENTO-156.md)"
+},
+"initial_state": {
+"h_now_cm": 0.0,
+"n_fora_da_curva": 0,
+"steps_measured": 36,
+"volume_m3": 0.0
+},
+"profile": {
+"method": "pico de 10 min previsto (rain_v1p) no passo do meio; o resto do acumulado por igual",
+"model": "rain_v1p"
+},
+"sensitivity": {
+"heaviest_parameter": "f",
+"horizon_hours": 6,
+"level_changes": true,
+"levels_seen": [
+"ATENCAO",
+"SEM_ALERTA"
+],
+"max_cm": 0.0,
+"min_cm": 0.0,
+"n_combinations": 162,
+"one_at_a_time": {
+"C": {
+"max_cm": 0.0,
+"min_cm": 0.0,
+"source": "URB Recife (2018) e faixa do documento de par\u00e2metros",
+"values": [
+0.7,
+0.86,
+0.95
+]
+},
+"f": {
+"max_cm": 0.0,
+"min_cm": 0.0,
+"source": "sem fonte (cadastro da galeria n\u00e3o \u00e9 p\u00fablico; faixa de 0 a projeto)",
+"values": [
+0.0,
+0.2,
+0.4,
+0.6,
+0.8,
+1.0
+]
+},
+"te_min": {
+"max_cm": 0.0,
+"min_cm": 0.0,
+"source": "tempo de entrada t\u00edpico de microdrenagem; central 10 min",
+"values": [
+5.0,
+10.0,
+15.0
+]
+},
+"tr_anos": {
+"max_cm": 0.0,
+"min_cm": 0.0,
+"source": "Silva e Ara\u00fajo (2013), Eq. 16; TR \u00e9 escolha de projeto",
+"values": [
+2.0,
+5.0,
+10.0
+]
+}
+},
+"ranges": {
+"C": [
+0.7,
+0.86,
+0.95
+],
+"f": [
+0.0,
+0.2,
+0.4,
+0.6,
+0.8,
+1.0
+],
+"te_min": [
+5.0,
+10.0,
+15.0
+],
+"tr_anos": [
+2.0,
+5.0,
+10.0
+]
+},
+"scenario": "q50",
+"text": "l\u00e2mina m\u00e1xima entre 0,0 e 0,0 cm com f, C e i_T na faixa; o n\u00edvel muda"
+},
+"served_capacity": "q_max",
+"served_horizon_hours": 6,
+"served_scenario": "q50",
+"shap": {
+"available": true,
+"base_mm": 0.9346,
+"horizon_hours": 6,
+"method": "TreeSHAP exato do XGBoost (pred_contribs)",
+"quantile": "q50",
+"raw_prediction_mm": 0.0171,
+"sum_check_mm": 0.0171,
+"top": [
+{
+"contribution_mm": -0.227,
+"feature": "r5_15_mean_60",
+"label": "chuva m\u00e9dia nas esta\u00e7\u00f5es a 5\u201315 km na \u00faltima hora: 0,0 mm",
+"text": "chuva m\u00e9dia nas esta\u00e7\u00f5es a 5\u201315 km na \u00faltima hora: 0,0 mm (\u22120,2 mm na previs\u00e3o)",
+"unit": "mm",
+"value": 0.0
+},
+{
+"contribution_mm": -0.211,
+"feature": "p_180",
+"label": "chuva no ponto (at\u00e9 5 km) nos \u00faltimos 180 min: 0,0 mm",
+"text": "chuva no ponto (at\u00e9 5 km) nos \u00faltimos 180 min: 0,0 mm (\u22120,2 mm na previs\u00e3o)",
+"unit": "mm",
+"value": 0.0
+},
+{
+"contribution_mm": -0.201,
+"feature": "r5_15_frac_wet_60",
+"label": "esta\u00e7\u00f5es a 5\u201315 km com chuva na \u00faltima hora: nenhuma",
+"text": "esta\u00e7\u00f5es a 5\u201315 km com chuva na \u00faltima hora: nenhuma (\u22120,2 mm na previs\u00e3o)",
+"unit": "fra\u00e7\u00e3o",
+"value": 0.0
+}
+]
+},
+"tornado": {
+"bars": [
+{
+"label": "capacidade da galeria",
+"minus20_cm": 190.0,
+"parameter": "capacidade",
+"plus20_cm": 0.0,
+"swing_cm": 190.0,
+"values": [
+0.4793,
+0.7189
+]
+},
+{
+"label": "volume da depress\u00e3o (curva cota-volume)",
+"minus20_cm": 21.2,
+"parameter": "curva",
+"plus20_cm": 10.8,
+"swing_cm": 10.4,
+"values": [
+0.8,
+1.2
+]
+},
+{
+"label": "\u00e1rea contribuinte",
+"minus20_cm": 10.0,
+"parameter": "area",
+"plus20_cm": 20.0,
+"swing_cm": 10.0,
+"values": [
+16000.0,
+24000.0
+]
+},
+{
+"label": "coeficiente de escoamento C",
+"minus20_cm": 10.0,
+"parameter": "C",
+"plus20_cm": 19.1,
+"swing_cm": 9.1,
+"values": [
+0.688,
+1.0
+]
+}
+],
+"central_cm": 15.0,
+"delta_pct": 20,
+"heaviest": "capacidade",
+"rain_1h_mm": 106.92,
+"reaches_threshold": true,
+"text": "com 106,9 mm em 1 h a l\u00e2mina fica em 15,0 cm; o que mais mexe nela \u00e9 a capacidade da galeria (de 0,0 a 190,0 cm com \u00b120%)",
+"tied": []
+}
+},
+"h_now_cm": 0.0,
+"h_now_cm_qmin": 0.0,
+"hcrit_cm": 15.0,
+"horizons": [
+{
+"hours": 1,
+"level": "SEM_ALERTA",
+"peak10_q50_mm": 0.0,
+"peak10_q95_mm": 0.16,
+"rain_q50_mm": 0.0,
+"rain_q95_mm": 0.22,
+"sheet_q50_cm": 0.0,
+"sheet_q50_cm_qmin": 0.0,
+"sheet_q95_cm": 0.0,
+"sheet_q95_cm_qmax": 0.0,
+"valid_from": "2025-05-10T12:00:00Z",
+"valid_until": "2025-05-10T13:00:00Z"
+},
+{
+"hours": 3,
+"level": "SEM_ALERTA",
+"peak10_q50_mm": 0.0,
+"peak10_q95_mm": 0.59,
+"rain_q50_mm": 0.0,
+"rain_q95_mm": 1.33,
+"sheet_q50_cm": 0.0,
+"sheet_q50_cm_qmin": 0.0,
+"sheet_q95_cm": 0.0,
+"sheet_q95_cm_qmax": 0.0,
+"valid_from": "2025-05-10T12:00:00Z",
+"valid_until": "2025-05-10T15:00:00Z"
+},
+{
+"hours": 6,
+"level": "SEM_ALERTA",
+"peak10_q50_mm": 0.02,
+"peak10_q95_mm": 2.62,
+"rain_q50_mm": 0.02,
+"rain_q95_mm": 5.3,
+"sheet_q50_cm": 0.0,
+"sheet_q50_cm_qmin": 0.0,
+"sheet_q95_cm": 0.0,
+"sheet_q95_cm_qmax": 0.0,
+"valid_from": "2025-05-10T12:00:00Z",
+"valid_until": "2025-05-10T18:00:00Z"
+}
+],
+"issued_at": "2025-05-10T12:00:00Z",
+"latest_reading_age_minutes": 0.0,
+"latest_reading_utc": "2025-05-10T12:00:00Z",
+"level": "SEM_ALERTA",
+"missing_inputs": [
+"L_frac_wet_60",
+"L_max_30",
+"L_max_60",
+"L_min_since_onset",
+"N_min_since_onset",
+"O_min_since_onset",
+"S_frac_wet_60",
+"S_max_30",
+"S_max_60",
+"S_min_since_onset",
+"om_1h",
+"om_3h",
+"om_6h",
+"r15_40_frac_wet_60",
+"r15_40_max_60",
+"r15_40_mean_60"
+],
+"model_versions": {
+"bucket": {
+"calibrated": false,
+"training_data": "NONE_PHYSICAL",
+"version": "balde-M1a-10min"
+},
+"flood": "flood_reg_v2",
+"rain": {
+"target": "MEASURED",
+"training_data": "MEASURED",
+"version": "rain_v1"
+}
+},
+"rain_last_60min_measured_mm": 0.0,
+"rain_now_10min_mm": 0.0,
+"reason": null,
+"reason_detail": null,
+"reason_text": null,
+"rule": {
+"ALERTA": "a l\u00e2mina m\u00e1xima do cen\u00e1rio q50 (prov\u00e1vel) chega a 15 cm no horizonte",
+"ATENCAO": "s\u00f3 a l\u00e2mina m\u00e1xima do cen\u00e1rio q95 (pessimista) chega a 15 cm no horizonte",
+"SEM_ALERTA": "nenhum dos dois cen\u00e1rios chega a 15 cm no horizonte (n\u00e3o quer dizer sem risco)",
+"SEM_DADO": "falta entrada para calcular; nunca vira SEM_ALERTA"
+},
+"rule_text": "ALERTA se a l\u00e2mina do cen\u00e1rio q50 chega a 15 cm com a capacidade m\u00e1xima da faixa; ATEN\u00c7\u00c3O se a do cen\u00e1rio q95 chega com a capacidade m\u00ednima; SEM ALERTA caso contr\u00e1rio. Limiar fixado em 20/11; capacidade em faixa pelo pr\u00e9-registro de 23/11.",
+"sheet_max": "m\u00e1ximo entre a l\u00e2mina de agora e a l\u00e2mina prevista a cada 10 min no horizonte",
+"slug": "TESTE",
+"sources": [
+"CEMADEN_PED"
+],
+"stations_valid_near": 1,
+"validated": false,
+"version": "flood_reg_v2",
+"worst_horizon_hours": 6
+}
+}

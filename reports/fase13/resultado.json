@@ -1,0 +1,446 @@
+{
+ "metodo": "Onda 16, Fase 13: o alerta único reconstruído nos 5,17 anos com as regras pré-registradas em\nprojeto-mapi-api/docs/PRE-REGISTRO-FISICA-CANAIS.md (A captação, B carga, C assoreamento, D canal) e o critério de adoção:\numa regra entra em NIVEL num ponto se, com as regras do ponto juntas, os dias com ALERTA por ano não passam dos dias por ano\ncom chuva FORTE no ponto (soma móvel de 60 min >= 25,15 mm). Se não passar, sai a regra que mais aumenta os dias com ALERTA\nsozinha, e repete. Nada aqui é comparado com dia de alagamento.\n\nMesma máquina de reconstrucao.py (estado = 24 h medidas antes de t, começando vazio; janela com lacuna = sem cálculo; chuva\nprevista do rain_v1 com o pico do rain_v1p no passo do meio; ALERTA com Q_max no q50, ATENÇÃO com Q_min no q95), vetorizada\nsobre as linhas, com o canal (canal.py) e a captação (bucket10.Captacao) passo a passo. Uso: python -m mapi_ai.flood.criterio_fase13",
+ "pre_registro": "projeto-mapi-api/docs/PRE-REGISTRO-FISICA-CANAIS.md",
+ "constantes": {
+  "forte_60min_mm": 25.15,
+  "f_E": 0.6,
+  "prob_on": 0.5,
+  "rua_mdt_m": {
+   "AV_RECIFE_IBURA": 1.31,
+   "CIN_UFPE": 7.679,
+   "AGAMENON_DERBY": 2.43,
+   "JABOATAO_CENTRO": 41.61,
+   "MASCARENHAS_IMBIRIBEIRA": 2.18
+  },
+  "saida": {
+   "AV_RECIFE_IBURA": [
+    -0.72,
+    0.6,
+    "INFO"
+   ],
+   "AGAMENON_DERBY": [
+    -1.03,
+    0.4,
+    "NIVEL"
+   ],
+   "MASCARENHAS_IMBIRIBEIRA": [
+    0.638,
+    0.6,
+    "NIVEL"
+   ]
+  },
+  "p_E": {
+   "AV_RECIFE_IBURA": 0.4407,
+   "MASCARENHAS_IMBIRIBEIRA": 0.5955,
+   "AGAMENON_DERBY": 0.387
+  }
+ },
+ "pontos": {
+  "AV_RECIFE_IBURA": {
+   "status_terreno": "OK",
+   "anos_calculados": 4.7,
+   "dias_FORTE_ano": 12.73,
+   "regras_aplicaveis": [
+    "A",
+    "B",
+    "C",
+    "D"
+   ],
+   "rodadas": {
+    "hoje": {
+     "regras": "hoje",
+     "dias_ALERTA_ano": 0.0,
+     "dias_ALERTA_ou_ATENCAO_ano": 0.0,
+     "horas_ALERTA": 0.0,
+     "horas_ATENCAO": 0.0,
+     "episodios_ALERTA_ponto_mes": 0.0,
+     "episodios_ALERTA_ou_ATENCAO_ponto_mes": 0.0,
+     "fracao_do_tempo_ligado_pct": 0.0
+    },
+    "A": {
+     "regras": "A",
+     "dias_ALERTA_ano": 0.0,
+     "dias_ALERTA_ou_ATENCAO_ano": 193.91,
+     "horas_ALERTA": 0.0,
+     "horas_ATENCAO": 5491.7,
+     "episodios_ALERTA_ponto_mes": 0.0,
+     "episodios_ALERTA_ou_ATENCAO_ponto_mes": 46.56,
+     "fracao_do_tempo_ligado_pct": 13.33
+    },
+    "B": {
+     "regras": "B",
+     "dias_ALERTA_ano": 21.5,
+     "dias_ALERTA_ou_ATENCAO_ano": 116.0,
+     "horas_ALERTA": 124.7,
+     "horas_ATENCAO": 1606.3,
+     "episodios_ALERTA_ponto_mes": 2.8,
+     "episodios_ALERTA_ou_ATENCAO_ponto_mes": 17.45,
+     "fracao_do_tempo_ligado_pct": 4.2
+    },
+    "C": {
+     "regras": "C",
+     "dias_ALERTA_ano": 0.0,
+     "dias_ALERTA_ou_ATENCAO_ano": 0.0,
+     "horas_ALERTA": 0.0,
+     "horas_ATENCAO": 0.0,
+     "episodios_ALERTA_ponto_mes": 0.0,
+     "episodios_ALERTA_ou_ATENCAO_ponto_mes": 0.0,
+     "fracao_do_tempo_ligado_pct": 0.0
+    },
+    "D": {
+     "regras": "D",
+     "dias_ALERTA_ano": 23.41,
+     "dias_ALERTA_ou_ATENCAO_ano": 154.1,
+     "horas_ALERTA": 201.5,
+     "horas_ATENCAO": 3460.3,
+     "episodios_ALERTA_ponto_mes": 2.15,
+     "episodios_ALERTA_ou_ATENCAO_ponto_mes": 34.39,
+     "fracao_do_tempo_ligado_pct": 8.89
+    },
+    "ABCD": {
+     "regras": "ABCD",
+     "dias_ALERTA_ano": 38.95,
+     "dias_ALERTA_ou_ATENCAO_ano": 362.7,
+     "horas_ALERTA": 331.5,
+     "horas_ATENCAO": 23950.8,
+     "episodios_ALERTA_ponto_mes": 4.2,
+     "episodios_ALERTA_ou_ATENCAO_ponto_mes": 58.52,
+     "fracao_do_tempo_ligado_pct": 58.96
+    },
+    "ABC": {
+     "regras": "ABC",
+     "dias_ALERTA_ano": 112.6,
+     "dias_ALERTA_ou_ATENCAO_ano": 364.19,
+     "horas_ALERTA": 1625.7,
+     "horas_ATENCAO": 16885.3,
+     "episodios_ALERTA_ponto_mes": 17.95,
+     "episodios_ALERTA_ou_ATENCAO_ponto_mes": 74.96,
+     "fracao_do_tempo_ligado_pct": 44.95
+    },
+    "AC": {
+     "regras": "AC",
+     "dias_ALERTA_ano": 0.0,
+     "dias_ALERTA_ou_ATENCAO_ano": 193.91,
+     "horas_ALERTA": 0.0,
+     "horas_ATENCAO": 5491.7,
+     "episodios_ALERTA_ponto_mes": 0.0,
+     "episodios_ALERTA_ou_ATENCAO_ponto_mes": 46.56,
+     "fracao_do_tempo_ligado_pct": 13.33
+    }
+   },
+   "caminho_do_criterio": [
+    {
+     "regras": "ABCD",
+     "dias_ALERTA_ano": 38.95,
+     "passa": false,
+     "fixas": [
+      "A",
+      "C"
+     ]
+    },
+    {
+     "regras": "ABC",
+     "dias_ALERTA_ano": 112.6,
+     "passa": false,
+     "fixas": [
+      "A",
+      "C"
+     ]
+    },
+    {
+     "regras": "AC",
+     "dias_ALERTA_ano": 0.0,
+     "passa": true,
+     "fixas": [
+      "A",
+      "C"
+     ]
+    }
+   ],
+   "adotadas": [
+    "A",
+    "C"
+   ],
+   "fixas_emenda4": [
+    "A",
+    "C"
+   ],
+   "ficam_INFO": [
+    "B",
+    "D"
+   ]
+  },
+  "CIN_UFPE": {
+   "status_terreno": "OK",
+   "anos_calculados": 4.86,
+   "dias_FORTE_ano": 16.92,
+   "regras_aplicaveis": [
+    "A",
+    "C"
+   ],
+   "rodadas": {
+    "hoje": {
+     "regras": "hoje",
+     "dias_ALERTA_ano": 0.0,
+     "dias_ALERTA_ou_ATENCAO_ano": 0.82,
+     "horas_ALERTA": 0.0,
+     "horas_ATENCAO": 8.0,
+     "episodios_ALERTA_ponto_mes": 0.0,
+     "episodios_ALERTA_ou_ATENCAO_ponto_mes": 0.14,
+     "fracao_do_tempo_ligado_pct": 0.02
+    },
+    "A": {
+     "regras": "A",
+     "dias_ALERTA_ano": 0.0,
+     "dias_ALERTA_ou_ATENCAO_ano": 0.82,
+     "horas_ALERTA": 0.0,
+     "horas_ATENCAO": 8.0,
+     "episodios_ALERTA_ponto_mes": 0.0,
+     "episodios_ALERTA_ou_ATENCAO_ponto_mes": 0.14,
+     "fracao_do_tempo_ligado_pct": 0.02
+    },
+    "C": {
+     "regras": "C",
+     "dias_ALERTA_ano": 0.0,
+     "dias_ALERTA_ou_ATENCAO_ano": 43.44,
+     "horas_ALERTA": 0.0,
+     "horas_ATENCAO": 350.2,
+     "episodios_ALERTA_ponto_mes": 0.0,
+     "episodios_ALERTA_ou_ATENCAO_ponto_mes": 6.97,
+     "fracao_do_tempo_ligado_pct": 0.82
+    },
+    "AC": {
+     "regras": "AC",
+     "dias_ALERTA_ano": 0.0,
+     "dias_ALERTA_ou_ATENCAO_ano": 43.65,
+     "horas_ALERTA": 0.0,
+     "horas_ATENCAO": 353.3,
+     "episodios_ALERTA_ponto_mes": 0.0,
+     "episodios_ALERTA_ou_ATENCAO_ponto_mes": 7.0,
+     "fracao_do_tempo_ligado_pct": 0.83
+    }
+   },
+   "caminho_do_criterio": [
+    {
+     "regras": "AC",
+     "dias_ALERTA_ano": 0.0,
+     "passa": true
+    }
+   ],
+   "adotadas": [
+    "A",
+    "C"
+   ],
+   "fixas_emenda4": [],
+   "ficam_INFO": []
+  },
+  "AGAMENON_DERBY": {
+   "status_terreno": "EM_REVISAO",
+   "anos_calculados": 5.06,
+   "dias_FORTE_ano": 17.08,
+   "regras_aplicaveis": [
+    "A",
+    "B",
+    "C",
+    "D"
+   ],
+   "rodadas": {
+    "hoje": {
+     "regras": "hoje",
+     "dias_ALERTA_ano": 0.0,
+     "dias_ALERTA_ou_ATENCAO_ano": 0.0,
+     "horas_ALERTA": 0.0,
+     "horas_ATENCAO": 0.0,
+     "episodios_ALERTA_ponto_mes": 0.0,
+     "episodios_ALERTA_ou_ATENCAO_ponto_mes": 0.0,
+     "fracao_do_tempo_ligado_pct": 0.0
+    },
+    "A": {
+     "regras": "A",
+     "dias_ALERTA_ano": 0.0,
+     "dias_ALERTA_ou_ATENCAO_ano": 0.0,
+     "horas_ALERTA": 0.0,
+     "horas_ATENCAO": 0.0,
+     "episodios_ALERTA_ponto_mes": 0.0,
+     "episodios_ALERTA_ou_ATENCAO_ponto_mes": 0.0,
+     "fracao_do_tempo_ligado_pct": 0.0
+    },
+    "B": {
+     "regras": "B",
+     "dias_ALERTA_ano": 0.0,
+     "dias_ALERTA_ou_ATENCAO_ano": 0.0,
+     "horas_ALERTA": 0.0,
+     "horas_ATENCAO": 0.0,
+     "episodios_ALERTA_ponto_mes": 0.0,
+     "episodios_ALERTA_ou_ATENCAO_ponto_mes": 0.0,
+     "fracao_do_tempo_ligado_pct": 0.0
+    },
+    "C": {
+     "regras": "C",
+     "dias_ALERTA_ano": 0.0,
+     "dias_ALERTA_ou_ATENCAO_ano": 0.0,
+     "horas_ALERTA": 0.0,
+     "horas_ATENCAO": 0.0,
+     "episodios_ALERTA_ponto_mes": 0.0,
+     "episodios_ALERTA_ou_ATENCAO_ponto_mes": 0.0,
+     "fracao_do_tempo_ligado_pct": 0.0
+    },
+    "D": {
+     "regras": "D",
+     "dias_ALERTA_ano": 9.68,
+     "dias_ALERTA_ou_ATENCAO_ano": 21.53,
+     "horas_ALERTA": 235.8,
+     "horas_ATENCAO": 152.5,
+     "episodios_ALERTA_ponto_mes": 0.87,
+     "episodios_ALERTA_ou_ATENCAO_ponto_mes": 2.81,
+     "fracao_do_tempo_ligado_pct": 0.87
+    },
+    "ABCD": {
+     "regras": "ABCD",
+     "dias_ALERTA_ano": 9.68,
+     "dias_ALERTA_ou_ATENCAO_ano": 21.53,
+     "horas_ALERTA": 235.8,
+     "horas_ATENCAO": 152.5,
+     "episodios_ALERTA_ponto_mes": 0.87,
+     "episodios_ALERTA_ou_ATENCAO_ponto_mes": 2.81,
+     "fracao_do_tempo_ligado_pct": 0.87
+    }
+   },
+   "caminho_do_criterio": [
+    {
+     "regras": "ABCD",
+     "dias_ALERTA_ano": 9.68,
+     "passa": true
+    }
+   ],
+   "adotadas": [
+    "A",
+    "B",
+    "C",
+    "D"
+   ],
+   "fixas_emenda4": [],
+   "ficam_INFO": []
+  },
+  "JABOATAO_CENTRO": {
+   "status_terreno": "OK",
+   "anos_calculados": 4.95,
+   "dias_FORTE_ano": 11.84,
+   "regras_aplicaveis": [
+    "C"
+   ],
+   "rodadas": {
+    "hoje": {
+     "regras": "hoje",
+     "dias_ALERTA_ano": 0.0,
+     "dias_ALERTA_ou_ATENCAO_ano": 0.0,
+     "horas_ALERTA": 0.0,
+     "horas_ATENCAO": 0.0,
+     "episodios_ALERTA_ponto_mes": 0.0,
+     "episodios_ALERTA_ou_ATENCAO_ponto_mes": 0.0,
+     "fracao_do_tempo_ligado_pct": 0.0
+    },
+    "C": {
+     "regras": "C",
+     "dias_ALERTA_ano": 0.0,
+     "dias_ALERTA_ou_ATENCAO_ano": 0.2,
+     "horas_ALERTA": 0.0,
+     "horas_ATENCAO": 0.5,
+     "episodios_ALERTA_ponto_mes": 0.0,
+     "episodios_ALERTA_ou_ATENCAO_ponto_mes": 0.02,
+     "fracao_do_tempo_ligado_pct": 0.0
+    }
+   },
+   "caminho_do_criterio": [
+    {
+     "regras": "C",
+     "dias_ALERTA_ano": 0.0,
+     "passa": true
+    }
+   ],
+   "adotadas": [
+    "C"
+   ],
+   "fixas_emenda4": [],
+   "ficam_INFO": []
+  },
+  "MASCARENHAS_IMBIRIBEIRA": {
+   "status_terreno": "OK",
+   "anos_calculados": 4.79,
+   "dias_FORTE_ano": 11.25,
+   "regras_aplicaveis": [
+    "B",
+    "C"
+   ],
+   "rodadas": {
+    "hoje": {
+     "regras": "hoje",
+     "dias_ALERTA_ano": 77.63,
+     "dias_ALERTA_ou_ATENCAO_ano": 305.11,
+     "horas_ALERTA": 864.5,
+     "horas_ATENCAO": 10478.5,
+     "episodios_ALERTA_ponto_mes": 10.5,
+     "episodios_ALERTA_ou_ATENCAO_ponto_mes": 64.71,
+     "fracao_do_tempo_ligado_pct": 27.0
+    },
+    "B": {
+     "regras": "B",
+     "dias_ALERTA_ano": 21.7,
+     "dias_ALERTA_ou_ATENCAO_ano": 217.66,
+     "horas_ALERTA": 108.0,
+     "horas_ATENCAO": 7211.0,
+     "episodios_ALERTA_ponto_mes": 2.23,
+     "episodios_ALERTA_ou_ATENCAO_ponto_mes": 52.33,
+     "fracao_do_tempo_ligado_pct": 17.42
+    },
+    "C": {
+     "regras": "C",
+     "dias_ALERTA_ano": 89.11,
+     "dias_ALERTA_ou_ATENCAO_ano": 305.11,
+     "horas_ALERTA": 1187.0,
+     "horas_ATENCAO": 10156.0,
+     "episodios_ALERTA_ponto_mes": 11.86,
+     "episodios_ALERTA_ou_ATENCAO_ponto_mes": 64.71,
+     "fracao_do_tempo_ligado_pct": 27.0
+    },
+    "BC": {
+     "regras": "BC",
+     "dias_ALERTA_ano": 40.28,
+     "dias_ALERTA_ou_ATENCAO_ano": 217.66,
+     "horas_ALERTA": 323.8,
+     "horas_ATENCAO": 6995.2,
+     "episodios_ALERTA_ponto_mes": 4.17,
+     "episodios_ALERTA_ou_ATENCAO_ponto_mes": 52.33,
+     "fracao_do_tempo_ligado_pct": 17.42
+    }
+   },
+   "caminho_do_criterio": [
+    {
+     "regras": "BC",
+     "dias_ALERTA_ano": 40.28,
+     "passa": false,
+     "fixas": [
+      "B"
+     ]
+    },
+    {
+     "regras": "B",
+     "dias_ALERTA_ano": 21.7,
+     "passa": false,
+     "fixas": [
+      "B"
+     ]
+    }
+   ],
+   "adotadas": [
+    "B"
+   ],
+   "fixas_emenda4": [
+    "B"
+   ],
+   "ficam_INFO": [
+    "C"
+   ]
+  }
+ }
+}

@@ -20,6 +20,7 @@ import numpy as np
 import pandas as pd
 
 from mapi_ai import bucket10 as B10
+from mapi_ai import canal as K
 from mapi_ai import entupimento as ENT
 from mapi_ai.flood import config as C
 
@@ -35,9 +36,20 @@ class Refluxo:
     delta_m: float | None = None           # NR <-> SGB (ADR 0009 emenda 1: 0,821 m)
     mdt_bias_m: float = 0.0                # MDT - RN no cenário central
     mdt_bias_scenario_m: float | None = C.MDT_BIAS_SCENARIO_M
+    regra: str = "LINEAR"                  # LINEAR (ADR 0009 emenda 3) ou CARGA (Fase 13, regra B)
+    street_mdt_m: float | None = None      # cota da rua no MDT (point_terrain.street_elevation_m); a regra CARGA precisa
 
     def sill_nr(self, bias: float) -> float:
         return float(self.sill_mdt_m) - float(bias) + float(self.delta_m)
+
+    def fora_mdt(self, tide_nr: np.ndarray, bias: float) -> np.ndarray:
+        """Maré do porto no referencial do MDT: maré_NR - Δ + viés (mesma conversão de sill_nr, ao contrário)."""
+        return np.asarray(tide_nr, dtype=float) - float(self.delta_m) + float(bias)
+
+    def fator(self, tide_nr: np.ndarray, bias: float) -> np.ndarray:
+        if self.regra == "CARGA":
+            return B10.fator_carga(self.fora_mdt(tide_nr, bias), float(self.sill_mdt_m), float(self.street_mdt_m))
+        return B10.fator_refluxo(tide_nr, self.sill_nr(bias), self.diameter_m)
 
 
 @dataclass(frozen=True)
@@ -57,6 +69,8 @@ def prepare_refluxo(r: Refluxo | None, n_obs: int) -> dict:
         return {"status": "DESLIGADO", "mode": "OFF" if r is None else r.mode, "reason": "fator desligado na configuração"}
     if r.sill_mdt_m is None or r.diameter_m is None or r.delta_m is None:
         return {"status": "NAO_SE_APLICA", "mode": r.mode, "reason": "ponto sem saída de galeria cadastrada (soleira e diâmetro)"}
+    if r.regra == "CARGA" and (r.street_mdt_m is None or r.street_mdt_m <= r.sill_mdt_m):
+        return {"status": "NAO_SE_APLICA", "mode": r.mode, "reason": "sem cota da rua acima da soleira (regra de carga)"}
     need = n_obs + C.HORIZON_STEPS
     tide = r.tide_nr_m
     if tide is None or len(tide) != need or any(v is None or not np.isfinite(v) for v in tide):
@@ -64,10 +78,10 @@ def prepare_refluxo(r: Refluxo | None, n_obs: int) -> dict:
         return {"status": "SEM_DADO", "mode": r.mode, "reason": "MARE_AUSENTE",
                 "reason_detail": f"maré prevista ausente em {faltam} de {need} passos"}
     m = np.asarray(tide, dtype=float)
-    f = B10.fator_refluxo(m, r.sill_nr(r.mdt_bias_m), r.diameter_m)
-    out = {"status": "OK", "mode": r.mode, "tide": m, "f_obs": f[:n_obs], "f_fut": f[n_obs:]}
+    f = r.fator(m, r.mdt_bias_m)
+    out = {"status": "OK", "mode": r.mode, "tide": m, "f_obs": f[:n_obs], "f_fut": f[n_obs:], "regra": r.regra}
     if r.mdt_bias_scenario_m is not None:
-        fb = B10.fator_refluxo(m, r.sill_nr(r.mdt_bias_scenario_m), r.diameter_m)
+        fb = r.fator(m, r.mdt_bias_scenario_m)
         out.update({"f_obs_bias": fb[:n_obs], "f_fut_bias": fb[n_obs:]})
     return out
 
@@ -82,22 +96,64 @@ def prepare_limpeza(lz: Limpeza | None) -> dict:
     return {"status": "OK", "mode": lz.mode, "p_e": float(pe), "f_e": float(lz.f_clogged), "prob_on": float(lz.prob_on)}
 
 
+@dataclass(frozen=True)
+class CanalRun:
+    """Canal ao lado do ponto (Fase 13, regra D) num cenário de capacidade ("central" com Q_max, "pessimista" com Q_min).
+    mare_mdt: maré do porto no MDT, um valor por passo da série medida e dos 36 da projeção. A saída da galeria do ponto
+    passa a ter o nível do canal como "lá fora" (regra B), quando há soleira e cota da rua."""
+    canal: K.Canal
+    cenario: str
+    mare_mdt: np.ndarray
+    n_obs: int
+    sill_mdt: float | None = None
+    street_mdt: float | None = None
+
+    def fator(self, z: np.ndarray):
+        if self.sill_mdt is None or self.street_mdt is None or self.street_mdt <= self.sill_mdt:
+            return None
+        return B10.fator_carga(z, self.sill_mdt, self.street_mdt)
+
+    def obs(self, P: np.ndarray) -> dict:
+        return K.simular_canal(P, self.mare_mdt[:self.n_obs], self.canal, self.cenario)
+
+    def fut(self, P: np.ndarray, V0: float) -> dict:
+        n = len(P)
+        return K.simular_canal(P, self.mare_mdt[self.n_obs:self.n_obs + n], self.canal, self.cenario, V0=V0)
+
+
 def run_point(observed: np.ndarray, scen: dict, terr: B10.Terreno, p: B10.Params10, f_obs=None, f_fut=None,
-              f_state: float = 1.0, perfil=None) -> dict:
+              f_state: float = 1.0, perfil=None, canal: CanalRun | None = None, canal_aplica: bool = False) -> dict:
     """Balde na série medida e nos cenários de cada horizonte. sheets[s][h] = lâmina máxima (cm), incluindo a de agora.
-    perfil: mapi_ai.flood.capacidade.Perfil (série da chuva prevista); None = acumulado por igual."""
-    obs = B10.simular_passos(observed, terr, p, f=f_state, f_passo=f_obs)
+    perfil: mapi_ai.flood.capacidade.Perfil (série da chuva prevista); None = acumulado por igual.
+    canal: com canal_aplica, a saída da galeria usa o nível do canal e a lâmina é o máximo entre a do ponto e o transbordo
+    do canal; sem canal_aplica, o canal só é calculado (canal_overflow) e o ponto fica como antes."""
+    c_obs = canal.obs(observed) if canal is not None else None
+    fc = canal.fator(c_obs["z_m"]) if c_obs is not None and canal_aplica else None
+    obs = B10.simular_passos(observed, terr, p, f=f_state, f_passo=fc if fc is not None else f_obs)
     V_end = float(obs["V_m3"][-1])
     h_now = float(obs["h_mm"][-1]) / 10.0
+    ov_now = float(c_obs["transbordo_cm"][-1]) if c_obs is not None else 0.0
+    if canal_aplica:
+        h_now = max(h_now, ov_now)
     sheets = {s: {} for s in C.SCENARIOS}
+    overflow = {s: {} for s in C.SCENARIOS} if canal is not None else None
     for s in C.SCENARIOS:
         for h in C.HORIZONS:
             n = int(h * 60 / C.DT_MIN)
             P = perfil.serie(scen[s][h], h, s) if perfil is not None else np.full(n, float(scen[s][h]) / n)
             fut = None if f_fut is None else np.asarray(f_fut[:n], dtype=float)
+            ov = 0.0
+            if canal is not None:
+                c_fut = canal.fut(P, float(c_obs["V_m3"][-1]))
+                ov = max(ov_now, float(c_fut["transbordo_cm"].max()))
+                overflow[s][h] = ov
+                if canal_aplica:
+                    fcf = canal.fator(c_fut["z_m"])
+                    fut = fcf if fcf is not None else fut
             sim = B10.simular_passos(P, terr, p, V0=V_end, f=f_state, f_passo=fut)
-            sheets[s][h] = max(h_now, float(sim["h_mm"].max()) / 10.0)
-    return {"obs": obs, "V_end": V_end, "h_now_cm": h_now, "sheets": sheets}
+            sheets[s][h] = max(h_now, float(sim["h_mm"].max()) / 10.0, ov if canal_aplica else 0.0)
+    return {"obs": obs, "V_end": V_end, "h_now_cm": h_now, "sheets": sheets, "canal_overflow": overflow,
+            "canal_obs": c_obs}
 
 
 def level_free(q50_cm: float, q95_cm: float) -> str:
@@ -114,12 +170,14 @@ def level_mixture(prob: dict, h: int, prob_on: float) -> str:
     return "ALERTA" if prob["q50"][h] >= prob_on else "ATENCAO" if prob["q95"][h] >= prob_on else "SEM_ALERTA"
 
 
-def evaluate(observed, scen, terr, p, f_obs, f_fut, limp: dict, perfil=None) -> dict:
+def evaluate(observed, scen, terr, p, f_obs, f_fut, limp: dict, perfil=None, canal: CanalRun | None = None,
+             canal_aplica: bool = False) -> dict:
     """Lâminas com a galeria livre, e (limpeza OK) entupida, probabilidade da mistura e o nível de cada horizonte."""
-    free = run_point(observed, scen, terr, p, f_obs, f_fut, perfil=perfil)
+    free = run_point(observed, scen, terr, p, f_obs, f_fut, perfil=perfil, canal=canal, canal_aplica=canal_aplica)
     out = {"free": free, "clog": None, "prob": None}
     if limp["status"] == "OK":
-        out["clog"] = run_point(observed, scen, terr, p, f_obs, f_fut, f_state=limp["f_e"], perfil=perfil)
+        out["clog"] = run_point(observed, scen, terr, p, f_obs, f_fut, f_state=limp["f_e"], perfil=perfil, canal=canal,
+                                canal_aplica=canal_aplica)
         out["prob"] = mixture(free, out["clog"], limp["p_e"])
     use_mix = limp["status"] == "OK" and limp["mode"] == "NIVEL"
     out["levels"] = {h: (level_mixture(out["prob"], h, limp["prob_on"]) if use_mix

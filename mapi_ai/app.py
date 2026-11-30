@@ -260,6 +260,11 @@ class FloodForecastInput(BaseModel):
     mean_clogged_days: Optional[float] = Field(default=None, ge=0, le=3650)
     f_clogged: float = Field(default=0.0, ge=0.0, le=1.0)
     clog_prob_on: float = Field(default=0.5, gt=0.0, le=1.0)
+    # Fase 13 (projeto-mapi-api/docs/PRE-REGISTRO-FISICA-CANAIS.md). Com os padrões, a resposta é a de antes.
+    area_regra: Literal["VIA_CITADA", "QUALQUER_VIA_CAPTACAO"] = "VIA_CITADA"
+    refluxo_regra: Literal["LINEAR", "CARGA"] = "LINEAR"
+    canal_mode: Literal["OFF", "INFO", "NIVEL"] = "OFF"
+    street_mdt_m: Optional[float] = Field(None, ge=-5, le=100, description="cota da rua no MDT (regra de carga e canal)")
 
     @field_validator("rain_10min_mm")
     @classmethod
@@ -280,7 +285,8 @@ def flood_forecast(data: FloodForecastInput):
     from mapi_ai.flood import fatores as FT
     refluxo = FT.Refluxo(mode=data.refluxo_mode, tide_nr_m=data.tide_nr_m, sill_mdt_m=data.outlet_sill_mdt_m,
                          diameter_m=data.outlet_diameter_m, delta_m=data.delta_m, mdt_bias_m=data.mdt_bias_m,
-                         mdt_bias_scenario_m=data.mdt_bias_scenario_m)
+                         mdt_bias_scenario_m=data.mdt_bias_scenario_m, regra=data.refluxo_regra,
+                         street_mdt_m=data.street_mdt_m)
     limpeza = FT.Limpeza(mode=data.limpeza_mode, days_since_cleaning=data.days_since_cleaning,
                          lambda_re_per_day=data.lambda_re_per_day, regime=data.clog_regime,
                          mean_clogged_days=data.mean_clogged_days, f_clogged=data.f_clogged, prob_on=data.clog_prob_on)
@@ -293,7 +299,8 @@ def flood_forecast(data: FloodForecastInput):
         open_meteo=[{"hour_end_utc": o.hour_end_utc, "mm": o.mm} for o in data.open_meteo] if data.open_meteo else None,
         issued_at=data.issued_at.isoformat() if data.issued_at else None, rain_model=rain_model,
         now=data.now.isoformat() if data.now else None,
-        tr_anos=data.tr_anos, te_min=data.te_min, slug=data.point.slug if data.point else None)
+        tr_anos=data.tr_anos, te_min=data.te_min, slug=data.point.slug if data.point else None,
+        area_regra=data.area_regra, canal_mode=data.canal_mode)
 
 
 @app.get("/health")
