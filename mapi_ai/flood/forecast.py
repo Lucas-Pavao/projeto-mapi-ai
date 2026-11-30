@@ -164,7 +164,8 @@ def forecast_point(*, latitude: float, longitude: float, readings: list, rain_10
         "shap": X.local_shap(model, x, wh, scenario),
         "counterfactual": cf,
         "tornado": X.tornado_pm20(observed, terrain, p_max, scen["q50"][1] + (cf["extra_mm"] if cf.get("extra_mm") is not None
-                                                                              else C.CF_MAX_MM), f_obs, f_fut, perfil),
+                                                                              else C.CF_MAX_MM), f_obs, f_fut, perfil,
+                                  alcanca_limiar=cf.get("extra_mm") is not None),
         "sensitivity": X.sensitivity(observed, terrain, scen, wh, scenario, level, f_obs=f_obs, f_fut=f_fut, perfil=perfil,
                                      q_range=None if faixa is None else (cap["q_min_m3s"], cap["q_max_m3s"])),
         "decomposition": decomposition,

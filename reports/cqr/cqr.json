@@ -1,0 +1,588 @@
+{
+  "metodo": "CQR de um lado (Romano, Patterson e Candès, 2019): limite = max(0, q + Q), Q = ceil((n+1)(1-a))-ésimo menor de y - q na calibração",
+  "calibracao": "validação do rain_v1",
+  "teste": "teste do rain_v1",
+  "pre_registro": "projeto-mapi-api/docs/PRE-REGISTRO-CQR-RAIN-V1.md",
+  "attribution": "DADOS DA REDE OBSERVACIONAL DO CEMADEN/MCTIC",
+  "horizons": {
+    "1h": {
+      "modelo": "gb_rede",
+      "q95": {
+        "alvo": 0.95,
+        "Q_mm": -0.0,
+        "n_calibracao": 282284,
+        "recortes": {
+          "todas": {
+            "original": {
+              "n": 329010,
+              "dias": 458,
+              "cobertura": 0.9637,
+              "ic95": [
+                0.9611,
+                0.9663
+              ],
+              "largura_mm": 1.505
+            },
+            "ajustado": {
+              "n": 329010,
+              "dias": 458,
+              "cobertura": 0.9637,
+              "ic95": [
+                0.9609,
+                0.9663
+              ],
+              "largura_mm": 1.505
+            }
+          },
+          "ja_chove_forte": {
+            "original": {
+              "n": 163,
+              "dias": 15,
+              "cobertura": 0.9202,
+              "ic95": [
+                0.825,
+                0.9675
+              ],
+              "largura_mm": 29.35
+            },
+            "ajustado": {
+              "n": 163,
+              "dias": 15,
+              "cobertura": 0.9202,
+              "ic95": [
+                0.8333,
+                0.967
+              ],
+              "largura_mm": 29.35
+            }
+          },
+          "ja_chove": {
+            "original": {
+              "n": 5474,
+              "dias": 168,
+              "cobertura": 0.9357,
+              "ic95": [
+                0.9189,
+                0.9513
+              ],
+              "largura_mm": 14.368
+            },
+            "ajustado": {
+              "n": 5474,
+              "dias": 168,
+              "cobertura": 0.9357,
+              "ic95": [
+                0.9201,
+                0.9519
+              ],
+              "largura_mm": 14.368
+            }
+          },
+          "diagnostico_choveu_forte_depois": {
+            "original": {
+              "n": 163,
+              "dias": 14,
+              "cobertura": 0.1902,
+              "ic95": [
+                0.0476,
+                0.2917
+              ],
+              "largura_mm": 23.507
+            },
+            "ajustado": {
+              "n": 163,
+              "dias": 14,
+              "cobertura": 0.1902,
+              "ic95": [
+                0.0465,
+                0.2875
+              ],
+              "largura_mm": 23.507
+            }
+          }
+        }
+      },
+      "q80": {
+        "alvo": 0.8,
+        "Q_mm": -0.0,
+        "n_calibracao": 282284,
+        "recortes": {
+          "todas": {
+            "original": {
+              "n": 329010,
+              "dias": 458,
+              "cobertura": 0.8967,
+              "ic95": [
+                0.8887,
+                0.9045
+              ],
+              "largura_mm": 0.493
+            },
+            "ajustado": {
+              "n": 329010,
+              "dias": 458,
+              "cobertura": 0.8967,
+              "ic95": [
+                0.8885,
+                0.9046
+              ],
+              "largura_mm": 0.493
+            }
+          },
+          "ja_chove_forte": {
+            "original": {
+              "n": 163,
+              "dias": 15,
+              "cobertura": 0.7362,
+              "ic95": [
+                0.5978,
+                0.8259
+              ],
+              "largura_mm": 18.806
+            },
+            "ajustado": {
+              "n": 163,
+              "dias": 15,
+              "cobertura": 0.7362,
+              "ic95": [
+                0.5959,
+                0.8254
+              ],
+              "largura_mm": 18.806
+            }
+          },
+          "ja_chove": {
+            "original": {
+              "n": 5474,
+              "dias": 168,
+              "cobertura": 0.7943,
+              "ic95": [
+                0.7654,
+                0.8219
+              ],
+              "largura_mm": 7.976
+            },
+            "ajustado": {
+              "n": 5474,
+              "dias": 168,
+              "cobertura": 0.7943,
+              "ic95": [
+                0.7656,
+                0.8248
+              ],
+              "largura_mm": 7.976
+            }
+          },
+          "diagnostico_choveu_forte_depois": {
+            "original": {
+              "n": 163,
+              "dias": 14,
+              "cobertura": 0.0613,
+              "ic95": [
+                0.0102,
+                0.1031
+              ],
+              "largura_mm": 14.705
+            },
+            "ajustado": {
+              "n": 163,
+              "dias": 14,
+              "cobertura": 0.0613,
+              "ic95": [
+                0.0111,
+                0.1005
+              ],
+              "largura_mm": 14.705
+            }
+          }
+        }
+      }
+    },
+    "3h": {
+      "modelo": "gb_rede_om",
+      "q95": {
+        "alvo": 0.95,
+        "Q_mm": 0.0,
+        "n_calibracao": 282278,
+        "recortes": {
+          "todas": {
+            "original": {
+              "n": 329013,
+              "dias": 458,
+              "cobertura": 0.9713,
+              "ic95": [
+                0.9675,
+                0.9749
+              ],
+              "largura_mm": 4.715
+            },
+            "ajustado": {
+              "n": 329013,
+              "dias": 458,
+              "cobertura": 0.9713,
+              "ic95": [
+                0.9677,
+                0.9747
+              ],
+              "largura_mm": 4.715
+            }
+          },
+          "ja_chove_forte": {
+            "original": {
+              "n": 163,
+              "dias": 15,
+              "cobertura": 0.9387,
+              "ic95": [
+                0.8865,
+                0.979
+              ],
+              "largura_mm": 50.344
+            },
+            "ajustado": {
+              "n": 163,
+              "dias": 15,
+              "cobertura": 0.9387,
+              "ic95": [
+                0.8878,
+                0.9796
+              ],
+              "largura_mm": 50.344
+            }
+          },
+          "ja_chove": {
+            "original": {
+              "n": 5474,
+              "dias": 168,
+              "cobertura": 0.9403,
+              "ic95": [
+                0.912,
+                0.964
+              ],
+              "largura_mm": 30.433
+            },
+            "ajustado": {
+              "n": 5474,
+              "dias": 168,
+              "cobertura": 0.9403,
+              "ic95": [
+                0.9129,
+                0.9632
+              ],
+              "largura_mm": 30.433
+            }
+          },
+          "diagnostico_choveu_forte_depois": {
+            "original": {
+              "n": 1217,
+              "dias": 33,
+              "cobertura": 0.4076,
+              "ic95": [
+                0.2671,
+                0.5021
+              ],
+              "largura_mm": 35.642
+            },
+            "ajustado": {
+              "n": 1217,
+              "dias": 33,
+              "cobertura": 0.4076,
+              "ic95": [
+                0.2626,
+                0.5058
+              ],
+              "largura_mm": 35.642
+            }
+          }
+        }
+      },
+      "q80": {
+        "alvo": 0.8,
+        "Q_mm": 0.0,
+        "n_calibracao": 282278,
+        "recortes": {
+          "todas": {
+            "original": {
+              "n": 329013,
+              "dias": 458,
+              "cobertura": 0.8809,
+              "ic95": [
+                0.8721,
+                0.89
+              ],
+              "largura_mm": 1.627
+            },
+            "ajustado": {
+              "n": 329013,
+              "dias": 458,
+              "cobertura": 0.8809,
+              "ic95": [
+                0.8726,
+                0.8891
+              ],
+              "largura_mm": 1.627
+            }
+          },
+          "ja_chove_forte": {
+            "original": {
+              "n": 163,
+              "dias": 15,
+              "cobertura": 0.8098,
+              "ic95": [
+                0.704,
+                0.9355
+              ],
+              "largura_mm": 32.398
+            },
+            "ajustado": {
+              "n": 163,
+              "dias": 15,
+              "cobertura": 0.8098,
+              "ic95": [
+                0.6967,
+                0.929
+              ],
+              "largura_mm": 32.398
+            }
+          },
+          "ja_chove": {
+            "original": {
+              "n": 5474,
+              "dias": 168,
+              "cobertura": 0.8005,
+              "ic95": [
+                0.7367,
+                0.8525
+              ],
+              "largura_mm": 16.992
+            },
+            "ajustado": {
+              "n": 5474,
+              "dias": 168,
+              "cobertura": 0.8005,
+              "ic95": [
+                0.7367,
+                0.853
+              ],
+              "largura_mm": 16.992
+            }
+          },
+          "diagnostico_choveu_forte_depois": {
+            "original": {
+              "n": 1217,
+              "dias": 33,
+              "cobertura": 0.1134,
+              "ic95": [
+                0.0755,
+                0.1386
+              ],
+              "largura_mm": 20.421
+            },
+            "ajustado": {
+              "n": 1217,
+              "dias": 33,
+              "cobertura": 0.1134,
+              "ic95": [
+                0.076,
+                0.1377
+              ],
+              "largura_mm": 20.421
+            }
+          }
+        }
+      }
+    },
+    "6h": {
+      "modelo": "gb_rede_om",
+      "q95": {
+        "alvo": 0.95,
+        "Q_mm": -0.0009,
+        "n_calibracao": 282262,
+        "recortes": {
+          "todas": {
+            "original": {
+              "n": 328997,
+              "dias": 458,
+              "cobertura": 0.9699,
+              "ic95": [
+                0.9646,
+                0.9744
+              ],
+              "largura_mm": 8.999
+            },
+            "ajustado": {
+              "n": 328997,
+              "dias": 458,
+              "cobertura": 0.9699,
+              "ic95": [
+                0.9642,
+                0.9746
+              ],
+              "largura_mm": 8.998
+            }
+          },
+          "ja_chove_forte": {
+            "original": {
+              "n": 163,
+              "dias": 15,
+              "cobertura": 0.9755,
+              "ic95": [
+                0.9456,
+                1.0
+              ],
+              "largura_mm": 73.171
+            },
+            "ajustado": {
+              "n": 163,
+              "dias": 15,
+              "cobertura": 0.9755,
+              "ic95": [
+                0.9452,
+                1.0
+              ],
+              "largura_mm": 73.17
+            }
+          },
+          "ja_chove": {
+            "original": {
+              "n": 5474,
+              "dias": 168,
+              "cobertura": 0.9317,
+              "ic95": [
+                0.8652,
+                0.9735
+              ],
+              "largura_mm": 48.309
+            },
+            "ajustado": {
+              "n": 5474,
+              "dias": 168,
+              "cobertura": 0.9317,
+              "ic95": [
+                0.8711,
+                0.9725
+              ],
+              "largura_mm": 48.308
+            }
+          },
+          "diagnostico_choveu_forte_depois": {
+            "original": {
+              "n": 3421,
+              "dias": 51,
+              "cobertura": 0.4011,
+              "ic95": [
+                0.3235,
+                0.4761
+              ],
+              "largura_mm": 39.538
+            },
+            "ajustado": {
+              "n": 3421,
+              "dias": 51,
+              "cobertura": 0.4011,
+              "ic95": [
+                0.3245,
+                0.4794
+              ],
+              "largura_mm": 39.538
+            }
+          }
+        }
+      },
+      "q80": {
+        "alvo": 0.8,
+        "Q_mm": -0.0264,
+        "n_calibracao": 282262,
+        "recortes": {
+          "todas": {
+            "original": {
+              "n": 328997,
+              "dias": 458,
+              "cobertura": 0.8861,
+              "ic95": [
+                0.8748,
+                0.8975
+              ],
+              "largura_mm": 3.363
+            },
+            "ajustado": {
+              "n": 328997,
+              "dias": 458,
+              "cobertura": 0.8845,
+              "ic95": [
+                0.8733,
+                0.8951
+              ],
+              "largura_mm": 3.337
+            }
+          },
+          "ja_chove_forte": {
+            "original": {
+              "n": 163,
+              "dias": 15,
+              "cobertura": 0.816,
+              "ic95": [
+                0.7267,
+                0.9483
+              ],
+              "largura_mm": 38.496
+            },
+            "ajustado": {
+              "n": 163,
+              "dias": 15,
+              "cobertura": 0.816,
+              "ic95": [
+                0.7197,
+                0.95
+              ],
+              "largura_mm": 38.47
+            }
+          },
+          "ja_chove": {
+            "original": {
+              "n": 5474,
+              "dias": 168,
+              "cobertura": 0.7872,
+              "ic95": [
+                0.7066,
+                0.8516
+              ],
+              "largura_mm": 23.778
+            },
+            "ajustado": {
+              "n": 5474,
+              "dias": 168,
+              "cobertura": 0.7872,
+              "ic95": [
+                0.712,
+                0.855
+              ],
+              "largura_mm": 23.752
+            }
+          },
+          "diagnostico_choveu_forte_depois": {
+            "original": {
+              "n": 3421,
+              "dias": 51,
+              "cobertura": 0.0836,
+              "ic95": [
+                0.0549,
+                0.1151
+              ],
+              "largura_mm": 19.494
+            },
+            "ajustado": {
+              "n": 3421,
+              "dias": 51,
+              "cobertura": 0.0833,
+              "ic95": [
+                0.0537,
+                0.116
+              ],
+              "largura_mm": 19.467
+            }
+          }
+        }
+      }
+    }
+  }
+}

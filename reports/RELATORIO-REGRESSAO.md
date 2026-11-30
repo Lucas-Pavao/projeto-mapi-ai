@@ -102,3 +102,26 @@ da área (ADR 0027, emenda A), e a validação só usa pontos com terreno `OK`. 
 eventos FORTE com lâmina ≥ 15 cm (5 dias, IC exato por dia 0–52%) e 0 de 18 ponto-dias da Defesa Civil (12 dias, IC
 0–26%). A conclusão não muda. O `reports/regressao/validacao.json` de 20/11 (4 pontos) fica como o resultado oficial
 do teste olhado uma vez.
+
+## Onda 16 (22 a 28/11/2026): o alerta passou a poder encher, e o que isso mostra
+
+Resumo; números e fontes nos arquivos citados.
+
+1. **Um alerta só** (ADR 0030, Fase 2): maré (refluxo) e limpeza viraram fatores do `/v1/flood/forecast`, com a contribuição
+   de cada um na resposta. Maré entra a cada passo de 10 min do prazo. O alerta do ADR 0026 parou de gravar nível. Em 5 anos
+   de chuva medida, a maré muda a lâmina de Mascarenhas em 113 episódios (mediana +2,7 cm, máx. +10,6 cm; `reports/fatores/`).
+2. **Pontos destravados** (Fase 3): Mascarenhas na via citada, numa depressão real de 0,62 m; Jaboatão na Av. Barão de
+   Lucena, a 28 m do Duas Unas; Derby segue em revisão (`projeto-mapi-api/docs/ONDA16-FASE3-PONTOS.md`).
+3. **Balde que pode encher** (ADR 0032, Fase 4): capacidade em faixa com fonte e pico de 10 min previsto (rain_v1p).
+   Reconstrução de 5 anos, só frequência: Mascarenhas 9,75 episódios de ALERTA e 60,1 de ALERTA ou ATENÇÃO por ponto-mês
+   (27% do tempo); CIn 0,13; Ibura e Jaboatão 0 (`reports/reconstrucao/RELATORIO.md`). Antes, 0 em todos.
+4. **Índice caixa branca** (ADR 0031, Fase 5, só comparação): regra 25 mm/6 h AUC 0,968 e 37 de 37; logística 0,964 e 35
+   de 37; EBM 0,917 e 31 de 37, todos com ~4,7 falsos por ponto-mês contra "sem registro" (`reports/indice/RELATORIO.md`).
+5. **Explicação na tela** (Fase 8): motivos, previsto × necessário, leque, linha do tempo, tornado e waterfall. O tornado ao
+   vivo (28/11) mostrou que, em volta do limiar, área, C e capacidade mexem quase igual na lâmina.
+6. **Intervalo da chuva** (Fase 9.3): CQR não muda o q95 (já cobre 96–97% na média); com chuva já caindo cobre 93–94%; nas
+   horas em que a chuva forte veio, 19–41% (`reports/cqr/RELATORIO.md`).
+7. **Satélite** (Fase 6): rain_v2 pré-registrado; resultado em `reports/v4/rain_v2/` quando o histórico terminar.
+
+Continua valendo: nenhum modelo do nível aprende com rótulo de alagamento; modo sombra ligado; a validação é a de 2027
+(`projeto-mapi-api/docs/PRE-REGISTRO-VALIDACAO-2027.md`).

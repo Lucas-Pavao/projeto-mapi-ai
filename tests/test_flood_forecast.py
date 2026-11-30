@@ -239,13 +239,27 @@ def test_tornado_em_volta_do_limiar_e_capacidade_ordenada():
     assert bars["capacidade"]["plus20_cm"] < tor["central_cm"] < bars["capacidade"]["minus20_cm"]
     assert bars["C"]["values"][1] <= 1.0
     assert [b["swing_cm"] for b in tor["bars"]] == sorted((b["swing_cm"] for b in tor["bars"]), reverse=True)
-    assert tor["heaviest"] == tor["bars"][0]["parameter"] and "mm em 1 h" in tor["text"]
+    assert "mm em 1 h" in tor["text"]
+    assert tor["heaviest"] in (tor["bars"][0]["parameter"], None)
 
 
 def test_tornado_sem_chuva_diz_que_nada_muda():
     t = B.Terreno(20000.0, np.linspace(0, 2, 41), 100.0 * np.linspace(0, 2, 41), 0.10)
     tor = FX.tornado_pm20(np.zeros(18), t, B.Params10(), 0.0)
     assert tor["heaviest"] is None and all(b["swing_cm"] == 0 for b in tor["bars"]) and "nenhum parâmetro" in tor["text"]
+    nao = FX.tornado_pm20(np.zeros(18), t, B.Params10(), 300.0, alcanca_limiar=False)
+    assert nao["text"].startswith("nem com 300,0 mm em 1 h a lâmina chega a 15 cm") and nao["reaches_threshold"] is False
+
+
+def test_tornado_empate_nao_escolhe_vencedor():
+    """Amplitudes a menos de 10% uma da outra: o texto diz que empatam e heaviest fica nulo (visto ao vivo em 28/11)."""
+    t = B.Terreno(20000.0, np.linspace(0, 2, 41), 100.0 * np.linspace(0, 2, 41), 0.10)
+    p = B.Params10(q_cap_m3s=0.05)
+    cf = FX.counterfactual_mm(0.0, 0.0, 2.0, t, p)
+    tor = FX.tornado_pm20(np.zeros(18), t, p, 2.0 + cf["extra_mm"])
+    # neste terreno: área 56,0 cm e capacidade 51,0 cm de amplitude (51 >= 0,9 x 56)
+    assert [b["parameter"] for b in tor["bars"][:2]] == ["area", "capacidade"]
+    assert tor["heaviest"] is None and tor["tied"] == ["area", "capacidade"] and "mexem quase igual" in tor["text"]
 
 
 @needs_rain
