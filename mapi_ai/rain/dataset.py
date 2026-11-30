@@ -21,7 +21,7 @@ def load_readings() -> pd.DataFrame:
 def build_om_prev():
     """Junta os JSON da previous-runs-api (data/rain/raw) num CSV: slug, hour_end_utc, om_mm (rodada da véspera)."""
     rows = []
-    for fn in sorted(glob.glob(str(C.DATA_DIR / "raw" / "prev_*.json"))):
+    for fn in sorted(glob.glob(str(C.INPUT_DIR / "raw" / "prev_*.json"))):
         slug = fn.split("prev_")[1].rsplit("_", 1)[0]
         d = json.load(open(fn))
         h = pd.DataFrame(d["hourly"])
@@ -46,10 +46,10 @@ def build() -> pd.DataFrame:
     times = pd.date_range(C.DATA_START, C.DATA_END, freq=F.SLOT)
     parts = []
     for p in points.itertuples():
-        x = F.features_at(readings, stations, p.latitude, p.longitude, times, om_prev.get(p.slug))
+        x = F.features_at(readings, stations, p.latitude, p.longitude, times, om_prev.get(p.slug), metodo=C.METODO_PONTO)
         for h in C.HORIZONS:                       # variante otimista: rodadas emendadas (emissão não separada)
             x[f"omh_{h}h"] = F.om_sum(om_hist[p.slug], times, h) if p.slug in om_hist else np.nan
-        y = F.point_targets(readings, stations, p.latitude, p.longitude, times, C.HORIZONS, C.THRESHOLDS)
+        y = F.point_targets(readings, stations, p.latitude, p.longitude, times, C.HORIZONS, C.THRESHOLDS, metodo=C.METODO_PONTO)
         d = pd.concat([x, y], axis=1)
         d.insert(0, "slug", p.slug)
         d.insert(1, "t", times)

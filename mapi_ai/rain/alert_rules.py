@@ -143,7 +143,8 @@ def run():
     out["escolha"] = {"L_desliga_fator": f_best, "L_desliga": on_thr * f_best, "duracao_minima_min": md_best,
                       "expiracao_min": 60, "cancelamento": "chuva < 0,2 mm em 30 min e p < L_desliga", "agrupamento_min": 60}
     out["teste"] = {"sem_histerese": ev("test", 1.0, 0), "escolhido": ev("test", f_best, md_best)}
-    path = C.ROOT / "reports" / "rain_v1b" / "regras_alerta.json"
+    path = (C.ROOT / "reports" / "rain_v1b" if C.MODEL_VERSION == "rain_v1" else C.REPORTS_DIR) / "regras_alerta.json"
+    path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(out, indent=2, ensure_ascii=False))
     return out
 

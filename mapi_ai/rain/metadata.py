@@ -28,7 +28,7 @@ def run():
                        "validation": H["validacao"], "alert_threshold_FORTE": H["limiar_aviso_FORTE"][m]["limiar"],
                        "test": {"pinball": t["todas"]["pinball"], "coverage": {q: t["todas"][f"cobertura_{q}"] for q in ("q50", "q80", "q95")},
                                 "FORTE": t["FORTE"]["todas"], "lead": t["FORTE"]["eventos"]}}
-    meta = {"model_version": C.MODEL_VERSION, "target": "MEASURED", "training_data": "MEASURED",
+    meta = {"model_version": C.MODEL_VERSION, "metodo_ponto": C.METODO_PONTO, "target": "MEASURED", "training_data": "MEASURED",
             "target_note": "chuva medida do ponto (maior acumulado entre as estações válidas a até 5 km), em (t, t+H]",
             "attribution": C.ATTRIBUTION, "horizons_h": list(C.HORIZONS), "quantiles": list(C.QUANTILES),
             "thresholds_mm_h": C.THRESHOLDS, "selection_criterion": C.SELECTION, "alert_rule": C.ALERT_RULE,

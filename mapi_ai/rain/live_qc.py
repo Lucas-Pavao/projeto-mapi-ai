@@ -127,7 +127,8 @@ def run():
     thr = meta["horizons"]["1h"]["alert_threshold_FORTE"]
     out = {"regras": __doc__.strip(), "filtro": stats, "partes": {}}
     base = {o: S.simulated_dataset("estavel", o) for o in S.OFFSETS}
-    filt = {o: pd.concat([A.features_at_visible(rq, stations, p.latitude, p.longitude, times, om_prev.get(p.slug), offset_min=o)
+    filt = {o: pd.concat([A.features_at_visible(rq, stations, p.latitude, p.longitude, times, om_prev.get(p.slug), offset_min=o,
+                                                  metodo=C.METODO_PONTO)
                           .reset_index(drop=True) for p in points.itertuples()], ignore_index=True) for o in S.OFFSETS}
     for part in ("valid", "test"):
         res = {}

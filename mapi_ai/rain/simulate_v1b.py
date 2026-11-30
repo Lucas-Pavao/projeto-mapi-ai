@@ -26,9 +26,11 @@ from mapi_ai.rain import evaluate as E
 from mapi_ai.rain import features as F
 from mapi_ai.rain import models as M
 
-OUT_MODELS = C.ROOT / "models" / "rain_v1b"
-OUT_REPORT = C.ROOT / "reports" / "rain_v1b"
-OUT_DATA = C.ROOT / "data" / "rain_v1b"
+# rain_v1: as pastas de sempre (rain_v1b). Outra variante (rain_v3): a simulação fica dentro das pastas dela.
+_V1 = C.MODEL_VERSION == "rain_v1"
+OUT_MODELS = C.ROOT / "models" / "rain_v1b" if _V1 else C.MODELS_DIR / "simulacao"
+OUT_REPORT = C.ROOT / "reports" / "rain_v1b" if _V1 else C.REPORTS_DIR / "simulacao"
+OUT_DATA = C.ROOT / "data" / "rain_v1b" if _V1 else C.DATA_DIR / "simulacao"
 DELAYS = OUT_DATA / "live_delays.csv"
 CHOSEN = {1: "gb_rede", 3: "gb_rede_om", 6: "gb_rede_om"}
 # Ciclos do alerta depois da âncora (passo de 10 min): a cada 3 min, fase de 1 min. O serviço ancora as entradas na
@@ -51,7 +53,7 @@ def simulated_dataset(scenario: str, offset: int) -> pd.DataFrame:
     truth_cols = ["slug", "t", "part", "raining", "p_10", "p_60"] + [c for c in lab if c[:2] in ("y_", "ev") or c[:5] == "peak_"]
     for p in points.itertuples():
         x = A.features_at_visible(readings, stations, p.latitude, p.longitude, times, om_prev.get(p.slug),
-                                  offset_min=offset).reset_index(drop=True)
+                                  offset_min=offset, metodo=C.METODO_PONTO).reset_index(drop=True)
         tr = lab[lab.slug == p.slug][truth_cols].reset_index(drop=True)
         assert (tr.t.to_numpy() == times.to_numpy()).all()
         # entradas simuladas; a verdade (p_10, p_60 dos eventos, alvos) fica com o sufixo _true

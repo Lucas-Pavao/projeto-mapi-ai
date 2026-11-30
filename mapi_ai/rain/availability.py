@@ -121,7 +121,7 @@ def _since_onset_visible(m: pd.DataFrame, k: pd.DataFrame) -> pd.DataFrame:
 
 
 def features_at_visible(readings: pd.DataFrame, stations: pd.DataFrame, lat: float, lon: float, times,
-                        om_hourly: pd.Series | None = None, offset_min: float = 0.0) -> pd.DataFrame:
+                        om_hourly: pd.Series | None = None, offset_min: float = 0.0, metodo: str = "MAXIMO") -> pd.DataFrame:
     """Mesmas colunas de features.features_at; readings precisa de delay_min. offset_min: ciclo depois da âncora."""
     times = pd.DatetimeIndex(pd.to_datetime(times, utc=True))
     geo = F.station_geometry(stations, lat, lon)
@@ -132,8 +132,8 @@ def features_at_visible(readings: pd.DataFrame, stations: pd.DataFrame, lat: flo
     near = list(geo.station_id[geo.near])
     out = pd.DataFrame(index=times)
     for n in (10, 30, 60, 180):
-        out[f"p_{n}"] = w[n][near].max(axis=1, skipna=True).reindex(times) if near else np.nan
-    prev30 = (w[60] - w[30])[near].max(axis=1).reindex(times) if near else np.nan
+        out[f"p_{n}"] = F._do_ponto(w[n][near], metodo).reindex(times) if near else np.nan
+    prev30 = F._do_ponto((w[60] - w[30])[near], metodo).reindex(times) if near else np.nan
     out["p_trend"] = out["p_30"] - prev30
     since = _since_onset_visible(m, k)
     for s in F.SECTORS:
