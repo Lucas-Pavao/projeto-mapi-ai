@@ -235,6 +235,8 @@ class FloodForecastInput(BaseModel):
     readings: List[RainReading] = Field(..., description="leituras de 10 min das últimas 6 h, estações a até 40 km (para o rain_v1)")
     open_meteo: Optional[List[OpenMeteoHour]] = None
     issued_at: Optional[datetime] = None
+    now: Optional[datetime] = Field(None, description="relógio de referência da idade da leitura; padrão = agora. Na "
+                                                  "reprodução de um evento real (ADR 0034) vai o instante simulado")
     rain_10min_mm: List[Optional[float]] = Field(..., max_length=288,
                                                  description="chuva MEDIDA do ponto por passo de 10 min, terminando em t; null = lacuna")
     point: Optional[BucketPoint] = Field(None, description="terreno do ponto; ausente = SEM_TERRENO")
@@ -290,6 +292,7 @@ def flood_forecast(data: FloodForecastInput):
         rain_10min_mm=data.rain_10min_mm, terrain=terr, terrain_status=data.terrain_status,
         open_meteo=[{"hour_end_utc": o.hour_end_utc, "mm": o.mm} for o in data.open_meteo] if data.open_meteo else None,
         issued_at=data.issued_at.isoformat() if data.issued_at else None, rain_model=rain_model,
+        now=data.now.isoformat() if data.now else None,
         tr_anos=data.tr_anos, te_min=data.te_min, slug=data.point.slug if data.point else None)
 
 
