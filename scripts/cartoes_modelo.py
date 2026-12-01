@@ -2,9 +2,10 @@
 Cartões estáticos da página Modelo (onda 16, Fase 8.6), gerados dos relatórios, nunca digitados:
 - rain_v1_confiabilidade.json: diagrama de confiabilidade das probabilidades de evento do rain_v1 no TESTE, pelo modelo
   escolhido em cada horizonte (reports/v4/rain/selection.json; previsões em data/rain/predictions.pkl.gz);
+- modelo_card.json: o cartão da tela Modelo (prompt do front de 01/12/2026), montado em scripts/modelo_card.py;
 - indice_card.json: coeficientes da logística e curvas do EBM da Fase 5 (reports/indice/indice.json), curvas reduzidas a
   ~60 pontos por entrada.
-Uso: python scripts/cartoes_modelo.py <pasta de saída>
+Uso: python scripts/cartoes_modelo.py <pasta de saída> [pasta do projeto-mapi-api]
 """
 import json
 import sys
@@ -75,4 +76,7 @@ if __name__ == "__main__":
     dst.mkdir(parents=True, exist_ok=True)
     (dst / "rain_v1_confiabilidade.json").write_text(json.dumps(confiabilidade(), indent=1, ensure_ascii=False) + "\n")
     (dst / "indice_card.json").write_text(json.dumps(indice(), indent=1, ensure_ascii=False) + "\n")
+    from modelo_card import modelo_card  # mesma pasta (scripts/)
+    api = Path(sys.argv[2]) if len(sys.argv) > 2 else ROOT.parent / "projeto-mapi-api"
+    (dst / "modelo_card.json").write_text(json.dumps(modelo_card(dst, api), indent=1, ensure_ascii=False) + "\n")
     print("ok", dst)
