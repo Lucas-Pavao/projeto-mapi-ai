@@ -42,6 +42,24 @@ menor que o maior valor entre as estações. A coluna que se compara é o **ganh
 Fontes: `reports/v4/rain/evaluation.json` e `reports/rain_v3/evaluation.json`; `reports/rain_v1b/regras_alerta.json` e
 `reports/rain_v3/regras_alerta.json` (parte `teste.escolhido`, simulação do dado como chega).
 
+### Qual regra gerou cada coluna, e por que a Fase 3 dizia 20 de 28 e 3,0 falsos
+
+- **As duas colunas** saem da simulação do dado como chega (cenário estável, ciclos 1, 4 e 7 min depois da âncora), com a
+  máquina de estados do `rain_v1b` (`mapi_ai/rain/alert_rules.py`):
+  - liga com P ≥ `L_liga` ou com 20,9 mm em 10 min;
+  - expira em 60 min sem renovar;
+  - cancela com menos de 0,2 mm em 30 min;
+  - agrupa episódios separados por menos de 60 min de seco.
+- **A regra de cada coluna** é a "escolhida" na validação:
+  - no `rain_v1`, `L_desliga` = 0,3 × `L_liga` (com histerese), sem duração mínima;
+  - no `rain_v3`, `L_desliga` = 1,0 × `L_liga` (sem histerese), sem duração mínima.
+  - No teste, a regra "sem histerese" do `rain_v1` dá exatamente os mesmos números da escolhida: a histerese não mudou nada.
+- **Os 20 de 28 e 3,0 falsos por evento da Fase 3** (`reports/v4/rain/RELATORIO.md`) são do **laboratório**: todas as leituras
+  disponíveis na hora e aviso cru, passo a passo, sem máquina de estados.
+  - **19 em vez de 20 avisados** é o efeito dos atrasos de chegada das estações. A simulação da Fase 2.3 já dava 19 de 28
+    (`reports/rain_v1b/SIMULACAO.md`).
+  - **2,25 em vez de 3,0 falsos** vem do agrupamento de 60 min. Antes de agrupar, são 2,61 por evento.
+
 ## Leitura
 
 1. **Com 13 eventos de chuva forte no teste, os IC são largos.** São menos de 15, e qualquer diferença de avisados ou de
