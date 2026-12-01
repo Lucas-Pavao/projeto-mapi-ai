@@ -1,0 +1,19 @@
+{
+ "blocos_molhados": 185,
+ "blocos_secos_amostra": 1918,
+ "pixel_calculado": {
+  "pod": 0.108,
+  "pofd": 0.007
+ },
+ "melhor_deslocamento": {
+  "linhas_para_o_sul": 4,
+  "colunas_para_o_leste": 0,
+  "pod": 0.249,
+  "pofd": 0.005
+ },
+ "cinza_no_pixel": {
+  "molhados": 0.054,
+  "secos": 0.069
+ },
+ "linear_vs_mercator_linhas_em_-8,1": 1.52
+}

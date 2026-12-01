@@ -1,0 +1,136 @@
+{
+ "metodo": "Conferência física da legenda inferida do CAPPI contra os pluviômetros (bloco R1 do prompt do radar). Sem rótulo de\nalagamento. Regras escritas antes de calcular (30/11/2026):\n\n- Unidade: cada bloco da PED com duração conhecida de 10 a 60 min, janela (início, fim]. Em tempo seco a PED manda blocos de\n  60 min; blocos de 10 min são raros, por isso a comparação não é só \"nos mesmos 10 min\".\n- Radar: as imagens com instante (minuto terminado em 5) dentro da janela; cada uma vale 10 min. Acumulado = Σ mm/h × 10/60,\n  com o meio da classe (e os limites inferior e superior relatados). O bloco só entra se todas as imagens esperadas existem e\n  o pixel da estação tem valor em todas.\n- Chove: ≥ 0,2 mm na janela (uma basculada), no radar (meio da classe) e no pluviômetro.\n- Medidas: acerto e acerto balanceado de chove/não chove, POD, FAR, CSI, Spearman e razão de volume (radar ÷ pluviômetro)\n  nos pares em que algum dos dois chove.\n- Orientação leste-oeste: as duas são calculadas; fica a de maior acerto (o extrato deixou pendente).\n- PARE se o acerto ficar abaixo de 0,7 ou a razão de volume fora de 0,1 a 10 (ordem de grandeza): a legenda pode estar\n  trocada.\n\nUso: python -m mapi_ai.radar.conferencia",
+ "legenda": "legenda-apac-cappi-inferida-v1",
+ "legenda_inferida": true,
+ "imagens": 2536,
+ "estacoes": 30,
+ "pixels_mascara_fixa": 0,
+ "orientacoes": {
+  "OESTE_A_LESTE": {
+   "n": 9384,
+   "molhados": 214,
+   "acertos": 13,
+   "falsos": 39,
+   "perdidos": 162,
+   "secos": 9170,
+   "acerto": 0.9785805626598465,
+   "acerto_balanceado": 0.535025363386749,
+   "pod": 0.07428571428571429,
+   "far": 0.75,
+   "csi": 0.06074766355140187,
+   "spearman": 0.14770702172338993,
+   "spearman_molhados": -0.49521062206079647,
+   "razao_volume_molhados": 0.2866238070119698,
+   "razao_volume_molhados_lo": 0.19000904060344068,
+   "razao_volume_molhados_hi": 0.35425414349794027,
+   "blocos_de_10_min": {
+    "n": 88,
+    "molhados": 68,
+    "acertos": 7,
+    "falsos": 0,
+    "perdidos": 61,
+    "secos": 20,
+    "acerto": 0.3068181818181818,
+    "acerto_balanceado": 0.5514705882352942,
+    "pod": 0.10294117647058823,
+    "far": 0.0,
+    "csi": 0.10294117647058823,
+    "spearman": 0.19083043284611953,
+    "spearman_molhados": 0.06870467606738345,
+    "razao_volume_molhados": 0.06235311530473363
+   },
+   "vies_por_faixa_do_pluviometro": {
+    "[0.0, 0.5)": {
+     "n": 61,
+     "pluv_mm_h_mediana": 0.3,
+     "radar_mm_h_mediana": 0.0
+    },
+    "[0.5, 2.0)": {
+     "n": 64,
+     "pluv_mm_h_mediana": 1.2,
+     "radar_mm_h_mediana": 0.0
+    },
+    "[15.0, 43.0)": {
+     "n": 4,
+     "pluv_mm_h_mediana": 19.5,
+     "radar_mm_h_mediana": 0.0
+    },
+    "[2.0, 5.0)": {
+     "n": 29,
+     "pluv_mm_h_mediana": 3.53,
+     "radar_mm_h_mediana": 0.0
+    },
+    "[5.0, 15.0)": {
+     "n": 17,
+     "pluv_mm_h_mediana": 7.2,
+     "radar_mm_h_mediana": 0.0
+    }
+   },
+   "pare": false
+  },
+  "LESTE_A_OESTE": {
+   "n": 8188,
+   "molhados": 198,
+   "acertos": 0,
+   "falsos": 27,
+   "perdidos": 171,
+   "secos": 7990,
+   "acerto": 0.975818270639961,
+   "acerto_balanceado": 0.49831607833354125,
+   "pod": 0.0,
+   "far": 1.0,
+   "csi": 0.0,
+   "spearman": -0.010856219121922854,
+   "spearman_molhados": -0.6384523960229055,
+   "razao_volume_molhados": 0.6279687285443929,
+   "razao_volume_molhados_lo": 0.46921491796188297,
+   "razao_volume_molhados_hi": 0.7875515407487437,
+   "blocos_de_10_min": {
+    "n": 89,
+    "molhados": 69,
+    "acertos": 0,
+    "falsos": 0,
+    "perdidos": 69,
+    "secos": 20,
+    "acerto": 0.2247191011235955,
+    "acerto_balanceado": 0.5,
+    "pod": 0.0,
+    "far": NaN,
+    "csi": 0.0,
+    "spearman": NaN,
+    "spearman_molhados": NaN,
+    "razao_volume_molhados": 0.0
+   },
+   "vies_por_faixa_do_pluviometro": {
+    "[0.0, 0.5)": {
+     "n": 59,
+     "pluv_mm_h_mediana": 0.24,
+     "radar_mm_h_mediana": 0.0
+    },
+    "[0.5, 2.0)": {
+     "n": 61,
+     "pluv_mm_h_mediana": 1.2,
+     "radar_mm_h_mediana": 0.0
+    },
+    "[15.0, 43.0)": {
+     "n": 4,
+     "pluv_mm_h_mediana": 19.5,
+     "radar_mm_h_mediana": 0.0
+    },
+    "[2.0, 5.0)": {
+     "n": 30,
+     "pluv_mm_h_mediana": 3.53,
+     "radar_mm_h_mediana": 0.0
+    },
+    "[5.0, 15.0)": {
+     "n": 17,
+     "pluv_mm_h_mediana": 7.2,
+     "radar_mm_h_mediana": 0.0
+    }
+   },
+   "pare": false
+  }
+ },
+ "orientacao_escolhida": "OESTE_A_LESTE",
+ "pare": false
+}

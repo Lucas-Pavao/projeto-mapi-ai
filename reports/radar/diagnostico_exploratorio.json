@@ -1,0 +1,75 @@
+{
+ "aviso": "exploratório, depois de ver; não confirmatório",
+ "presenca": {
+  "cappi1km_raio_0px": {
+   "molhados_10min": {
+    "com_eco": 10,
+    "n": 72
+   },
+   "secos_60min": {
+    "com_eco": 0,
+    "n": 488
+   }
+  },
+  "cappi1km_raio_3px": {
+   "molhados_10min": {
+    "com_eco": 42,
+    "n": 72
+   },
+   "secos_60min": {
+    "com_eco": 1,
+    "n": 488
+   }
+  },
+  "Acum1h_raio_0px": {
+   "molhados_10min": {
+    "com_eco": 14,
+    "n": 72
+   },
+   "secos_60min": {
+    "com_eco": 0,
+    "n": 488
+   }
+  },
+  "Acum1h_raio_3px": {
+   "molhados_10min": {
+    "com_eco": 50,
+    "n": 72
+   },
+   "secos_60min": {
+    "com_eco": 7,
+    "n": 488
+   }
+  }
+ },
+ "metricas": {
+  "tudo_px": {
+   "n": 92,
+   "acerto": 0.2717391304347826,
+   "pod": 0.06944444444444445,
+   "far": 0.0,
+   "razao_volume_molhados": 0.047105258034289506
+  },
+  "tudo_r3": {
+   "n": 92,
+   "acerto": 0.6195652173913043,
+   "pod": 0.5138888888888888,
+   "far": 0.0,
+   "razao_volume_molhados": 0.8266213022791449
+  },
+  "segunda_metade_px": {
+   "n": 50,
+   "acerto": 0.4,
+   "pod": 0.09090909090909091,
+   "far": 0.0,
+   "razao_volume_molhados": 0.035872908678914024
+  },
+  "segunda_metade_r3": {
+   "n": 50,
+   "acerto": 0.64,
+   "pod": 0.45454545454545453,
+   "far": 0.0,
+   "razao_volume_molhados": 0.6666382196164857
+  }
+ }
+}
