@@ -37,7 +37,7 @@ def test_reconstrucao_usa_as_regras_no_ar(card):
 
 def test_fisica_tem_so_tres_estados(card):
     for linha in card["fisica"]:
-        for k in ("A", "B", "C", "D", "mare", "limpeza"):
+        for k in ("A", "B", "C", "D", "mare"):
             assert linha[k] in {"NIVEL", "INFO", "NAO_SE_APLICA"}
 
 

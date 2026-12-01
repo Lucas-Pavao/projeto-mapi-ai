@@ -113,7 +113,8 @@ def fisica_e_regras(cfg: dict, f13: dict) -> tuple[list, dict]:
         c = estado("C" in aplic, limpeza)
         d = estado("D" in aplic, canal)
         m = estado(mare is not None, mare or "OFF")
-        regras = {"A": a, "B": b, "C": c, "D": d, "mare": m, "limpeza": c}
+        # C é o modo da limpeza no código (Fisica.Ponto.limpezaModo): uma coluna só, "C · Limpeza" (decisão do Lucas, 01/12).
+        regras = {"A": a, "B": b, "C": c, "D": d, "mare": m}
         no_nivel[slug] = "".join(k for k in "ABCD" if regras[k] == "NIVEL") or "hoje"
         linhas.append({"slug": slug, "nome": nome, **regras})
     return linhas, no_nivel
