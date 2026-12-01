@@ -14,8 +14,10 @@ Fontes:
 
 Uso: python scripts/modelo_card.py <pasta de saída do front: src/features/model/data> [pasta do projeto-mapi-api]
 """
+import datetime
 import json
 import re
+import subprocess
 import sys
 from pathlib import Path
 
@@ -266,6 +268,12 @@ def testados() -> list:
     ]
 
 
+def _commit(repo: Path) -> str:
+    # a ponta da main de cada repositório (as versões que o prompt de 01/12 pede no ⓘ), não o branch de trabalho
+    return subprocess.run(["git", "-C", str(repo), "rev-parse", "--short", "main"], capture_output=True, text=True,
+                          check=True).stdout.strip()
+
+
 def modelo_card(saida: Path, api: Path) -> dict:
     f13 = _j(REP / "fase13/resultado.json")
     cfg = config_api(api)
@@ -278,6 +286,8 @@ def modelo_card(saida: Path, api: Path) -> dict:
     pior = rec[0]
     return {
         "geradoPor": "projeto-mapi-ai/scripts/modelo_card.py",
+        "geradoEm": datetime.date.today().isoformat(),
+        "versoes": {"ia": _commit(ROOT), "api": _commit(api)},
         "version": "flood_reg_v3",
         "rule": {
             "texto": "ALERTA se a lâmina do cenário q50 chega a 15 cm com a capacidade máxima da faixa; ATENÇÃO se só a do "
