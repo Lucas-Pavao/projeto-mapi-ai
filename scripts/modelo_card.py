@@ -174,17 +174,18 @@ def validacao_2027(api: Path) -> dict:
         "status": "proposta",
         "numerosAbertos": t.count("[fechar]") > 0,
         "candidatas": [
-            {"id": "ALERTA_UNICO", "nome": "Alerta único", "papel": "em sombra hoje",
-             "texto": "O alerta de hoje: balde a 10 min com a física por ponto; nível pela regra de 15 cm."},
-            {"id": "R60", "nome": "R60", "papel": "candidata principal",
-             "texto": f"ALERTA se a chuva medida no ponto em 60 min somar ≥ {br(limiar, 2)} mm (estação mais próxima)."},
-            {"id": "R_PREV", "nome": "R-prev", "papel": "com antecedência",
-             "texto": f"P(chuva forte em 1 h) do rain_v1 ≥ {br(l_liga, 4)} ou o ALERTA medido de 10 min. Mede a antecedência; não decide."},
+            {"id": "ALERTA_UNICO", "nome": "Alerta único (balde)", "papel": "em sombra hoje",
+             "texto": "O modelo desta tela. Mesmo se perder, fica na tela como explicação do porquê."},
+            {"id": "R60", "nome": "R60 · chuva medida", "papel": "candidata principal",
+             "texto": f"Chuva medida ≥ {br(limiar, 2)} mm em 60 min no ponto, pela estação mais próxima. Funciona em qualquer ponto, sem cadastro."},
+            {"id": "R_PREV", "nome": "R-prev · chuva prevista", "papel": "com antecedência",
+             "texto": f"O aviso de chuva forte do rain_v1 (P ≥ {br(l_liga, 4)}), já gravado. Medido por POD, FAR, CSI e antecedência."},
         ],
         "regraDecisao": {
             "pod": pod, "far": far, "bootstrap": boot, "minEventos": minimo,
-            "texto": (f"A R60 vira o alerta principal se tiver POD ≥ {br(pod, 1)} com FAR ≤ {br(far, 1)} e CSI não abaixo do "
-                      f"alerta único; empate fica com a R60; com menos de {minimo} eventos, inconclusivo."),
+            "texto": (f"a R60 vira o alerta principal se cumprir o critério (POD ≥ {br(pod, 1)} com FAR ≤ {br(far, 1)}) e o CSI dela "
+                      f"não ficar abaixo do alerta único. Empate fica com a R60, a regra mais simples. Com menos de {minimo} "
+                      "eventos, inconclusivo. O balde continua na tela como explicação."),
         },
     }
 
@@ -232,7 +233,12 @@ def chuva(saida: Path, metodo_no_ar: str) -> dict:
 
 
 def testados() -> list:
-    dr = _j(REP / "day_risk/evaluation.json")["decisao"]
+    """Cartões da aba "Testado e não adotado": `numero` é só o valor (grande na tela) e `unidade` diz o que ele mede."""
+    dr = _j(REP / "day_risk/evaluation.json")
+    dec = dr["decisao"]
+    prazo = next(h for h, v in dr["esquemas"]["06h"].items()
+                 if v.get("validacao", {}).get("modelos", {}).get(dec["melhor_validacao"], {}).get("bss") == dec["bss_melhor"])
+    modelo = dec["melhor_validacao"].split("_")[1].upper()          # om_icon_global -> ICON
     sat = _j(REP / "v4/rain_v2/criterios.json")["B"]["1h"]["gb_rede_om_sat"]
     sel = {v["modelo"]: v["pinball_validacao"] for v in _j(REP / "v4/rain_v2/selection.json")["horizons"]["1h"]["validacao"]}
     ganho_sat = 1 - sel["gb_rede_sat"] / sel["gb_rede"]
@@ -246,36 +252,43 @@ def testados() -> list:
     lo = ind["fora_da_dobra"]["logistica"]
     regra6h = ind["fora_da_dobra"]["regra_6h_ge_25mm"]
     adot = sum(1 for v in cal.values() if v.get("adotado"))
+    masc = cal.get("MASCARENHAS_IMBIRIBEIRA", {})
     qmax = max(abs(cqr[h]["q95"]["Q_mm"]) for h in cqr)
+    forte_vem = [cqr[h]["q95"]["recortes"]["diagnostico_choveu_forte_depois"]["original"]["cobertura"] for h in cqr]
+    media = cqr["1h"]["q95"]["recortes"]["todas"]["original"]["cobertura"]
     return [
-        {"id": "dia_risco", "nome": "Dia de risco", "icone": "calendar", "numero": f"BSS {br(dr['bss_melhor'], 3)}",
-         "unidade": "na validação", "status": "NAO_ADOTADO",
-         "texto": f"O IC 95% ({br(dr['ic95_melhor'][0], 3)} a {br(dr['ic95_melhor'][1], 3)}) contém o zero; a regra escolhe a climatologia.",
-         "fonte": "projeto-mapi-ai/reports/day_risk/RELATORIO.md"},
-        {"id": "goes", "nome": "Satélite GOES", "icone": "satellite",
-         "numero": f"{sat['avisados_antes_da_chuva']} de {sat['eventos']}", "unidade": "avisados antes de chover",
-         "status": "NAO_ADOTADO", "texto": f"Ganho de {br(100 * ganho_sat, 1)}% no erro de quantil em 1 h (validação); nenhum aviso antes de chover. "
-                 f"Produto aposentado pela NOAA em {noaa}.",
-         "fonte": "projeto-mapi-ai/reports/v4/rain_v2/RELATORIO.md"},
-        {"id": "radar", "nome": "Radar da APAC", "icone": "radar", "numero": f"acerto {br(rad['acerto'], 2)}",
-         "unidade": f"contra o critério de {br(crit_radar, 1)}", "status": "PARADO",
-         "texto": "A leitura da imagem (legenda inferida e georreferência) não reproduz os pluviômetros.",
-         "fonte": "projeto-mapi-ai/reports/radar/DIAGNOSTICO.md"},
-        {"id": "balde_generico", "nome": "Balde genérico", "icone": "bucket",
-         "numero": f"Peirce {br(gen['generico']['peirce'], 3)}", "unidade": "somado nos 5 pontos",
-         "status": "NAO_ADOTADO",
-         "texto": f"Contra {br(gen['hoje']['peirce'], 3)} do alerta de hoje e {br(gen['so_chuva']['peirce'], 3)} da regra só de chuva.",
-         "fonte": "projeto-mapi-ai/reports/generico/RELATORIO.md (ADR 0036)"},
-        {"id": "indice", "nome": "Índice caixa branca", "icone": "chart", "numero": f"AUC {br(lo['auc'], 3)}",
-         "unidade": "logística, fora da dobra", "status": "SO_COMPARACAO", "restritoAdmin": not ind.get("on_screen", False),
-         "texto": f"A regra \"6 h ≥ 25 mm\" dá {br(regra6h['auc'], 3)}: o índice não supera a regra simples. Aval do orientador {ind.get('orientador')}.",
-         "fonte": "projeto-mapi-ai/reports/indice/RELATORIO.md (ADR 0031)"},
-        {"id": "calibracao", "nome": "Calibração inversa", "icone": "sliders", "numero": f"{adot} κ", "unidade": "adotados",
-         "status": "SEM_KAPPA", "texto": "Ibura e CIn sem discriminação; Mascarenhas com IC de κ largo demais. Fica a faixa com fonte.",
-         "fonte": "projeto-mapi-ai/reports/calibracao/RELATORIO.md"},
-        {"id": "cqr", "nome": "CQR", "icone": "shield", "numero": "Q ≈ 0", "unidade": f"mm no q95 (|Q| ≤ {br(qmax, 4)})",
-         "status": "NADA_MUDA", "texto": "O q95 já cobre mais de 95% na média; a falha está quando a chuva forte vem.",
-         "fonte": "projeto-mapi-ai/reports/cqr/RELATORIO.md"},
+        {"id": "dia_risco", "nome": "Dia de risco", "icone": "calendar", "numero": br(dec["bss_melhor"], 3),
+         "unidade": f"BSS ({modelo}, {prazo.replace('h', ' h')})", "status": "NAO_ADOTADO",
+         "texto": f"IC 95% de {br(dec['ic95_melhor'][0], 3)} a {br(dec['ic95_melhor'][1], 3)} contém o zero: fica a climatologia.".replace("-", "−"),
+         "fonte": "ADR 0029 · projeto-mapi-ai/reports/day_risk"},
+        {"id": "goes", "nome": "Satélite GOES", "icone": "satellite", "numero": f"{sat['avisados_antes_da_chuva']} de {sat['eventos']}",
+         "unidade": "avisados antes de chover", "status": "NAO_ADOTADO",
+         "texto": f"Melhora pouco a chuva em 1 h (pinball {br(100 * ganho_sat, 1)}% menor) e não antecipa o aviso. "
+                  f"Produto aposentado pela NOAA em {noaa[:5]}.",
+         "fonte": "ADR 0033 · projeto-mapi-ai/reports/v4/rain_v2"},
+        {"id": "radar", "nome": "Radar da APAC", "icone": "radar", "numero": br(rad["acerto"], 2),
+         "unidade": f"acerto (meta {br(crit_radar, 1)})", "status": "PARADO",
+         "texto": "A leitura da imagem não reproduz os pluviômetros. Pedido 10 à APAC: legenda, geometria e histórico.",
+         "fonte": "projeto-mapi-ai/reports/radar"},
+        {"id": "balde_generico", "nome": "Balde genérico", "icone": "bucket", "numero": br(gen["generico"]["peirce"], 3),
+         "unidade": "Peirce", "status": "NAO_ADOTADO",
+         "texto": f"Contra {br(gen['hoje']['peirce'], 3)} do modelo de hoje e {br(gen['so_chuva']['peirce'], 3)} da regra só de chuva. "
+                  "Não vai nem ao modo sombra.",
+         "fonte": "ADR 0036 · projeto-mapi-ai/reports/generico"},
+        {"id": "indice", "nome": "Índice caixa branca", "icone": "chart", "numero": br(lo["auc"], 3),
+         "unidade": f"AUC (regra 6 h: {br(regra6h['auc'], 3)})", "status": "SO_COMPARACAO", "restritoAdmin": not ind.get("on_screen", False),
+         "texto": f"Logística e EBM não batem a regra de 25 mm em 6 h, com o mesmo número de falsos. Aval do orientador {ind.get('orientador')}.",
+         "fonte": "ADR 0031 · projeto-mapi-ai/reports/indice"},
+        {"id": "calibracao", "nome": "Calibração inversa", "icone": "sliders", "numero": str(adot), "unidade": "pontos com κ",
+         "status": "SEM_KAPPA",
+         "texto": "Sem discriminação em Ibura e no CIn" + (f"; em Mascarenhas, IC de {br(masc["ic95_kappa"][0], 2)} a {br(masc["ic95_kappa"][1], 2)}."
+                                                          if masc.get("ic95_kappa") else "; em Mascarenhas, IC de κ largo demais."),
+         "fonte": "PRE-REGISTRO-CALIBRACAO-INVERSA · projeto-mapi-ai/reports/calibracao"},
+        {"id": "cqr", "nome": "Ajuste conforme (CQR)", "icone": "shield", "numero": "Q ≈ 0", "unidade": f"mm (|Q| ≤ {br(qmax, 4)})",
+         "status": "NADA_MUDA",
+         "texto": f"O q95 já cobre {round(100 * media)}% na média; o problema é a chuva forte que vem "
+                  f"({round(100 * min(forte_vem))}% a {round(100 * max(forte_vem))}%). Proposta para depois: CQR por regime.",
+         "fonte": "projeto-mapi-ai/reports/cqr"},
     ]
 
 
@@ -304,16 +317,17 @@ def modelo_card(saida: Path, api: Path) -> dict:
             "texto": "ALERTA se a lâmina do cenário q50 chega a 15 cm com a capacidade máxima da faixa; ATENÇÃO se só a do "
                      "q95 chega com a capacidade mínima; SEM DADO quando falta dado.",
             "fonte": "ADR 0032 e 0035",
-            "niveis": [{"nivel": "HIGH", "texto": "q50 chega a 15 cm com Q_max"},
-                       {"nivel": "MEDIUM", "texto": "só o q95 chega a 15 cm, com Q_min"},
-                       {"nivel": "UNKNOWN", "texto": "falta dado: nunca vira \"sem alerta\""}],
+            # textos da prancha "Modelo" do canvas v55; **…** = negrito na tela
+            "niveis": [{"nivel": "HIGH", "texto": "a lâmina **provável (q50)** chega a 15 cm com a galeria na **capacidade máxima**"},
+                       {"nivel": "MEDIUM", "texto": "só a lâmina **pessimista (q95)** chega a 15 cm, com a galeria na **capacidade mínima**"},
+                       {"nivel": "UNKNOWN", "texto": "falta chuva, previsão ou terreno; nunca vira \"sem alerta\""}],
         },
         "pipeline": [
-            {"etapa": "Chuva medida", "estado": "DADO", "detalhe": "rede Cemaden/PED a 10 min, estação mais próxima"},
-            {"etapa": "Previsão de chuva", "estado": "VALIDADO", "detalhe": "rain_v1: q50 e q95 em 1, 3 e 6 h, pico de 10 min"},
-            {"etapa": "Balde a 10 min", "estado": "FISICA_SEM_CALIBRACAO", "detalhe": "capacidade em faixa com fonte, maré por passo"},
-            {"etapa": "Física por ponto", "estado": "POR_CRITERIO", "detalhe": "regras A a D só onde passaram na reconstrução"},
-            {"etapa": "Regra de 15 cm", "estado": "FIXADA_ANTES", "detalhe": "q50 = Alerta; só q95 = Atenção"},
+            {"etapa": "Chuva do ponto", "estado": "DADO", "detalhe": "estação válida a até 5 km, a cada 10 min"},
+            {"etapa": "rain_v1 + pico", "estado": "VALIDADO", "detalhe": "quantis em 1, 3 e 6 h e pico de 10 min (rain_v1p)"},
+            {"etapa": "Balde a 10 min", "estado": "FISICA_SEM_CALIBRACAO", "detalhe": "capacidade em faixa (Q_min a Q_max)"},
+            {"etapa": "Física do ponto", "estado": "POR_CRITERIO", "detalhe": "regras A a D só onde passaram no critério"},
+            {"etapa": "Regra de 15 cm", "estado": "FIXADA_ANTES", "detalhe": "alerta com q50, atenção com q95"},
         ],
         "pipelineFonte": "ADR 0030, 0032 e 0035",
         "kpis": {
