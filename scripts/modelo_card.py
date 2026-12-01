@@ -124,6 +124,17 @@ def fisica_e_regras(cfg: dict, f13: dict) -> tuple[list, dict]:
 
 # ---------------------------------------------------------------- blocos
 
+def saidas_revisao(f13: dict, cfg: dict) -> list:
+    """Pontos em revisão de terreno na Fase 13 que já não estão no `terrain-review`, com a data da segunda rodada."""
+    rel = (REP / "fase13/RELATORIO.md").read_text()
+    data = re.search(r"## Segunda rodada.*?Rodada em (\d\d)/(\d\d)/(\d{4})", rel, re.S)
+    if not data:
+        raise ValueError("data da segunda rodada não achada em reports/fase13/RELATORIO.md")
+    iso = f"{data.group(3)}-{data.group(2)}-{data.group(1)}"
+    return [{"slug": s, "nome": NOMES[s], "data": iso, "fonte": "reports/fase13/RELATORIO.md (segunda rodada); ADR 0035"}
+            for s, p in f13["pontos"].items() if p["status_terreno"] == "EM_REVISAO" and s not in cfg["revisao"]]
+
+
 def reconstrucao(f13: dict, no_nivel: dict) -> list:
     out = []
     for slug, nome in NOMES.items():
@@ -306,7 +317,8 @@ def modelo_card(saida: Path, api: Path) -> dict:
         ],
         "pipelineFonte": "ADR 0030, 0032 e 0035",
         "kpis": {
-            "pontosNoModelo": {"n": len(NOMES) - len(cfg["revisao"]), "de": len(NOMES), "emRevisao": cfg["revisao"]},
+            "pontosNoModelo": {"n": len(NOMES) - len(cfg["revisao"]), "de": len(NOMES), "emRevisao": cfg["revisao"],
+                               "sairamDaRevisao": saidas_revisao(f13, cfg)},
             "avisoChuvaForte": {"antecedenciaMin": v1["antecedenciaMin"], "avisados": v1["avisados"], "eventos": v1["eventos"]},
             "faixaPessimista": {"cobertura": cob["todas"], "quandoForteVem": cob["diagnostico_choveu_forte_depois"]},
             "passamCriterio": {"n": sum(r["passa"] for r in rec), "de": len(rec),
