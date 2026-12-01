@@ -1,0 +1,71 @@
+{
+ "regras": "reports/radar/DIAGNOSTICO.md, seções b e c",
+ "legenda": "legenda-apac-cappi-inferida-v2",
+ "b1": {
+  "imagem": "202611161145.cappi1km_trans.png",
+  "pixels_25mm_30km": 8,
+  "estacoes_no_quadro": 30,
+  "estacoes_com_bloco_10min": 0,
+  "estacoes_com_chuva_0_2": 0,
+  "figura": "figuras/estacoes_sobre_radar_202611161145.png"
+ },
+ "b2_sha": [
+  {
+   "arquivo": "202611301025.cappi1km_trans.png",
+   "sha_gravado": "31c99d0abfb0c410693886027d13c5f81eb37018d124c8ecf8c5aeffcc835063",
+   "sha_servidor": "31c99d0abfb0c410693886027d13c5f81eb37018d124c8ecf8c5aeffcc835063"
+  },
+  {
+   "arquivo": "202611301125.cappi1km_trans.png",
+   "sha_gravado": "d0558aa9f581cbac48ce81ca6c45ee1e9692d2954bb52b018572d3edbf5b6867",
+   "sha_servidor": "d0558aa9f581cbac48ce81ca6c45ee1e9692d2954bb52b018572d3edbf5b6867"
+  },
+  {
+   "arquivo": "202611301655.cappi1km_trans.png",
+   "sha_gravado": "2984df3b853bf1ae206d0ef8ababd76e09aedaa70863b05c4846fef3ffeefe36",
+   "sha_servidor": "2984df3b853bf1ae206d0ef8ababd76e09aedaa70863b05c4846fef3ffeefe36"
+  },
+  {
+   "arquivo": "202611301755.cappi1km_trans.png",
+   "sha_gravado": "431dbfce96338f3a2a31bbf3919f2c7df4bd67f05171fc8d1c4f545eb23d6c29",
+   "sha_servidor": "431dbfce96338f3a2a31bbf3919f2c7df4bd67f05171fc8d1c4f545eb23d6c29"
+  },
+  {
+   "arquivo": "202611301855.cappi1km_trans.png",
+   "sha_gravado": "915aedd157411e16a0df04c68fb14f49d058053e1e79656f24f8de3dd6a82dc5",
+   "sha_servidor": "915aedd157411e16a0df04c68fb14f49d058053e1e79656f24f8de3dd6a82dc5"
+  },
+  {
+   "arquivo": "202611302205.cappi1km_trans.png",
+   "sha_gravado": "1d084916030332798dba8c9d199a5087f7631d49a83afbe24b5a8d8e0752efa6",
+   "sha_servidor": "1d084916030332798dba8c9d199a5087f7631d49a83afbe24b5a8d8e0752efa6"
+  }
+ ],
+ "b2_iguais": 6,
+ "b2_figura": {
+  "imagem": "202611301025.cappi1km_trans.png",
+  "pixels_eco_30km": 60,
+  "figura": "figuras/gravado_x_painel_202611301025.png"
+ },
+ "c_categorias": {
+  "transparente (0)": {
+   "blocos": 58,
+   "mm": 44.1
+  },
+  "cor da legenda": {
+   "blocos": 10,
+   "mm": 9.7
+  },
+  "cinza 200,200,200": {
+   "blocos": 4,
+   "mm": 1.4
+  }
+ },
+ "c_mascara": {
+  "pixels_mascara": 0,
+  "frac_blocos_molhados_na_mascara": 0.0,
+  "imagens_com_eco_30km": 1150,
+  "pixels_mascara_com_cor_em_mais_de_5pct": 0,
+  "mascara_apagou_eco": false
+ }
+}

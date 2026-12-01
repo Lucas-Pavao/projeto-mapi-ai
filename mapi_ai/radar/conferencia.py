@@ -85,14 +85,16 @@ def _mascara(arquivos) -> np.ndarray:
     return CA.mascara_fixa([np.asarray(Image.open(p).convert("RGBA")) for p in limpas])
 
 
-def run() -> dict:
+def run(deslocamento_linhas: int = 0, saida: str = "conferencia_pluviometros.json") -> dict:
+    """deslocamento_linhas: sensibilidade exploratória (o pixel N linhas ao sul); a regra é 0."""
     est = pd.read_csv(ESTACOES, parse_dates=["ts_utc", "interval_start_utc"])
     est = est[est.source == "CEMADEN_PED"].copy()
     est["dur"] = (est.ts_utc - est.interval_start_utc).dt.total_seconds() / 60
     est = est[(est.dur >= 10) & (est.dur <= 60)]
     arquivos = sorted(CA.RADAR_DIR.glob("2026/11/*/*.cappi1km_trans.png"))
     mascara = _mascara(arquivos)
-    pos = {o: {r.canonical_id: CA.pixel_de(r.lat, r.lon, o) for r in est.drop_duplicates("canonical_id").itertuples()}
+    pos = {o: {r.canonical_id: (lambda lc: (lc[0] + deslocamento_linhas, lc[1]))(CA.pixel_de(r.lat, r.lon, o))
+               for r in est.drop_duplicates("canonical_id").itertuples()}
            for o in CA.ORIENTACOES}
     alcance = CA.dentro_do_alcance()
     # valor (lo, hi) de cada estação em cada imagem, nas duas orientações
@@ -111,7 +113,7 @@ def run() -> dict:
                     c = LG.classe(px)
                     if c is not None:
                         valores[o][(sid, t)] = c
-    res = {"metodo": __doc__.strip(), "legenda": LG.VERSAO, "legenda_inferida": LG.INFERIDA, "imagens": len(arquivos),
+    res = {"metodo": __doc__.strip(), "deslocamento_linhas": deslocamento_linhas, "legenda": LG.VERSAO, "legenda_inferida": LG.INFERIDA, "imagens": len(arquivos),
            "estacoes": int(est.canonical_id.nunique()), "pixels_mascara_fixa": int(mascara.sum()), "orientacoes": {}}
     for o in CA.ORIENTACOES:
         linhas = []
@@ -143,9 +145,13 @@ def run() -> dict:
     res["orientacao_escolhida"] = melhor
     res["pare"] = res["orientacoes"][melhor]["pare"]
     OUT.mkdir(parents=True, exist_ok=True)
-    (OUT / "conferencia_pluviometros.json").write_text(json.dumps(res, indent=1, ensure_ascii=False, default=str))
+    (OUT / saida).write_text(json.dumps(res, indent=1, ensure_ascii=False, default=str))
     return res
 
 
 if __name__ == "__main__":
-    run()
+    import sys
+    if len(sys.argv) > 1:
+        run(int(sys.argv[1]), f"conferencia_pluviometros_desloc{sys.argv[1]}.json")
+    else:
+        run()

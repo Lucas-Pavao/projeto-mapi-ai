@@ -42,3 +42,49 @@
 - Corrigir o deslocamento com estes mesmos dados é calibrar sem rótulo de alagamento, o que é permitido. Mas seria um número
   sem fonte, que a APAC poderia confirmar (geometria e legenda, pedido 10).
 - **Parei aqui.** A decisão está no PR.
+
+# Prompt de 08/12 (sem API paga): blocos B1 e B2 (30/11/2026, noite)
+
+## B1 — Legenda e máscara
+
+- **Legenda v2:** `legenda-apac-cappi-inferida-v2`, com 15 classes.
+  - As duas do topo nunca apareceram nas imagens de 12/11 a 30/11. A cor delas veio da própria legenda
+    (`legenda_radar_apac.png`, SHA `badc7ad0…`): 194,0,0 para 213–365 mm/h e 255,0,255 para ≥ 365 mm/h. Ficam marcadas
+    `NAO_OBSERVADAS`.
+  - O valor de cada pixel é o limite inferior da classe (`legenda.valor`).
+- **As cores da legenda não são as das imagens.** Por exemplo, a legenda usa 170,255,255 e a imagem 165,255,255. O casamento
+  segue inferido.
+- **Máscara fixa:** são os pixels coloridos em ≥ 90% das 20 imagens com menos pixels visíveis (`campo.mascara_fixa`), mais o
+  que fica fora dos 250 km.
+- **Só Chã Grande, sem mosaico:** em 847 imagens (uma em cada 3), o eco colorido vai no máximo a **252,8 km** do radar, ou
+  seja, a borda do círculo de 250 km mais cerca de um pixel e o erro de posição. Não há eco além disso.
+- **Teste:** a imagem de 13/11 12h05 (SHA `97f41d30…`) tem a contagem por classe fixada no teste. O extrato não trazia
+  contagem por imagem, então a referência é a contagem de 30/11. Cor desconhecida vira "sem valor".
+
+## B2 — Conferência radar × pluviômetro: **PARE**
+
+O prompt pede a classe do radar no pixel da estação contra a chuva medida nos mesmos 10 min. Na PED, blocos de 10 min só
+existem quando chove; em tempo seco os blocos são de 60 min. A tabela traz os dois.
+
+| Comparação | Blocos | Acerto | POD | Razão de volume radar ÷ pluviômetro |
+|---|---|---|---|---|
+| Mesmos 10 min (pedido do prompt) | 88 | **0,31** | 0,10 | **0,06** |
+| Blocos de 10 a 60 min | 9.384 | 0,98 (quase tudo seco) | 0,07 | 0,29 |
+| Sensibilidade, 4 linhas ao sul, mesmos 10 min | 92 | 0,38 | 0,21 | 0,22 |
+
+**Viés por faixa do pluviômetro.** Na mediana, o radar marca **0 mm/h em todas as faixas**, inclusive em 4 blocos de 15 a
+43 mm/h, mesmo com o deslocamento:
+
+| Faixa medida no pluviômetro | Blocos | Mediana no pluviômetro | Mediana no radar |
+|---|---|---|---|
+| 0 a 0,5 mm/h | 61 | 0,3 mm/h | 0 |
+| 0,5 a 2 mm/h | 64 | 1,2 mm/h | 0 |
+| 2 a 5 mm/h | 29 | 3,5 mm/h | 0 |
+| 5 a 15 mm/h | 17 | 7,2 mm/h | 0 |
+| 15 a 43 mm/h | 4 | 19,5 mm/h | 0 |
+
+As duas condições do PARE do prompt disparam: acerto abaixo de 0,7 e viés de ordem de grandeza. **A legenda, a posição ou as
+duas podem estar erradas, e a demo não deve ir para a apresentação.** B3 a B5 não foram rodados.
+
+Fontes: `reports/radar/conferencia_pluviometros.json` e `conferencia_pluviometros_desloc4.json`
+(`python -m mapi_ai.radar.conferencia [linhas]`).

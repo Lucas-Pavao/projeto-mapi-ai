@@ -1,0 +1,3 @@
+# Só para o radar offline (mapi_ai/radar, scripts/radar): não vai na imagem da IA.
+-r requirements.txt
+opencv-python-headless==5.1.0.95
