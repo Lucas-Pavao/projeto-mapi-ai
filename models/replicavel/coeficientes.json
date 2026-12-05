@@ -1,0 +1,14 @@
+{
+ "alfa": -6.2042,
+ "chuva_6h_10mm": 0.6091,
+ "chuva_x_susc": 0.2622,
+ "saida_m": -0.1277,
+ "u_ponto": {
+  "AGAMENON_DERBY": 0.19,
+  "AV_RECIFE_IBURA": 0.5304,
+  "CIN_UFPE": 0.0448,
+  "JABOATAO_CENTRO": -1.3077,
+  "MASCARENHAS_IMBIRIBEIRA": 0.4805
+ },
+ "tau": 1.0
+}
