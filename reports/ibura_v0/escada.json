@@ -1,0 +1,211 @@
+{
+ "serie": "MAIS_PROXIMA (Ibura)",
+ "mediana_preamar_diaria_max_m": 2.1,
+ "fracao_dias_preamar_ge_1_86": 0.823,
+ "eventos": [
+  {
+   "data": "2022-05-25",
+   "ref_local": "15:00",
+   "periodo": "tarde",
+   "fonte": "Folha PE",
+   "confiabilidade": "verificado na fonte do relatório",
+   "chuva_24h_mm": 153.4,
+   "nulos_24h": 0,
+   "chuva_6h_mm": 9.2,
+   "max_6h_nas_36h_mm": 75.6,
+   "max_60min_nas_36h_mm": 24.8,
+   "primeira_6h_ge_25": {
+    "hora_local": "24/05 17:50",
+    "antes_da_ref_h": 21.2
+   },
+   "primeira_r60_ge_25_15": null,
+   "preamares": [
+    {
+     "hora_local": "25/05 12:47",
+     "h_m": 2.1
+    }
+   ]
+  },
+  {
+   "data": "2022-05-28",
+   "ref_local": "12:00",
+   "periodo": "dia",
+   "fonte": "APAC/Cemaden (chuva extrema)",
+   "confiabilidade": "verificado na fonte do relatório",
+   "chuva_24h_mm": 211.6,
+   "nulos_24h": 0,
+   "chuva_6h_mm": 76.6,
+   "max_6h_nas_36h_mm": 130.0,
+   "max_60min_nas_36h_mm": 43.8,
+   "primeira_6h_ge_25": {
+    "hora_local": "27/05 19:20",
+    "antes_da_ref_h": 16.7
+   },
+   "primeira_r60_ge_25_15": {
+    "hora_local": "28/05 02:10",
+    "antes_da_ref_h": 9.8
+   },
+   "preamares": [
+    {
+     "hora_local": "28/05 02:24",
+     "h_m": 2.1
+    },
+    {
+     "hora_local": "28/05 14:47",
+     "h_m": 2.2
+    }
+   ]
+  },
+  {
+   "data": "2022-07-11",
+   "ref_local": "09:00",
+   "periodo": "manhã",
+   "fonte": "notícia; pane nas 3 bombas",
+   "confiabilidade": "verificado na fonte do relatório",
+   "chuva_24h_mm": 0.6,
+   "nulos_24h": 52,
+   "chuva_6h_mm": 0.0,
+   "max_6h_nas_36h_mm": 5.8,
+   "max_60min_nas_36h_mm": 0.2,
+   "primeira_6h_ge_25": null,
+   "primeira_r60_ge_25_15": null,
+   "preamares": [
+    {
+     "hora_local": "11/07 01:26",
+     "h_m": 2.1
+    },
+    {
+     "hora_local": "11/07 14:02",
+     "h_m": 2.2
+    }
+   ]
+  },
+  {
+   "data": "2025-02-06",
+   "ref_local": "09:00",
+   "periodo": "manhã",
+   "fonte": "Folha PE",
+   "confiabilidade": "verificado na fonte do relatório",
+   "chuva_24h_mm": 132.1,
+   "nulos_24h": 0,
+   "chuva_6h_mm": 25.7,
+   "max_6h_nas_36h_mm": 44.0,
+   "max_60min_nas_36h_mm": 8.4,
+   "primeira_6h_ge_25": {
+    "hora_local": "05/02 11:00",
+    "antes_da_ref_h": 22.0
+   },
+   "primeira_r60_ge_25_15": null,
+   "preamares": [
+    {
+     "hora_local": "05/02 22:02",
+     "h_m": 1.87
+    },
+    {
+     "hora_local": "06/02 10:34",
+     "h_m": 1.77
+    }
+   ]
+  },
+  {
+   "data": "2025-05-15",
+   "ref_local": "12:00",
+   "periodo": "dia",
+   "fonte": "Prefeitura",
+   "confiabilidade": "verificado na fonte do relatório",
+   "chuva_24h_mm": 79.6,
+   "nulos_24h": 0,
+   "chuva_6h_mm": 7.6,
+   "max_6h_nas_36h_mm": 57.9,
+   "max_60min_nas_36h_mm": 11.8,
+   "primeira_6h_ge_25": {
+    "hora_local": "14/05 20:10",
+    "antes_da_ref_h": 15.8
+   },
+   "primeira_r60_ge_25_15": null,
+   "preamares": [
+    {
+     "hora_local": "15/05 05:14",
+     "h_m": 2.15
+    },
+    {
+     "hora_local": "15/05 17:42",
+     "h_m": 2.05
+    }
+   ]
+  },
+  {
+   "data": "2026-04-24",
+   "ref_local": "10:06",
+   "periodo": "manhã",
+   "fonte": "agregador",
+   "confiabilidade": "parcialmente verificado",
+   "chuva_24h_mm": 92.0,
+   "nulos_24h": 0,
+   "chuva_6h_mm": 0.6,
+   "max_6h_nas_36h_mm": 85.7,
+   "max_60min_nas_36h_mm": 33.2,
+   "primeira_6h_ge_25": {
+    "hora_local": "23/04 18:00",
+    "antes_da_ref_h": 16.1
+   },
+   "primeira_r60_ge_25_15": {
+    "hora_local": "23/04 20:20",
+    "antes_da_ref_h": 13.8
+   },
+   "preamares": [
+    {
+     "hora_local": "24/04 10:16",
+     "h_m": 1.86
+    }
+   ]
+  },
+  {
+   "data": "2026-06-26",
+   "ref_local": "12:00",
+   "periodo": "sem período",
+   "fonte": "agregador, ano inferido",
+   "confiabilidade": "incerto",
+   "chuva_24h_mm": 36.7,
+   "nulos_24h": 0,
+   "chuva_6h_mm": 3.5,
+   "max_6h_nas_36h_mm": 24.7,
+   "max_60min_nas_36h_mm": 11.6,
+   "primeira_6h_ge_25": null,
+   "primeira_r60_ge_25_15": null,
+   "preamares": [
+    {
+     "hora_local": "26/06 01:25",
+     "h_m": 1.91
+    },
+    {
+     "hora_local": "26/06 13:47",
+     "h_m": 1.89
+    }
+   ]
+  },
+  {
+   "data": "2026-07-23",
+   "ref_local": "03:00",
+   "periodo": "madrugada",
+   "fonte": "agregador, ano inferido",
+   "confiabilidade": "incerto",
+   "chuva_24h_mm": 48.4,
+   "nulos_24h": 0,
+   "chuva_6h_mm": 33.7,
+   "max_6h_nas_36h_mm": 43.0,
+   "max_60min_nas_36h_mm": 22.6,
+   "primeira_6h_ge_25": {
+    "hora_local": "22/07 23:30",
+    "antes_da_ref_h": 3.5
+   },
+   "primeira_r60_ge_25_15": null,
+   "preamares": [
+    {
+     "hora_local": "22/07 22:51",
+     "h_m": 1.72
+    }
+   ]
+  }
+ ]
+}
