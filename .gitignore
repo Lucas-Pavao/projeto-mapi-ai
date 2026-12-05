@@ -21,3 +21,8 @@ data/rain/dataset_*.pkl.gz
 data/rain_v3/*.pkl.gz
 data/rain_v3/simulacao/
 models/rain_v3/simulacao/
+# Onda 19: variantes de raio do rain (só comparação; regeneram com MAPI_RAIN_VERSION=rain_r3|rain_r2)
+data/rain_r2/
+data/rain_r3/
+models/rain_r2/
+models/rain_r3/

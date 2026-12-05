@@ -18,11 +18,19 @@ VARIANTES = {
                 "reports": ROOT / "reports" / "v4" / "rain"},
     "rain_v3": {"metodo": "MAIS_PROXIMA", "data": ROOT / "data" / "rain_v3", "models": ROOT / "models" / "rain_v3",
                 "reports": ROOT / "reports" / "rain_v3"},
+    # Onda 19 (projeto-mapi-api/docs/PRE-REGISTRO-RAIO-RAIN.md): o desenho do rain_v1 com raio menor. Só comparação.
+    "rain_r3": {"metodo": "MAXIMO", "near_km": 3.0, "data": ROOT / "data" / "rain_r3", "models": ROOT / "models" / "rain_r3",
+                "reports": ROOT / "reports" / "rain_r3"},
+    "rain_r2": {"metodo": "MAXIMO", "near_km": 2.0, "data": ROOT / "data" / "rain_r2", "models": ROOT / "models" / "rain_r2",
+                "reports": ROOT / "reports" / "rain_r2"},
 }
 MODEL_VERSION = os.environ.get("MAPI_RAIN_VERSION", "rain_v1")
 if MODEL_VERSION not in VARIANTES:
     raise ValueError(f"MAPI_RAIN_VERSION desconhecida: {MODEL_VERSION}")
 METODO_PONTO = VARIANTES[MODEL_VERSION]["metodo"]
+NEAR_KM = VARIANTES[MODEL_VERSION].get("near_km", 5.0)
+from mapi_ai.rain import features as _F  # noqa: E402  (features não importa config: sem ciclo)
+_F.NEAR_KM = NEAR_KM
 INPUT_DIR = ROOT / "data" / "rain"                  # leituras, estações e Open-Meteo: as mesmas nas duas variantes
 DATA_DIR = VARIANTES[MODEL_VERSION]["data"]
 MODELS_DIR = VARIANTES[MODEL_VERSION]["models"]

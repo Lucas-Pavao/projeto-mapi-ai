@@ -19,6 +19,7 @@ import pandas as pd
 
 SLOT = pd.Timedelta("10min")
 NEAR_KM = 5.0
+FALLBACK_KM = 5.0   # regra de falta das variantes de raio menor (rain_r3, rain_r2)
 MAX_KM = 40.0
 WET_MM = 0.2          # estação "com chuva" numa janela
 ONSET_MM = 0.4        # início: intervalo de 10 min com 0,4 mm ou mais depois de 2 h secas
@@ -53,6 +54,9 @@ def station_geometry(stations: pd.DataFrame, lat: float, lon: float) -> pd.DataF
     g["km"] = [km(lat, lon, a, b) for a, b in zip(g.lat, g.lon)]
     g["sector"] = [sector(lat, lon, a, b) for a, b in zip(g.lat, g.lon)]
     g["near"] = g.km <= NEAR_KM
+    if NEAR_KM < FALLBACK_KM and not g.near.any():
+        # raio menor que 5 km sem estação (onda 19, PRE-REGISTRO-RAIO-RAIN): cai na mais próxima a até 5 km
+        g.loc[g.km.idxmin(), "near"] = bool(g.km.min() <= FALLBACK_KM) if len(g) else False
     return g[g.km <= MAX_KM].sort_values("km").reset_index(drop=True)
 
 
