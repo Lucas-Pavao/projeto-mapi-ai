@@ -461,3 +461,16 @@ Não são correções feitas, apenas coisas que vale entender se alguém pergunt
 7. `avaliacao/balde.py` — o modelo físico (curto, ~70 linhas)
 8. `avaliacao/gerar_escores.py` e `avaliar_h1_h2.py` — a avaliação científica
 9. `projeto-mapi-api/docs/MEMO-ESCASSEZ-DE-ROTULO.md`, `MODELAGEM-IA.md`, `INTERPRETACAO-F1.md` — o raciocínio por trás
+
+## 11. Onda 19 — modelo replicável e relatórios para download (05/12/2026)
+
+- `mapi_ai/replicavel/gatilho.py`: chuva do ponto em 1, 3, 6, 24 e 72 h e os picos de 30 e 60 min, igual para todos os pontos.
+- `mapi_ai/replicavel/suscetibilidade.py`: lugares citados pela CTTU contra a malha do OSM. O HAND separa melhor (AUC 0,775).
+- `mapi_ai/replicavel/modelo.py` e `run.py`:
+  - logística hierárquica com 3 coeficientes e um intercepto por ponto;
+  - teste de deixar um ponto de fora;
+  - **não passou** (`reports/replicavel/RELATORIO.md`).
+- `mapi_ai/rain/raio.py`: o raio de 3 ou 2 km não ajuda o `rain`; a estação mais próxima (`rain_v3`) ajuda
+  (`reports/rain_raio/`).
+- `mapi_ai/relatorios.py`: `/v1/relatorios` e `/v1/datasets`, só leitura, com catálogo fechado. A API expõe em
+  `/api/relatorios` e `/api/datasets` (ADMIN).
