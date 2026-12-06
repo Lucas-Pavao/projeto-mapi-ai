@@ -1,0 +1,403 @@
+{
+ "pre_registro": "projeto-mapi-api/docs/PRE-REGISTRO-RAIO-RAIN.md",
+ "regua": "MAIS_PROXIMA (linhas do rain_v3)",
+ "linhas_teste": 328964,
+ "linhas_valid": 282184,
+ "dias_teste": 458,
+ "linhas_teste_forte_1h": 69,
+ "modelos": {
+  "gb_rede_om": {
+   "R5": {
+    "pinball_teste": 0.3282,
+    "pr_auc_forte_1h": 0.0484,
+    "aviso_forte_1h_teste": {
+     "limiar": 0.1897,
+     "pod": 0.174,
+     "far": 0.898,
+     "csi": 0.069,
+     "acertos": 12,
+     "falsos": 106,
+     "perdidos": 57
+    }
+   },
+   "R3": {
+    "pinball_teste": 0.3306,
+    "pr_auc_forte_1h": 0.0412,
+    "aviso_forte_1h_teste": {
+     "limiar": 0.1432,
+     "pod": 0.13,
+     "far": 0.905,
+     "csi": 0.058,
+     "acertos": 9,
+     "falsos": 86,
+     "perdidos": 60
+    },
+    "dif_pinball_vs_R5": {
+     "dif": 0.0024,
+     "ic95": [
+      -0.0059,
+      0.0101
+     ]
+    },
+    "dif_pr_auc_vs_R5": {
+     "dif": -0.0072,
+     "ic95": [
+      -0.041,
+      0.0138
+     ]
+    }
+   },
+   "R2": {
+    "pinball_teste": 0.3647,
+    "pr_auc_forte_1h": 0.0188,
+    "aviso_forte_1h_teste": {
+     "limiar": 0.0932,
+     "pod": 0.116,
+     "far": 0.928,
+     "csi": 0.047,
+     "acertos": 8,
+     "falsos": 103,
+     "perdidos": 61
+    },
+    "dif_pinball_vs_R5": {
+     "dif": 0.0365,
+     "ic95": [
+      0.027,
+      0.0458
+     ]
+    },
+    "dif_pr_auc_vs_R5": {
+     "dif": -0.0296,
+     "ic95": [
+      -0.0739,
+      -0.0023
+     ]
+    }
+   },
+   "R0": {
+    "pinball_teste": 0.236,
+    "pr_auc_forte_1h": 0.0992,
+    "aviso_forte_1h_teste": {
+     "limiar": 0.0811,
+     "pod": 0.232,
+     "far": 0.899,
+     "csi": 0.076,
+     "acertos": 16,
+     "falsos": 142,
+     "perdidos": 53
+    },
+    "dif_pinball_vs_R5": {
+     "dif": -0.0922,
+     "ic95": [
+      -0.1016,
+      -0.0838
+     ]
+    },
+    "dif_pr_auc_vs_R5": {
+     "dif": 0.0508,
+     "ic95": [
+      -0.0147,
+      0.0998
+     ]
+    }
+   },
+   "por_ponto": {
+    "AGAMENON_DERBY": {
+     "R5": {
+      "pinball": 0.3737,
+      "pr_auc_forte_1h": 0.0271
+     },
+     "R3": {
+      "pinball": 0.3284,
+      "pr_auc_forte_1h": 0.0326
+     },
+     "R2": {
+      "pinball": 0.3504,
+      "pr_auc_forte_1h": 0.0165
+     },
+     "R0": {
+      "pinball": 0.3244,
+      "pr_auc_forte_1h": 0.0223
+     },
+     "linhas_forte_1h": 21
+    },
+    "AV_RECIFE_IBURA": {
+     "R5": {
+      "pinball": 0.3317,
+      "pr_auc_forte_1h": 0.2012
+     },
+     "R3": {
+      "pinball": 0.2859,
+      "pr_auc_forte_1h": 0.2289
+     },
+     "R2": {
+      "pinball": 0.4451,
+      "pr_auc_forte_1h": 0.0658
+     },
+     "R0": {
+      "pinball": 0.2762,
+      "pr_auc_forte_1h": 0.2646
+     },
+     "linhas_forte_1h": 21
+    },
+    "CIN_UFPE": {
+     "R5": {
+      "pinball": 0.3302,
+      "pr_auc_forte_1h": 0.146
+     },
+     "R3": {
+      "pinball": 0.5503,
+      "pr_auc_forte_1h": 0.1629
+     },
+     "R2": {
+      "pinball": 0.4879,
+      "pr_auc_forte_1h": 0.0771
+     },
+     "R0": {
+      "pinball": 0.198,
+      "pr_auc_forte_1h": 0.2749
+     },
+     "linhas_forte_1h": 13
+    },
+    "JABOATAO_CENTRO": {
+     "R5": {
+      "pinball": 0.3208,
+      "pr_auc_forte_1h": 0.0153
+     },
+     "R3": {
+      "pinball": 0.2776,
+      "pr_auc_forte_1h": 0.0041
+     },
+     "R2": {
+      "pinball": 0.3048,
+      "pr_auc_forte_1h": 0.0036
+     },
+     "R0": {
+      "pinball": 0.1949,
+      "pr_auc_forte_1h": 0.004
+     },
+     "linhas_forte_1h": 11
+    },
+    "MASCARENHAS_IMBIRIBEIRA": {
+     "R5": {
+      "pinball": 0.2846,
+      "pr_auc_forte_1h": 0.0003
+     },
+     "R3": {
+      "pinball": 0.2108,
+      "pr_auc_forte_1h": 0.0003
+     },
+     "R2": {
+      "pinball": 0.2354,
+      "pr_auc_forte_1h": 0.0004
+     },
+     "R0": {
+      "pinball": 0.1864,
+      "pr_auc_forte_1h": 0.0003
+     },
+     "linhas_forte_1h": 3
+    }
+   }
+  },
+  "gb_rede": {
+   "R5": {
+    "pinball_teste": 0.3249,
+    "pr_auc_forte_1h": 0.0395,
+    "aviso_forte_1h_teste": {
+     "limiar": 0.1976,
+     "pod": 0.159,
+     "far": 0.919,
+     "csi": 0.057,
+     "acertos": 11,
+     "falsos": 124,
+     "perdidos": 58
+    }
+   },
+   "R3": {
+    "pinball_teste": 0.3412,
+    "pr_auc_forte_1h": 0.0417,
+    "aviso_forte_1h_teste": {
+     "limiar": 0.1423,
+     "pod": 0.174,
+     "far": 0.882,
+     "csi": 0.075,
+     "acertos": 12,
+     "falsos": 90,
+     "perdidos": 57
+    },
+    "dif_pinball_vs_R5": {
+     "dif": 0.0163,
+     "ic95": [
+      0.0084,
+      0.0233
+     ]
+    },
+    "dif_pr_auc_vs_R5": {
+     "dif": 0.0022,
+     "ic95": [
+      -0.0108,
+      0.0152
+     ]
+    }
+   },
+   "R2": {
+    "pinball_teste": 0.3647,
+    "pr_auc_forte_1h": 0.0172,
+    "aviso_forte_1h_teste": {
+     "limiar": 0.0924,
+     "pod": 0.058,
+     "far": 0.965,
+     "csi": 0.022,
+     "acertos": 4,
+     "falsos": 110,
+     "perdidos": 65
+    },
+    "dif_pinball_vs_R5": {
+     "dif": 0.0399,
+     "ic95": [
+      0.0298,
+      0.0496
+     ]
+    },
+    "dif_pr_auc_vs_R5": {
+     "dif": -0.0223,
+     "ic95": [
+      -0.0409,
+      -0.0024
+     ]
+    }
+   },
+   "R0": {
+    "pinball_teste": 0.2437,
+    "pr_auc_forte_1h": 0.1075,
+    "aviso_forte_1h_teste": {
+     "limiar": 0.0793,
+     "pod": 0.246,
+     "far": 0.896,
+     "csi": 0.079,
+     "acertos": 17,
+     "falsos": 146,
+     "perdidos": 52
+    },
+    "dif_pinball_vs_R5": {
+     "dif": -0.0811,
+     "ic95": [
+      -0.0899,
+      -0.073
+     ]
+    },
+    "dif_pr_auc_vs_R5": {
+     "dif": 0.068,
+     "ic95": [
+      -0.0094,
+      0.1438
+     ]
+    }
+   },
+   "por_ponto": {
+    "AGAMENON_DERBY": {
+     "R5": {
+      "pinball": 0.3736,
+      "pr_auc_forte_1h": 0.0276
+     },
+     "R3": {
+      "pinball": 0.3341,
+      "pr_auc_forte_1h": 0.0363
+     },
+     "R2": {
+      "pinball": 0.3547,
+      "pr_auc_forte_1h": 0.0158
+     },
+     "R0": {
+      "pinball": 0.3315,
+      "pr_auc_forte_1h": 0.024
+     },
+     "linhas_forte_1h": 21
+    },
+    "AV_RECIFE_IBURA": {
+     "R5": {
+      "pinball": 0.3314,
+      "pr_auc_forte_1h": 0.1602
+     },
+     "R3": {
+      "pinball": 0.292,
+      "pr_auc_forte_1h": 0.2201
+     },
+     "R2": {
+      "pinball": 0.4722,
+      "pr_auc_forte_1h": 0.0636
+     },
+     "R0": {
+      "pinball": 0.2873,
+      "pr_auc_forte_1h": 0.2508
+     },
+     "linhas_forte_1h": 21
+    },
+    "CIN_UFPE": {
+     "R5": {
+      "pinball": 0.3275,
+      "pr_auc_forte_1h": 0.1226
+     },
+     "R3": {
+      "pinball": 0.593,
+      "pr_auc_forte_1h": 0.1508
+     },
+     "R2": {
+      "pinball": 0.5015,
+      "pr_auc_forte_1h": 0.0653
+     },
+     "R0": {
+      "pinball": 0.2159,
+      "pr_auc_forte_1h": 0.2815
+     },
+     "linhas_forte_1h": 13
+    },
+    "JABOATAO_CENTRO": {
+     "R5": {
+      "pinball": 0.316,
+      "pr_auc_forte_1h": 0.0103
+     },
+     "R3": {
+      "pinball": 0.2778,
+      "pr_auc_forte_1h": 0.0043
+     },
+     "R2": {
+      "pinball": 0.28,
+      "pr_auc_forte_1h": 0.0038
+     },
+     "R0": {
+      "pinball": 0.1994,
+      "pr_auc_forte_1h": 0.0036
+     },
+     "linhas_forte_1h": 11
+    },
+    "MASCARENHAS_IMBIRIBEIRA": {
+     "R5": {
+      "pinball": 0.2761,
+      "pr_auc_forte_1h": 0.0004
+     },
+     "R3": {
+      "pinball": 0.2095,
+      "pr_auc_forte_1h": 0.0003
+     },
+     "R2": {
+      "pinball": 0.2154,
+      "pr_auc_forte_1h": 0.0003
+     },
+     "R0": {
+      "pinball": 0.1846,
+      "pr_auc_forte_1h": 0.0003
+     },
+     "linhas_forte_1h": 3
+    }
+   }
+  }
+ },
+ "decisao": {
+  "vencedora": "R0",
+  "melhoram": [
+   "R0"
+  ],
+  "motivo": "melhora sem custo"
+ }
+}
