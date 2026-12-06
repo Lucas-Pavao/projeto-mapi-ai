@@ -6,7 +6,8 @@ alagamento saíram do serviço; os artefatos e relatórios ficam no git e em rep
 - POST /v1/flood/forecast  alerta de alagamento por regressão + física (mapi_ai/flood), experimental;
 - POST /v1/bucket/point10  balde M1a a 10 min (físico, sem treino);
 - POST /v1/simulate/bucket balde M1a horário, ilustrativo (ADR 0014);
-- GET  /health             versões (rain_v1, balde, alerta) e commit do código.
+- GET  /health             versões (rain_v1, balde, alerta) e commit do código;
+- GET  /v1/relatorios, /v1/datasets  relatórios e datasets para download (mapi_ai/relatorios.py; a API expõe só para ADMIN).
 
 Removidos em 21/11: POST /v1/predict/flood (logreg_v3; xgb_v2 e o XGBoost legado como reserva; a LSTM do nível do
 rio, que a rota nunca alcançava).
@@ -46,6 +47,9 @@ except Exception as e:
     print(f"previsão de chuva em sombra não carregada ({e}).")
 
 app = FastAPI(title="MAPI AI", version="2.0")
+
+from mapi_ai.relatorios import router as relatorios_router  # noqa: E402
+app.include_router(relatorios_router)
 
 
 from dataclasses import asdict
