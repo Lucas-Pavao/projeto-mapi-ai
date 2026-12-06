@@ -1,0 +1,1672 @@
+{
+ "pre_registro": "projeto-mapi-api/docs/PRE-REGISTRO-MODELO-REPLICAVEL.md",
+ "dataset_sha256": "da356c924d2b82d2fbb01f6de7fdee7d2c6d8ba8fbecba8cd1da48d63ea95f31",
+ "ponto_dias": 4715,
+ "positivos": 38,
+ "positivos_por_ponto": {
+  "AGAMENON_DERBY": 10,
+  "AV_RECIFE_IBURA": 11,
+  "CIN_UFPE": 6,
+  "JABOATAO_CENTRO": 0,
+  "MASCARENHAS_IMBIRIBEIRA": 11
+ },
+ "suscetibilidade_pontos": {
+  "AGAMENON_DERBY": 0.8466,
+  "AV_RECIFE_IBURA": 0.8904,
+  "CIN_UFPE": 0.2822,
+  "JABOATAO_CENTRO": 0.2247,
+  "MASCARENHAS_IMBIRIBEIRA": 0.8986
+ },
+ "saida_media_por_ponto": {
+  "AGAMENON_DERBY": -1.308,
+  "AV_RECIFE_IBURA": -0.185,
+  "CIN_UFPE": -2.0,
+  "JABOATAO_CENTRO": -2.0,
+  "MASCARENHAS_IMBIRIBEIRA": -1.048
+ },
+ "lopo": {
+  "tau_1": {
+   "AV_RECIFE_IBURA": {
+    "limiar": 0.0098,
+    "ponto_dias": 972,
+    "positivos": 11,
+    "meses": 31.9,
+    "modelo": {
+     "acertos": 8,
+     "falsos": 24,
+     "perdidos": 3,
+     "pod": 0.727,
+     "pod_ic95": [
+      0.39,
+      0.94
+     ],
+     "far": 0.75,
+     "far_ic95": [
+      0.566,
+      0.885
+     ],
+     "csi": 0.229,
+     "peirce": 0.702,
+     "falsos_por_ponto_mes": 0.752
+    },
+    "coef_treino": {
+     "alfa": -6.5986,
+     "chuva_6h_10mm": 0.5703,
+     "chuva_x_susc": 0.0099,
+     "saida_m": -0.1999,
+     "u_ponto": {
+      "AGAMENON_DERBY": 0.7448,
+      "CIN_UFPE": 0.2162,
+      "JABOATAO_CENTRO": -1.232,
+      "MASCARENHAS_IMBIRIBEIRA": 0.2049
+     },
+     "tau": 1.0
+    },
+    "pr_auc": 0.313,
+    "linhas_de_base": {
+     "regra_6h": {
+      "acertos": 8,
+      "falsos": 44,
+      "perdidos": 3,
+      "pod": 0.727,
+      "pod_ic95": [
+       0.39,
+       0.94
+      ],
+      "far": 0.846,
+      "far_ic95": [
+       0.719,
+       0.931
+      ],
+      "csi": 0.145,
+      "peirce": 0.681,
+      "falsos_por_ponto_mes": 1.378
+     },
+     "r60": {
+      "acertos": 2,
+      "falsos": 14,
+      "perdidos": 9,
+      "pod": 0.182,
+      "pod_ic95": [
+       0.023,
+       0.518
+      ],
+      "far": 0.875,
+      "far_ic95": [
+       0.617,
+       0.984
+      ],
+      "csi": 0.08,
+      "peirce": 0.167,
+      "falsos_por_ponto_mes": 0.438
+     },
+     "nunca": {
+      "acertos": 0,
+      "falsos": 0,
+      "perdidos": 11,
+      "pod": 0.0,
+      "pod_ic95": [
+       0.0,
+       0.285
+      ],
+      "far": null,
+      "far_ic95": [
+       null,
+       null
+      ],
+      "csi": 0.0,
+      "peirce": 0.0,
+      "falsos_por_ponto_mes": 0.0
+     }
+    },
+    "dif_peirce_vs_regra": {
+     "dif": 0.021,
+     "ic95": [
+      0.013,
+      0.03
+     ]
+    }
+   },
+   "MASCARENHAS_IMBIRIBEIRA": {
+    "limiar": 0.0124,
+    "ponto_dias": 968,
+    "positivos": 11,
+    "meses": 31.8,
+    "modelo": {
+     "acertos": 8,
+     "falsos": 29,
+     "perdidos": 3,
+     "pod": 0.727,
+     "pod_ic95": [
+      0.39,
+      0.94
+     ],
+     "far": 0.784,
+     "far_ic95": [
+      0.618,
+      0.902
+     ],
+     "csi": 0.2,
+     "peirce": 0.697,
+     "falsos_por_ponto_mes": 0.912
+    },
+    "coef_treino": {
+     "alfa": -6.1564,
+     "chuva_6h_10mm": 0.6121,
+     "chuva_x_susc": 0.2142,
+     "saida_m": 0.0213,
+     "u_ponto": {
+      "AGAMENON_DERBY": 0.3604,
+      "AV_RECIFE_IBURA": 0.5575,
+      "CIN_UFPE": 0.2228,
+      "JABOATAO_CENTRO": -1.2022
+     },
+     "tau": 1.0
+    },
+    "pr_auc": 0.299,
+    "linhas_de_base": {
+     "regra_6h": {
+      "acertos": 8,
+      "falsos": 31,
+      "perdidos": 3,
+      "pod": 0.727,
+      "pod_ic95": [
+       0.39,
+       0.94
+      ],
+      "far": 0.795,
+      "far_ic95": [
+       0.635,
+       0.907
+      ],
+      "csi": 0.19,
+      "peirce": 0.695,
+      "falsos_por_ponto_mes": 0.975
+     },
+     "r60": {
+      "acertos": 3,
+      "falsos": 8,
+      "perdidos": 8,
+      "pod": 0.273,
+      "pod_ic95": [
+       0.06,
+       0.61
+      ],
+      "far": 0.727,
+      "far_ic95": [
+       0.39,
+       0.94
+      ],
+      "csi": 0.158,
+      "peirce": 0.264,
+      "falsos_por_ponto_mes": 0.252
+     },
+     "nunca": {
+      "acertos": 0,
+      "falsos": 0,
+      "perdidos": 11,
+      "pod": 0.0,
+      "pod_ic95": [
+       0.0,
+       0.285
+      ],
+      "far": null,
+      "far_ic95": [
+       null,
+       null
+      ],
+      "csi": 0.0,
+      "peirce": 0.0,
+      "falsos_por_ponto_mes": 0.0
+     }
+    },
+    "dif_peirce_vs_regra": {
+     "dif": 0.002,
+     "ic95": [
+      0.0,
+      0.005
+     ]
+    }
+   },
+   "AGAMENON_DERBY": {
+    "limiar": 0.0125,
+    "ponto_dias": 997,
+    "positivos": 10,
+    "meses": 32.8,
+    "modelo": {
+     "acertos": 9,
+     "falsos": 41,
+     "perdidos": 1,
+     "pod": 0.9,
+     "pod_ic95": [
+      0.555,
+      0.997
+     ],
+     "far": 0.82,
+     "far_ic95": [
+      0.686,
+      0.914
+     ],
+     "csi": 0.176,
+     "peirce": 0.858,
+     "falsos_por_ponto_mes": 1.252
+    },
+    "coef_treino": {
+     "alfa": -6.1045,
+     "chuva_6h_10mm": 0.6547,
+     "chuva_x_susc": 0.3273,
+     "saida_m": 0.1281,
+     "u_ponto": {
+      "AV_RECIFE_IBURA": 0.3065,
+      "CIN_UFPE": 0.3139,
+      "JABOATAO_CENTRO": -1.1384,
+      "MASCARENHAS_IMBIRIBEIRA": 0.4572
+     },
+     "tau": 1.0
+    },
+    "pr_auc": 0.265,
+    "linhas_de_base": {
+     "regra_6h": {
+      "acertos": 9,
+      "falsos": 36,
+      "perdidos": 1,
+      "pod": 0.9,
+      "pod_ic95": [
+       0.555,
+       0.997
+      ],
+      "far": 0.8,
+      "far_ic95": [
+       0.654,
+       0.904
+      ],
+      "csi": 0.196,
+      "peirce": 0.864,
+      "falsos_por_ponto_mes": 1.099
+     },
+     "r60": {
+      "acertos": 1,
+      "falsos": 12,
+      "perdidos": 9,
+      "pod": 0.1,
+      "pod_ic95": [
+       0.003,
+       0.445
+      ],
+      "far": 0.923,
+      "far_ic95": [
+       0.64,
+       0.998
+      ],
+      "csi": 0.045,
+      "peirce": 0.088,
+      "falsos_por_ponto_mes": 0.366
+     },
+     "nunca": {
+      "acertos": 0,
+      "falsos": 0,
+      "perdidos": 10,
+      "pod": 0.0,
+      "pod_ic95": [
+       0.0,
+       0.308
+      ],
+      "far": null,
+      "far_ic95": [
+       null,
+       null
+      ],
+      "csi": 0.0,
+      "peirce": 0.0,
+      "falsos_por_ponto_mes": 0.0
+     }
+    },
+    "dif_peirce_vs_regra": {
+     "dif": -0.005,
+     "ic95": [
+      -0.01,
+      -0.001
+     ]
+    }
+   },
+   "CIN_UFPE": {
+    "limiar": 0.0149,
+    "ponto_dias": 975,
+    "positivos": 6,
+    "meses": 32.0,
+    "modelo": {
+     "acertos": 0,
+     "falsos": 0,
+     "perdidos": 6,
+     "pod": 0.0,
+     "pod_ic95": [
+      0.0,
+      0.459
+     ],
+     "far": null,
+     "far_ic95": [
+      null,
+      null
+     ],
+     "csi": 0.0,
+     "peirce": 0.0,
+     "falsos_por_ponto_mes": 0.0
+    },
+    "coef_treino": {
+     "alfa": -6.2161,
+     "chuva_6h_10mm": -0.1773,
+     "chuva_x_susc": 2.3037,
+     "saida_m": -0.3251,
+     "u_ponto": {
+      "AGAMENON_DERBY": 0.1487,
+      "AV_RECIFE_IBURA": 0.4712,
+      "JABOATAO_CENTRO": -0.9185,
+      "MASCARENHAS_IMBIRIBEIRA": 0.237
+     },
+     "tau": 1.0
+    },
+    "pr_auc": 0.004,
+    "linhas_de_base": {
+     "regra_6h": {
+      "acertos": 6,
+      "falsos": 57,
+      "perdidos": 0,
+      "pod": 1.0,
+      "pod_ic95": [
+       0.541,
+       1.0
+      ],
+      "far": 0.905,
+      "far_ic95": [
+       0.804,
+       0.964
+      ],
+      "csi": 0.095,
+      "peirce": 0.941,
+      "falsos_por_ponto_mes": 1.78
+     },
+     "r60": {
+      "acertos": 1,
+      "falsos": 14,
+      "perdidos": 5,
+      "pod": 0.167,
+      "pod_ic95": [
+       0.004,
+       0.641
+      ],
+      "far": 0.933,
+      "far_ic95": [
+       0.681,
+       0.998
+      ],
+      "csi": 0.05,
+      "peirce": 0.152,
+      "falsos_por_ponto_mes": 0.437
+     },
+     "nunca": {
+      "acertos": 0,
+      "falsos": 0,
+      "perdidos": 6,
+      "pod": 0.0,
+      "pod_ic95": [
+       0.0,
+       0.459
+      ],
+      "far": null,
+      "far_ic95": [
+       null,
+       null
+      ],
+      "csi": 0.0,
+      "peirce": 0.0,
+      "falsos_por_ponto_mes": 0.0
+     }
+    },
+    "dif_peirce_vs_regra": {
+     "dif": -0.941,
+     "ic95": [
+      -0.956,
+      -0.927
+     ]
+    }
+   },
+   "JABOATAO_CENTRO": {
+    "limiar": 0.0176,
+    "ponto_dias": 803,
+    "positivos": 0,
+    "meses": 26.4,
+    "modelo": {
+     "acertos": 0,
+     "falsos": 54,
+     "perdidos": 0,
+     "pod": null,
+     "pod_ic95": [
+      null,
+      null
+     ],
+     "far": 1.0,
+     "far_ic95": [
+      0.934,
+      1.0
+     ],
+     "csi": 0.0,
+     "peirce": null,
+     "falsos_por_ponto_mes": 2.047
+    },
+    "coef_treino": {
+     "alfa": -6.127,
+     "chuva_6h_10mm": 0.6419,
+     "chuva_x_susc": 0.1386,
+     "saida_m": -0.3724,
+     "u_ponto": {
+      "AGAMENON_DERBY": -0.1503,
+      "AV_RECIFE_IBURA": 0.4473,
+      "CIN_UFPE": -0.574,
+      "MASCARENHAS_IMBIRIBEIRA": 0.216
+     },
+     "tau": 1.0
+    },
+    "pr_auc": null,
+    "linhas_de_base": {
+     "regra_6h": {
+      "acertos": 0,
+      "falsos": 50,
+      "perdidos": 0,
+      "pod": null,
+      "pod_ic95": [
+       null,
+       null
+      ],
+      "far": 1.0,
+      "far_ic95": [
+       0.929,
+       1.0
+      ],
+      "csi": 0.0,
+      "peirce": null,
+      "falsos_por_ponto_mes": 1.895
+     },
+     "r60": {
+      "acertos": 0,
+      "falsos": 12,
+      "perdidos": 0,
+      "pod": null,
+      "pod_ic95": [
+       null,
+       null
+      ],
+      "far": 1.0,
+      "far_ic95": [
+       0.735,
+       1.0
+      ],
+      "csi": 0.0,
+      "peirce": null,
+      "falsos_por_ponto_mes": 0.455
+     },
+     "nunca": {
+      "acertos": 0,
+      "falsos": 0,
+      "perdidos": 0,
+      "pod": null,
+      "pod_ic95": [
+       null,
+       null
+      ],
+      "far": null,
+      "far_ic95": [
+       null,
+       null
+      ],
+      "csi": null,
+      "peirce": null,
+      "falsos_por_ponto_mes": 0.0
+     }
+    }
+   }
+  },
+  "tau_0.5": {
+   "AV_RECIFE_IBURA": {
+    "limiar": 0.0098,
+    "ponto_dias": 972,
+    "positivos": 11,
+    "meses": 31.9,
+    "modelo": {
+     "acertos": 8,
+     "falsos": 40,
+     "perdidos": 3,
+     "pod": 0.727,
+     "pod_ic95": [
+      0.39,
+      0.94
+     ],
+     "far": 0.833,
+     "far_ic95": [
+      0.698,
+      0.925
+     ],
+     "csi": 0.157,
+     "peirce": 0.686,
+     "falsos_por_ponto_mes": 1.253
+    },
+    "coef_treino": {
+     "alfa": -6.1406,
+     "chuva_6h_10mm": 0.5562,
+     "chuva_x_susc": 0.0841,
+     "saida_m": 0.001,
+     "u_ponto": {
+      "AGAMENON_DERBY": 0.4007,
+      "CIN_UFPE": 0.1589,
+      "JABOATAO_CENTRO": -0.5546,
+      "MASCARENHAS_IMBIRIBEIRA": -0.0204
+     },
+     "tau": 0.5
+    },
+    "pr_auc": 0.314,
+    "linhas_de_base": {
+     "regra_6h": {
+      "acertos": 8,
+      "falsos": 44,
+      "perdidos": 3,
+      "pod": 0.727,
+      "pod_ic95": [
+       0.39,
+       0.94
+      ],
+      "far": 0.846,
+      "far_ic95": [
+       0.719,
+       0.931
+      ],
+      "csi": 0.145,
+      "peirce": 0.681,
+      "falsos_por_ponto_mes": 1.378
+     },
+     "r60": {
+      "acertos": 2,
+      "falsos": 14,
+      "perdidos": 9,
+      "pod": 0.182,
+      "pod_ic95": [
+       0.023,
+       0.518
+      ],
+      "far": 0.875,
+      "far_ic95": [
+       0.617,
+       0.984
+      ],
+      "csi": 0.08,
+      "peirce": 0.167,
+      "falsos_por_ponto_mes": 0.438
+     },
+     "nunca": {
+      "acertos": 0,
+      "falsos": 0,
+      "perdidos": 11,
+      "pod": 0.0,
+      "pod_ic95": [
+       0.0,
+       0.285
+      ],
+      "far": null,
+      "far_ic95": [
+       null,
+       null
+      ],
+      "csi": 0.0,
+      "peirce": 0.0,
+      "falsos_por_ponto_mes": 0.0
+     }
+    },
+    "dif_peirce_vs_regra": {
+     "dif": 0.004,
+     "ic95": [
+      0.001,
+      0.008
+     ]
+    }
+   },
+   "MASCARENHAS_IMBIRIBEIRA": {
+    "limiar": 0.0123,
+    "ponto_dias": 968,
+    "positivos": 11,
+    "meses": 31.8,
+    "modelo": {
+     "acertos": 11,
+     "falsos": 39,
+     "perdidos": 0,
+     "pod": 1.0,
+     "pod_ic95": [
+      0.715,
+      1.0
+     ],
+     "far": 0.78,
+     "far_ic95": [
+      0.64,
+      0.885
+     ],
+     "csi": 0.22,
+     "peirce": 0.959,
+     "falsos_por_ponto_mes": 1.226
+    },
+    "coef_treino": {
+     "alfa": -5.766,
+     "chuva_6h_10mm": 0.6035,
+     "chuva_x_susc": 0.2778,
+     "saida_m": 0.2239,
+     "u_ponto": {
+      "AGAMENON_DERBY": 0.1631,
+      "AV_RECIFE_IBURA": 0.1564,
+      "CIN_UFPE": 0.1896,
+      "JABOATAO_CENTRO": -0.5236
+     },
+     "tau": 0.5
+    },
+    "pr_auc": 0.295,
+    "linhas_de_base": {
+     "regra_6h": {
+      "acertos": 8,
+      "falsos": 31,
+      "perdidos": 3,
+      "pod": 0.727,
+      "pod_ic95": [
+       0.39,
+       0.94
+      ],
+      "far": 0.795,
+      "far_ic95": [
+       0.635,
+       0.907
+      ],
+      "csi": 0.19,
+      "peirce": 0.695,
+      "falsos_por_ponto_mes": 0.975
+     },
+     "r60": {
+      "acertos": 3,
+      "falsos": 8,
+      "perdidos": 8,
+      "pod": 0.273,
+      "pod_ic95": [
+       0.06,
+       0.61
+      ],
+      "far": 0.727,
+      "far_ic95": [
+       0.39,
+       0.94
+      ],
+      "csi": 0.158,
+      "peirce": 0.264,
+      "falsos_por_ponto_mes": 0.252
+     },
+     "nunca": {
+      "acertos": 0,
+      "falsos": 0,
+      "perdidos": 11,
+      "pod": 0.0,
+      "pod_ic95": [
+       0.0,
+       0.285
+      ],
+      "far": null,
+      "far_ic95": [
+       null,
+       null
+      ],
+      "csi": 0.0,
+      "peirce": 0.0,
+      "falsos_por_ponto_mes": 0.0
+     }
+    },
+    "dif_peirce_vs_regra": {
+     "dif": 0.264,
+     "ic95": [
+      -0.009,
+      0.536
+     ]
+    }
+   },
+   "AGAMENON_DERBY": {
+    "limiar": 0.0126,
+    "ponto_dias": 997,
+    "positivos": 10,
+    "meses": 32.8,
+    "modelo": {
+     "acertos": 9,
+     "falsos": 45,
+     "perdidos": 1,
+     "pod": 0.9,
+     "pod_ic95": [
+      0.555,
+      0.997
+     ],
+     "far": 0.833,
+     "far_ic95": [
+      0.707,
+      0.921
+     ],
+     "csi": 0.164,
+     "peirce": 0.854,
+     "falsos_por_ponto_mes": 1.374
+    },
+    "coef_treino": {
+     "alfa": -5.8351,
+     "chuva_6h_10mm": 0.6442,
+     "chuva_x_susc": 0.3811,
+     "saida_m": 0.2448,
+     "u_ponto": {
+      "AV_RECIFE_IBURA": 0.0454,
+      "CIN_UFPE": 0.2206,
+      "JABOATAO_CENTRO": -0.5004,
+      "MASCARENHAS_IMBIRIBEIRA": 0.2197
+     },
+     "tau": 0.5
+    },
+    "pr_auc": 0.265,
+    "linhas_de_base": {
+     "regra_6h": {
+      "acertos": 9,
+      "falsos": 36,
+      "perdidos": 1,
+      "pod": 0.9,
+      "pod_ic95": [
+       0.555,
+       0.997
+      ],
+      "far": 0.8,
+      "far_ic95": [
+       0.654,
+       0.904
+      ],
+      "csi": 0.196,
+      "peirce": 0.864,
+      "falsos_por_ponto_mes": 1.099
+     },
+     "r60": {
+      "acertos": 1,
+      "falsos": 12,
+      "perdidos": 9,
+      "pod": 0.1,
+      "pod_ic95": [
+       0.003,
+       0.445
+      ],
+      "far": 0.923,
+      "far_ic95": [
+       0.64,
+       0.998
+      ],
+      "csi": 0.045,
+      "peirce": 0.088,
+      "falsos_por_ponto_mes": 0.366
+     },
+     "nunca": {
+      "acertos": 0,
+      "falsos": 0,
+      "perdidos": 10,
+      "pod": 0.0,
+      "pod_ic95": [
+       0.0,
+       0.308
+      ],
+      "far": null,
+      "far_ic95": [
+       null,
+       null
+      ],
+      "csi": 0.0,
+      "peirce": 0.0,
+      "falsos_por_ponto_mes": 0.0
+     }
+    },
+    "dif_peirce_vs_regra": {
+     "dif": -0.009,
+     "ic95": [
+      -0.016,
+      -0.004
+     ]
+    }
+   },
+   "CIN_UFPE": {
+    "limiar": 0.0146,
+    "ponto_dias": 975,
+    "positivos": 6,
+    "meses": 32.0,
+    "modelo": {
+     "acertos": 0,
+     "falsos": 0,
+     "perdidos": 6,
+     "pod": 0.0,
+     "pod_ic95": [
+      0.0,
+      0.459
+     ],
+     "far": null,
+     "far_ic95": [
+      null,
+      null
+     ],
+     "csi": 0.0,
+     "peirce": 0.0,
+     "falsos_por_ponto_mes": 0.0
+    },
+    "coef_treino": {
+     "alfa": -5.8995,
+     "chuva_6h_10mm": -0.231,
+     "chuva_x_susc": 2.4695,
+     "saida_m": -0.1127,
+     "u_ponto": {
+      "AGAMENON_DERBY": 0.088,
+      "AV_RECIFE_IBURA": 0.1556,
+      "JABOATAO_CENTRO": -0.3544,
+      "MASCARENHAS_IMBIRIBEIRA": 0.096
+     },
+     "tau": 0.5
+    },
+    "pr_auc": 0.004,
+    "linhas_de_base": {
+     "regra_6h": {
+      "acertos": 6,
+      "falsos": 57,
+      "perdidos": 0,
+      "pod": 1.0,
+      "pod_ic95": [
+       0.541,
+       1.0
+      ],
+      "far": 0.905,
+      "far_ic95": [
+       0.804,
+       0.964
+      ],
+      "csi": 0.095,
+      "peirce": 0.941,
+      "falsos_por_ponto_mes": 1.78
+     },
+     "r60": {
+      "acertos": 1,
+      "falsos": 14,
+      "perdidos": 5,
+      "pod": 0.167,
+      "pod_ic95": [
+       0.004,
+       0.641
+      ],
+      "far": 0.933,
+      "far_ic95": [
+       0.681,
+       0.998
+      ],
+      "csi": 0.05,
+      "peirce": 0.152,
+      "falsos_por_ponto_mes": 0.437
+     },
+     "nunca": {
+      "acertos": 0,
+      "falsos": 0,
+      "perdidos": 6,
+      "pod": 0.0,
+      "pod_ic95": [
+       0.0,
+       0.459
+      ],
+      "far": null,
+      "far_ic95": [
+       null,
+       null
+      ],
+      "csi": 0.0,
+      "peirce": 0.0,
+      "falsos_por_ponto_mes": 0.0
+     }
+    },
+    "dif_peirce_vs_regra": {
+     "dif": -0.941,
+     "ic95": [
+      -0.955,
+      -0.926
+     ]
+    }
+   },
+   "JABOATAO_CENTRO": {
+    "limiar": 0.0173,
+    "ponto_dias": 803,
+    "positivos": 0,
+    "meses": 26.4,
+    "modelo": {
+     "acertos": 0,
+     "falsos": 45,
+     "perdidos": 0,
+     "pod": null,
+     "pod_ic95": [
+      null,
+      null
+     ],
+     "far": 1.0,
+     "far_ic95": [
+      0.921,
+      1.0
+     ],
+     "csi": 0.0,
+     "peirce": null,
+     "falsos_por_ponto_mes": 1.706
+    },
+    "coef_treino": {
+     "alfa": -5.8444,
+     "chuva_6h_10mm": 0.6323,
+     "chuva_x_susc": 0.1846,
+     "saida_m": -0.1261,
+     "u_ponto": {
+      "AGAMENON_DERBY": -0.0814,
+      "AV_RECIFE_IBURA": 0.1721,
+      "CIN_UFPE": -0.2406,
+      "MASCARENHAS_IMBIRIBEIRA": 0.1353
+     },
+     "tau": 0.5
+    },
+    "pr_auc": null,
+    "linhas_de_base": {
+     "regra_6h": {
+      "acertos": 0,
+      "falsos": 50,
+      "perdidos": 0,
+      "pod": null,
+      "pod_ic95": [
+       null,
+       null
+      ],
+      "far": 1.0,
+      "far_ic95": [
+       0.929,
+       1.0
+      ],
+      "csi": 0.0,
+      "peirce": null,
+      "falsos_por_ponto_mes": 1.895
+     },
+     "r60": {
+      "acertos": 0,
+      "falsos": 12,
+      "perdidos": 0,
+      "pod": null,
+      "pod_ic95": [
+       null,
+       null
+      ],
+      "far": 1.0,
+      "far_ic95": [
+       0.735,
+       1.0
+      ],
+      "csi": 0.0,
+      "peirce": null,
+      "falsos_por_ponto_mes": 0.455
+     },
+     "nunca": {
+      "acertos": 0,
+      "falsos": 0,
+      "perdidos": 0,
+      "pod": null,
+      "pod_ic95": [
+       null,
+       null
+      ],
+      "far": null,
+      "far_ic95": [
+       null,
+       null
+      ],
+      "csi": null,
+      "peirce": null,
+      "falsos_por_ponto_mes": 0.0
+     }
+    }
+   }
+  },
+  "tau_2": {
+   "AV_RECIFE_IBURA": {
+    "limiar": 0.0097,
+    "ponto_dias": 972,
+    "positivos": 11,
+    "meses": 31.9,
+    "modelo": {
+     "acertos": 6,
+     "falsos": 15,
+     "perdidos": 5,
+     "pod": 0.545,
+     "pod_ic95": [
+      0.234,
+      0.833
+     ],
+     "far": 0.714,
+     "far_ic95": [
+      0.478,
+      0.887
+     ],
+     "csi": 0.231,
+     "peirce": 0.53,
+     "falsos_por_ponto_mes": 0.47
+    },
+    "coef_treino": {
+     "alfa": -7.1758,
+     "chuva_6h_10mm": 0.5895,
+     "chuva_x_susc": -0.0771,
+     "saida_m": -0.4447,
+     "u_ponto": {
+      "AGAMENON_DERBY": 1.0761,
+      "CIN_UFPE": 0.2255,
+      "JABOATAO_CENTRO": -2.1714,
+      "MASCARENHAS_IMBIRIBEIRA": 0.5828
+     },
+     "tau": 2.0
+    },
+    "pr_auc": 0.309,
+    "linhas_de_base": {
+     "regra_6h": {
+      "acertos": 8,
+      "falsos": 44,
+      "perdidos": 3,
+      "pod": 0.727,
+      "pod_ic95": [
+       0.39,
+       0.94
+      ],
+      "far": 0.846,
+      "far_ic95": [
+       0.719,
+       0.931
+      ],
+      "csi": 0.145,
+      "peirce": 0.681,
+      "falsos_por_ponto_mes": 1.378
+     },
+     "r60": {
+      "acertos": 2,
+      "falsos": 14,
+      "perdidos": 9,
+      "pod": 0.182,
+      "pod_ic95": [
+       0.023,
+       0.518
+      ],
+      "far": 0.875,
+      "far_ic95": [
+       0.617,
+       0.984
+      ],
+      "csi": 0.08,
+      "peirce": 0.167,
+      "falsos_por_ponto_mes": 0.438
+     },
+     "nunca": {
+      "acertos": 0,
+      "falsos": 0,
+      "perdidos": 11,
+      "pod": 0.0,
+      "pod_ic95": [
+       0.0,
+       0.285
+      ],
+      "far": null,
+      "far_ic95": [
+       null,
+       null
+      ],
+      "csi": 0.0,
+      "peirce": 0.0,
+      "falsos_por_ponto_mes": 0.0
+     }
+    },
+    "dif_peirce_vs_regra": {
+     "dif": -0.152,
+     "ic95": [
+      -0.433,
+      0.036
+     ]
+    }
+   },
+   "MASCARENHAS_IMBIRIBEIRA": {
+    "limiar": 0.0127,
+    "ponto_dias": 968,
+    "positivos": 11,
+    "meses": 31.8,
+    "modelo": {
+     "acertos": 7,
+     "falsos": 21,
+     "perdidos": 4,
+     "pod": 0.636,
+     "pod_ic95": [
+      0.308,
+      0.891
+     ],
+     "far": 0.75,
+     "far_ic95": [
+      0.551,
+      0.893
+     ],
+     "csi": 0.219,
+     "peirce": 0.614,
+     "falsos_por_ponto_mes": 0.66
+    },
+    "coef_treino": {
+     "alfa": -6.8061,
+     "chuva_6h_10mm": 0.6258,
+     "chuva_x_susc": 0.1275,
+     "saida_m": -0.3282,
+     "u_ponto": {
+      "AGAMENON_DERBY": 0.602,
+      "AV_RECIFE_IBURA": 1.2107,
+      "CIN_UFPE": 0.1181,
+      "JABOATAO_CENTRO": -2.2029
+     },
+     "tau": 2.0
+    },
+    "pr_auc": 0.3,
+    "linhas_de_base": {
+     "regra_6h": {
+      "acertos": 8,
+      "falsos": 31,
+      "perdidos": 3,
+      "pod": 0.727,
+      "pod_ic95": [
+       0.39,
+       0.94
+      ],
+      "far": 0.795,
+      "far_ic95": [
+       0.635,
+       0.907
+      ],
+      "csi": 0.19,
+      "peirce": 0.695,
+      "falsos_por_ponto_mes": 0.975
+     },
+     "r60": {
+      "acertos": 3,
+      "falsos": 8,
+      "perdidos": 8,
+      "pod": 0.273,
+      "pod_ic95": [
+       0.06,
+       0.61
+      ],
+      "far": 0.727,
+      "far_ic95": [
+       0.39,
+       0.94
+      ],
+      "csi": 0.158,
+      "peirce": 0.264,
+      "falsos_por_ponto_mes": 0.252
+     },
+     "nunca": {
+      "acertos": 0,
+      "falsos": 0,
+      "perdidos": 11,
+      "pod": 0.0,
+      "pod_ic95": [
+       0.0,
+       0.285
+      ],
+      "far": null,
+      "far_ic95": [
+       null,
+       null
+      ],
+      "csi": 0.0,
+      "peirce": 0.0,
+      "falsos_por_ponto_mes": 0.0
+     }
+    },
+    "dif_peirce_vs_regra": {
+     "dif": -0.08,
+     "ic95": [
+      -0.278,
+      0.015
+     ]
+    }
+   },
+   "AGAMENON_DERBY": {
+    "limiar": 0.013,
+    "ponto_dias": 997,
+    "positivos": 10,
+    "meses": 32.8,
+    "modelo": {
+     "acertos": 8,
+     "falsos": 31,
+     "perdidos": 2,
+     "pod": 0.8,
+     "pod_ic95": [
+      0.444,
+      0.975
+     ],
+     "far": 0.795,
+     "far_ic95": [
+      0.635,
+      0.907
+     ],
+     "csi": 0.195,
+     "peirce": 0.769,
+     "falsos_por_ponto_mes": 0.946
+    },
+    "coef_treino": {
+     "alfa": -6.6184,
+     "chuva_6h_10mm": 0.6698,
+     "chuva_x_susc": 0.2571,
+     "saida_m": -0.137,
+     "u_ponto": {
+      "AV_RECIFE_IBURA": 0.8094,
+      "CIN_UFPE": 0.2593,
+      "JABOATAO_CENTRO": -2.0964,
+      "MASCARENHAS_IMBIRIBEIRA": 0.7614
+     },
+     "tau": 2.0
+    },
+    "pr_auc": 0.264,
+    "linhas_de_base": {
+     "regra_6h": {
+      "acertos": 9,
+      "falsos": 36,
+      "perdidos": 1,
+      "pod": 0.9,
+      "pod_ic95": [
+       0.555,
+       0.997
+      ],
+      "far": 0.8,
+      "far_ic95": [
+       0.654,
+       0.904
+      ],
+      "csi": 0.196,
+      "peirce": 0.864,
+      "falsos_por_ponto_mes": 1.099
+     },
+     "r60": {
+      "acertos": 1,
+      "falsos": 12,
+      "perdidos": 9,
+      "pod": 0.1,
+      "pod_ic95": [
+       0.003,
+       0.445
+      ],
+      "far": 0.923,
+      "far_ic95": [
+       0.64,
+       0.998
+      ],
+      "csi": 0.045,
+      "peirce": 0.088,
+      "falsos_por_ponto_mes": 0.366
+     },
+     "nunca": {
+      "acertos": 0,
+      "falsos": 0,
+      "perdidos": 10,
+      "pod": 0.0,
+      "pod_ic95": [
+       0.0,
+       0.308
+      ],
+      "far": null,
+      "far_ic95": [
+       null,
+       null
+      ],
+      "csi": 0.0,
+      "peirce": 0.0,
+      "falsos_por_ponto_mes": 0.0
+     }
+    },
+    "dif_peirce_vs_regra": {
+     "dif": -0.095,
+     "ic95": [
+      -0.331,
+      0.009
+     ]
+    }
+   },
+   "CIN_UFPE": {
+    "limiar": 0.0153,
+    "ponto_dias": 975,
+    "positivos": 6,
+    "meses": 32.0,
+    "modelo": {
+     "acertos": 0,
+     "falsos": 0,
+     "perdidos": 6,
+     "pod": 0.0,
+     "pod_ic95": [
+      0.0,
+      0.459
+     ],
+     "far": null,
+     "far_ic95": [
+      null,
+      null
+     ],
+     "csi": 0.0,
+     "peirce": 0.0,
+     "falsos_por_ponto_mes": 0.0
+    },
+    "coef_treino": {
+     "alfa": -6.6096,
+     "chuva_6h_10mm": -0.1046,
+     "chuva_x_susc": 2.0903,
+     "saida_m": -0.5636,
+     "u_ponto": {
+      "AGAMENON_DERBY": 0.2225,
+      "AV_RECIFE_IBURA": 0.8631,
+      "JABOATAO_CENTRO": -1.7666,
+      "MASCARENHAS_IMBIRIBEIRA": 0.4194
+     },
+     "tau": 2.0
+    },
+    "pr_auc": 0.004,
+    "linhas_de_base": {
+     "regra_6h": {
+      "acertos": 6,
+      "falsos": 57,
+      "perdidos": 0,
+      "pod": 1.0,
+      "pod_ic95": [
+       0.541,
+       1.0
+      ],
+      "far": 0.905,
+      "far_ic95": [
+       0.804,
+       0.964
+      ],
+      "csi": 0.095,
+      "peirce": 0.941,
+      "falsos_por_ponto_mes": 1.78
+     },
+     "r60": {
+      "acertos": 1,
+      "falsos": 14,
+      "perdidos": 5,
+      "pod": 0.167,
+      "pod_ic95": [
+       0.004,
+       0.641
+      ],
+      "far": 0.933,
+      "far_ic95": [
+       0.681,
+       0.998
+      ],
+      "csi": 0.05,
+      "peirce": 0.152,
+      "falsos_por_ponto_mes": 0.437
+     },
+     "nunca": {
+      "acertos": 0,
+      "falsos": 0,
+      "perdidos": 6,
+      "pod": 0.0,
+      "pod_ic95": [
+       0.0,
+       0.459
+      ],
+      "far": null,
+      "far_ic95": [
+       null,
+       null
+      ],
+      "csi": 0.0,
+      "peirce": 0.0,
+      "falsos_por_ponto_mes": 0.0
+     }
+    },
+    "dif_peirce_vs_regra": {
+     "dif": -0.941,
+     "ic95": [
+      -0.955,
+      -0.926
+     ]
+    }
+   },
+   "JABOATAO_CENTRO": {
+    "limiar": 0.0174,
+    "ponto_dias": 803,
+    "positivos": 0,
+    "meses": 26.4,
+    "modelo": {
+     "acertos": 0,
+     "falsos": 69,
+     "perdidos": 0,
+     "pod": null,
+     "pod_ic95": [
+      null,
+      null
+     ],
+     "far": 1.0,
+     "far_ic95": [
+      0.948,
+      1.0
+     ],
+     "csi": 0.0,
+     "peirce": null,
+     "falsos_por_ponto_mes": 2.616
+    },
+    "coef_treino": {
+     "alfa": -6.3542,
+     "chuva_6h_10mm": 0.6517,
+     "chuva_x_susc": 0.0973,
+     "saida_m": -0.5962,
+     "u_ponto": {
+      "AGAMENON_DERBY": -0.2408,
+      "AV_RECIFE_IBURA": 0.6659,
+      "CIN_UFPE": -0.9147,
+      "MASCARENHAS_IMBIRIBEIRA": 0.2342
+     },
+     "tau": 2.0
+    },
+    "pr_auc": null,
+    "linhas_de_base": {
+     "regra_6h": {
+      "acertos": 0,
+      "falsos": 50,
+      "perdidos": 0,
+      "pod": null,
+      "pod_ic95": [
+       null,
+       null
+      ],
+      "far": 1.0,
+      "far_ic95": [
+       0.929,
+       1.0
+      ],
+      "csi": 0.0,
+      "peirce": null,
+      "falsos_por_ponto_mes": 1.895
+     },
+     "r60": {
+      "acertos": 0,
+      "falsos": 12,
+      "perdidos": 0,
+      "pod": null,
+      "pod_ic95": [
+       null,
+       null
+      ],
+      "far": 1.0,
+      "far_ic95": [
+       0.735,
+       1.0
+      ],
+      "csi": 0.0,
+      "peirce": null,
+      "falsos_por_ponto_mes": 0.455
+     },
+     "nunca": {
+      "acertos": 0,
+      "falsos": 0,
+      "perdidos": 0,
+      "pod": null,
+      "pod_ic95": [
+       null,
+       null
+      ],
+      "far": null,
+      "far_ic95": [
+       null,
+       null
+      ],
+      "csi": null,
+      "peirce": null,
+      "falsos_por_ponto_mes": 0.0
+     }
+    }
+   }
+  }
+ },
+ "criterio": {
+  "por_ponto": {
+   "AV_RECIFE_IBURA": {
+    "peirce_nao_abaixo": true,
+    "falsos_ate_1_5x": true,
+    "passa": true
+   },
+   "MASCARENHAS_IMBIRIBEIRA": {
+    "peirce_nao_abaixo": true,
+    "falsos_ate_1_5x": true,
+    "passa": true
+   },
+   "AGAMENON_DERBY": {
+    "peirce_nao_abaixo": false,
+    "falsos_ate_1_5x": true,
+    "passa": false
+   },
+   "CIN_UFPE": {
+    "peirce_nao_abaixo": false,
+    "falsos_ate_1_5x": true,
+    "passa": false
+   }
+  },
+  "jaboatao_falsos_ate_1_5x": true,
+  "pontos_com_rotulo_que_passam": 2,
+  "passou": false
+ },
+ "criterio_sensibilidade": {
+  "tau_1": false,
+  "tau_0.5": false,
+  "tau_2": true
+ },
+ "ebm_lopo": {
+  "AV_RECIFE_IBURA": {
+   "acertos": 11,
+   "falsos": 64,
+   "perdidos": 0,
+   "pod": 1.0,
+   "pod_ic95": [
+    0.715,
+    1.0
+   ],
+   "far": 0.853,
+   "far_ic95": [
+    0.753,
+    0.924
+   ],
+   "csi": 0.147,
+   "peirce": 0.933,
+   "falsos_por_ponto_mes": 2.004,
+   "pr_auc": 0.306
+  },
+  "MASCARENHAS_IMBIRIBEIRA": {
+   "acertos": 11,
+   "falsos": 50,
+   "perdidos": 0,
+   "pod": 1.0,
+   "pod_ic95": [
+    0.715,
+    1.0
+   ],
+   "far": 0.82,
+   "far_ic95": [
+    0.7,
+    0.906
+   ],
+   "csi": 0.18,
+   "peirce": 0.948,
+   "falsos_por_ponto_mes": 1.572,
+   "pr_auc": 0.321
+  },
+  "AGAMENON_DERBY": {
+   "acertos": 9,
+   "falsos": 47,
+   "perdidos": 1,
+   "pod": 0.9,
+   "pod_ic95": [
+    0.555,
+    0.997
+   ],
+   "far": 0.839,
+   "far_ic95": [
+    0.717,
+    0.924
+   ],
+   "csi": 0.158,
+   "peirce": 0.852,
+   "falsos_por_ponto_mes": 1.435,
+   "pr_auc": 0.153
+  },
+  "CIN_UFPE": {
+   "acertos": 3,
+   "falsos": 15,
+   "perdidos": 3,
+   "pod": 0.5,
+   "pod_ic95": [
+    0.118,
+    0.882
+   ],
+   "far": 0.833,
+   "far_ic95": [
+    0.586,
+    0.964
+   ],
+   "csi": 0.143,
+   "peirce": 0.485,
+   "falsos_por_ponto_mes": 0.468,
+   "pr_auc": 0.283
+  },
+  "JABOATAO_CENTRO": {
+   "acertos": 0,
+   "falsos": 37,
+   "perdidos": 0,
+   "pod": null,
+   "pod_ic95": [
+    null,
+    null
+   ],
+   "far": 1.0,
+   "far_ic95": [
+    0.905,
+    1.0
+   ],
+   "csi": 0.0,
+   "peirce": null,
+   "falsos_por_ponto_mes": 1.403,
+   "pr_auc": null
+  }
+ },
+ "modelo_final": {
+  "alfa": -6.2042,
+  "chuva_6h_10mm": 0.6091,
+  "chuva_x_susc": 0.2622,
+  "saida_m": -0.1277,
+  "u_ponto": {
+   "AGAMENON_DERBY": 0.19,
+   "AV_RECIFE_IBURA": 0.5304,
+   "CIN_UFPE": 0.0448,
+   "JABOATAO_CENTRO": -1.3077,
+   "MASCARENHAS_IMBIRIBEIRA": 0.4805
+  },
+  "tau": 1.0
+ }
+}
