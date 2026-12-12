@@ -26,3 +26,5 @@ data/rain_r2/
 data/rain_r3/
 models/rain_r2/
 models/rain_r3/
+# Onda 20, fase 4: extração do banco usada pelo QC dos pluviômetros (29 MB; o sha256 fica em data/qc_pluviometros/manifesto.json)
+data/qc_pluviometros/entrada_leituras.csv.gz
