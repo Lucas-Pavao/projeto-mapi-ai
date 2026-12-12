@@ -138,6 +138,52 @@
     "lim_10min": 37.4,
     "lim_60min": 109.3
   },
+  "quantis_hora_mm": {
+    "0.999": 17.3,
+    "0.9999": 33.0
+  },
+  "maiores_taxas_sem_apoio": [
+    {
+      "sid": "ANA_SOAP:39187800",
+      "fim": "2021-01-11 20:45:00+00:00",
+      "mm": 79.0,
+      "taxa_10min": 52.67,
+      "vizinhas_6km": 1,
+      "max_vizinha_hora": 0.0
+    },
+    {
+      "sid": "ANA_SOAP:39187800",
+      "fim": "2022-01-30 11:45:00+00:00",
+      "mm": 51.0,
+      "taxa_10min": 34.0,
+      "vizinhas_6km": 2,
+      "max_vizinha_hora": 0.0
+    },
+    {
+      "sid": "CEMADEN_PED:261160607A",
+      "fim": "2024-01-19 11:00:00+00:00",
+      "mm": 26.85,
+      "taxa_10min": 26.85,
+      "vizinhas_6km": 14,
+      "max_vizinha_hora": 0.0
+    },
+    {
+      "sid": "CEMADEN_PED:261160607A",
+      "fim": "2023-12-31 05:00:00+00:00",
+      "mm": 26.85,
+      "taxa_10min": 26.85,
+      "vizinhas_6km": 14,
+      "max_vizinha_hora": 0.0
+    },
+    {
+      "sid": "CEMADEN_PED:261160601A",
+      "fim": "2023-10-21 16:20:00+00:00",
+      "mm": 26.85,
+      "taxa_10min": 26.85,
+      "vizinhas_6km": 8,
+      "max_vizinha_hora": 0.0
+    }
+  ],
   "horas_seca_entre_molhadas": 118,
   "horas_pico_isolado": 221,
   "meses": {

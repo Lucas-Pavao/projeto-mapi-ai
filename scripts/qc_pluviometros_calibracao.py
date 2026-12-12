@@ -87,8 +87,23 @@ def main():
                                   horas_com_chuva_iguais=int((k & ((mm[s1] > 0) | (mm[s2] > 0)) & (mm[s1].round(2) == mm[s2].round(2))).sum())))
     out["pares_a_menos_de_200m"] = pares
 
-    # ADR 0045: limites físicos
-    out["limites"] = Q.calibrar(pd.concat([r]), e)
+    # ADR 0045: limites físicos, quantis e os maiores valores sem apoio de vizinha
+    out["limites"] = Q.calibrar(r, e)
+    st = mm.stack()
+    out["quantis_hora_mm"] = {str(q): round(float(st.quantile(q)), 1) for q in [0.999, 0.9999]}
+    taxa = (r.value * 10.0 / np.maximum(r.dur, 10.0))
+    sem_apoio = []
+    for i in taxa.sort_values(ascending=False).index[:40]:
+        x = r.loc[i]
+        nb = Q.vizinhas(x.sid, Q.PICO_KM, dist, canon, hc)
+        n = hc.loc[x.hora, nb].dropna() if nb else pd.Series(dtype=float)
+        if not (n >= Q.LIM_APOIO * mm.loc[x.hora, x.sid]).any():
+            sem_apoio.append(dict(sid=x.sid, fim=str(pd.to_datetime(x.fim, unit="s", utc=True)), mm=round(float(x.value), 2),
+                                  taxa_10min=round(float(taxa[i]), 2), vizinhas_6km=int(len(n)),
+                                  max_vizinha_hora=None if n.empty else round(float(n.max()), 1)))
+        if len(sem_apoio) == 5:
+            break
+    out["maiores_taxas_sem_apoio"] = sem_apoio
 
     # ADR 0046: horas secas entre vizinhas molhadas e picos isolados (regra existente), por série
     hf = Q.hora_flags(mm, hc, dist, canon)
