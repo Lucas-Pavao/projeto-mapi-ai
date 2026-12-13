@@ -1,0 +1,60 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    name: Testes (pytest)
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: projeto-mapi-ai
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: projeto-mapi-ai
+
+      # Alguns testes leem arquivos do repositório irmão (tábua de maré DHN em
+      # ../projeto-mapi-api/src/main/resources/tide, application.yml do modelo card).
+      - uses: actions/checkout@v4
+        with:
+          repository: Lucas-Pavao/projeto-mapi-api
+          path: projeto-mapi-api
+
+      # Mesma versão da imagem (Dockerfile): pandas 3 e numpy 2.4 exigem Python >= 3.11
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: projeto-mapi-ai/requirements.txt
+
+      - name: Instalar dependências
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      # scripts/modelo_card.py lê `git rev-parse main` nos dois repositórios; num PR o checkout
+      # fica no merge ref, sem branch main local.
+      - name: Criar branch main local
+        run: git show-ref --verify --quiet refs/heads/main || git fetch --no-tags --depth=1 origin main:main
+
+      - name: Rodar testes
+        run: python -m pytest -q --junitxml=pytest-report.xml
+
+      - name: Publicar relatório
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: pytest-report
+          path: projeto-mapi-ai/pytest-report.xml
+          retention-days: 7
