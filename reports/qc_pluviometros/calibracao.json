@@ -1,0 +1,195 @@
+{
+  "corte": "2025-12-31",
+  "leituras": 4389688,
+  "blocos_sobrepostos": 0,
+  "corridas_valor_repetido": {
+    ">=3": {
+      "corridas": 24101,
+      "amostra_com_vizinhas": 397,
+      "vizinhas_abaixo_de_20pct": 0.212
+    },
+    ">=6": {
+      "corridas": 2976,
+      "amostra_com_vizinhas": 399,
+      "vizinhas_abaixo_de_20pct": 0.348
+    },
+    ">=12": {
+      "corridas": 685,
+      "amostra_com_vizinhas": 400,
+      "vizinhas_abaixo_de_20pct": 0.475
+    },
+    ">=36": {
+      "corridas": 66,
+      "amostra_com_vizinhas": 66,
+      "vizinhas_abaixo_de_20pct": 0.409
+    }
+  },
+  "maiores_corridas": [
+    {
+      "sid": "CEMADEN_PED:261160608A",
+      "leituras": 391,
+      "valor": 0.2,
+      "de": "2019-03-26 07:30:00+00:00",
+      "ate": "2019-04-04 06:00:00+00:00",
+      "estacao_mm": 79.2,
+      "vizinhas_mm": [
+        155.0,
+        103.1,
+        133.6,
+        120.2,
+        147.7,
+        85.9,
+        133.0,
+        138.3,
+        0.2,
+        117.9,
+        121.6,
+        153.3,
+        155.5,
+        136.2,
+        160.3,
+        146.5,
+        0.0,
+        131.4,
+        159.4
+      ]
+    },
+    {
+      "sid": "CEMADEN_PED:261160608A",
+      "leituras": 203,
+      "valor": 0.2,
+      "de": "2019-02-06 13:20:00+00:00",
+      "ate": "2019-02-10 01:30:00+00:00",
+      "estacao_mm": 41.2,
+      "vizinhas_mm": [
+        1.8,
+        0.0,
+        1.0,
+        0.0,
+        0.2,
+        0.8,
+        1.8,
+        0.4,
+        1.4,
+        0.0,
+        2.0,
+        1.2,
+        1.0,
+        1.8,
+        2.4,
+        2.2,
+        3.7,
+        0.0,
+        1.4,
+        1.8
+      ]
+    },
+    {
+      "sid": "CEMADEN_PED:260790104A",
+      "leituras": 160,
+      "valor": 0.2,
+      "de": "2024-06-07 18:00:00+00:00",
+      "ate": "2024-06-09 15:50:00+00:00",
+      "estacao_mm": 32.0,
+      "vizinhas_mm": [
+        11.4,
+        19.2,
+        22.3,
+        23.4,
+        32.6
+      ]
+    }
+  ],
+  "depois_da_lacuna": {
+    "leituras": 35121,
+    "por_fonte": {
+      "CEMADEN_PED": 34651,
+      "ANA_SOAP": 470
+    },
+    "fracao_com_chuva": 0.25,
+    "fracao_com_chuva_geral": 0.189,
+    "razao_vizinhas_mediana": 0.87,
+    "n": 898,
+    "razao_vizinhas_mediana_geral": 1.09,
+    "n_geral": 1358
+  },
+  "pares_a_menos_de_200m": [
+    {
+      "a": "CEMADEN_PED:260790107A",
+      "b": "CEMADEN_PED:260790119H",
+      "metros": 154,
+      "horas_em_comum": 12320,
+      "horas_iguais": 10294,
+      "horas_com_chuva_em_comum": 2155,
+      "horas_com_chuva_iguais": 129
+    }
+  ],
+  "limites": {
+    "max_10min": {
+      "sid": "CEMADEN_PED:260345402A",
+      "fim": "2015-03-06 06:30:00+00:00",
+      "mm": 24.9010334432821
+    },
+    "max_60min": {
+      "sid": "CEMADEN_PED:260960004A",
+      "hora_fim": "2016-05-30 08:00:00+00:00",
+      "mm": 72.87130561403413
+    },
+    "lim_10min": 37.4,
+    "lim_60min": 109.3
+  },
+  "quantis_hora_mm": {
+    "0.999": 17.3,
+    "0.9999": 33.0
+  },
+  "maiores_taxas_sem_apoio": [
+    {
+      "sid": "ANA_SOAP:39187800",
+      "fim": "2021-01-11 20:45:00+00:00",
+      "mm": 79.0,
+      "taxa_10min": 52.67,
+      "vizinhas_6km": 1,
+      "max_vizinha_hora": 0.0
+    },
+    {
+      "sid": "ANA_SOAP:39187800",
+      "fim": "2022-01-30 11:45:00+00:00",
+      "mm": 51.0,
+      "taxa_10min": 34.0,
+      "vizinhas_6km": 2,
+      "max_vizinha_hora": 0.0
+    },
+    {
+      "sid": "CEMADEN_PED:261160607A",
+      "fim": "2024-01-19 11:00:00+00:00",
+      "mm": 26.85,
+      "taxa_10min": 26.85,
+      "vizinhas_6km": 14,
+      "max_vizinha_hora": 0.0
+    },
+    {
+      "sid": "CEMADEN_PED:261160607A",
+      "fim": "2023-12-31 05:00:00+00:00",
+      "mm": 26.85,
+      "taxa_10min": 26.85,
+      "vizinhas_6km": 14,
+      "max_vizinha_hora": 0.0
+    },
+    {
+      "sid": "CEMADEN_PED:261160601A",
+      "fim": "2023-10-21 16:20:00+00:00",
+      "mm": 26.85,
+      "taxa_10min": 26.85,
+      "vizinhas_6km": 8,
+      "max_vizinha_hora": 0.0
+    }
+  ],
+  "horas_seca_entre_molhadas": 118,
+  "horas_pico_isolado": 221,
+  "meses": {
+    "com_razao": 4371,
+    "razao_abaixo_de_0_6": 520,
+    "razao_abaixo_de_0_5": 404,
+    "em_sequencia_de_2_ou_mais": 331
+  }
+}

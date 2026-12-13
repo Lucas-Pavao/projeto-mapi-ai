@@ -1,0 +1,147 @@
+{
+ "pre_registro": "projeto-mapi-api/docs/PRE-REGISTRO-RADAR-R1-UTILIDADE.md (api 86897f6)",
+ "legenda": "legenda-apac-cappi-inferida-v2",
+ "legenda_inferida": true,
+ "periodo": [
+  "2026-11-12 18:25:00+00:00",
+  "2026-12-14 00:00:00+00:00"
+ ],
+ "blocos_sha256": "cc7405fc174adf63ea6fcce382a20d9eef4d260664ef4a50636a507ece2b8a51",
+ "imagens": 4089,
+ "intervalos": 72554,
+ "eventos": 12,
+ "dias_secos": 20,
+ "imagens_dias_secos": 2477,
+ "pixels_mascara_onda16": 0,
+ "pixels_mascara_dias_secos": 1447,
+ "pares_lidos": 10085,
+ "pares_em_cinza": 396,
+ "pares_sem_valor": {
+  "viz3": 483,
+  "pixel": 737
+ },
+ "criterio_3x3_mascara_seca": {
+  "pares": 9602,
+  "eventos": 11,
+  "pares_pluv_5mmh": 122,
+  "eventos_com_pluv_5mmh": 8,
+  "acertos": 15,
+  "falsos": 66,
+  "perdidos": 107,
+  "spearman": 0.5389053407885971,
+  "spearman_ic95": [
+   0.18697799104691815,
+   0.6448077496875986
+  ],
+  "pod": 0.12295081967213115,
+  "far": 0.8148148148148148,
+  "razao_volume": 0.5669668482523977
+ },
+ "veredito": "NAO_PASSA",
+ "relato": {
+  "pixel_mascara_seca": {
+   "pares": 9348,
+   "eventos": 11,
+   "pares_pluv_5mmh": 119,
+   "eventos_com_pluv_5mmh": 8,
+   "acertos": 5,
+   "falsos": 24,
+   "perdidos": 114,
+   "spearman": 0.47050618169857705,
+   "spearman_ic95": [
+    0.12511080471468727,
+    0.5668499992130149
+   ],
+   "pod": 0.04201680672268908,
+   "far": 0.8275862068965517,
+   "razao_volume": 0.22657999719986247
+  },
+  "3x3_mascara_onda16": {
+   "pares": 10011,
+   "eventos": 11,
+   "pares_pluv_5mmh": 130,
+   "eventos_com_pluv_5mmh": 8,
+   "acertos": 18,
+   "falsos": 74,
+   "perdidos": 112,
+   "spearman": 0.5373564132371413,
+   "spearman_ic95": [
+    0.1993371332843683,
+    0.6400948473373603
+   ],
+   "pod": 0.13846153846153847,
+   "far": 0.8043478260869565,
+   "razao_volume": 0.5804955713103237
+  },
+  "pixel_mascara_onda16": {
+   "pares": 9689,
+   "eventos": 11,
+   "pares_pluv_5mmh": 127,
+   "eventos_com_pluv_5mmh": 8,
+   "acertos": 7,
+   "falsos": 25,
+   "perdidos": 120,
+   "spearman": 0.4730741139996203,
+   "spearman_ic95": [
+    0.15057003700998223,
+    0.5653236205414884
+   ],
+   "pod": 0.05511811023622047,
+   "far": 0.78125,
+   "razao_volume": 0.23135933836678063
+  },
+  "3x3_por_faixa_km": {
+   "0-100": {
+    "pares": 9602,
+    "eventos": 11,
+    "pares_pluv_5mmh": 122,
+    "eventos_com_pluv_5mmh": 8,
+    "acertos": 15,
+    "falsos": 66,
+    "perdidos": 107,
+    "spearman": 0.5389053407885971,
+    "spearman_ic95": [
+     0.18697799104691815,
+     0.6448077496875986
+    ],
+    "pod": 0.12295081967213115,
+    "far": 0.8148148148148148,
+    "razao_volume": 0.5669668482523977
+   },
+   "100-175": {
+    "pares": 0,
+    "eventos": 0,
+    "pares_pluv_5mmh": 0,
+    "eventos_com_pluv_5mmh": 0,
+    "acertos": 0,
+    "falsos": 0,
+    "perdidos": 0,
+    "spearman": NaN,
+    "spearman_ic95": [
+     NaN,
+     NaN
+    ],
+    "pod": NaN,
+    "far": NaN,
+    "razao_volume": NaN
+   },
+   "175-250": {
+    "pares": 0,
+    "eventos": 0,
+    "pares_pluv_5mmh": 0,
+    "eventos_com_pluv_5mmh": 0,
+    "acertos": 0,
+    "falsos": 0,
+    "perdidos": 0,
+    "spearman": NaN,
+    "spearman_ic95": [
+     NaN,
+     NaN
+    ],
+    "pod": NaN,
+    "far": NaN,
+    "razao_volume": NaN
+   }
+  }
+ }
+}

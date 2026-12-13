@@ -1,0 +1,6339 @@
+{
+ "ponto": "AV_RECIFE_IBURA",
+ "blocos": {
+  "treino": [
+   "2024-03-14 00:00:00+00:00",
+   "2025-10-01 00:00:00+00:00"
+  ],
+  "calibracao": [
+   "2025-10-01 00:00:00+00:00",
+   "2026-01-01 00:00:00+00:00"
+  ]
+ },
+ "notas": {
+  "ifs": "sem data/rain_v2/ifs_single_run.csv.gz: rodar scripts/rain_v2_extrair_previsoes.sh no mapi-db",
+  "modelos_v42": "sem o arquivo extraído; a V42 só grava rodadas ao vivo desde 11/2026 (fora do treino e da calibração)",
+  "climatologia_no_treino": "ajustada no próprio treino: no treino é dentro da amostra (otimista)",
+  "persistencia_as_of": "supõe que a leitura da PED de t já tinha chegado em t (o arquivo não tem instante de chegada); favorece a persistência",
+  "rain_v3": "só janela 0-1 h, só emissões de hora cheia, só P50 e FORTE; previsões fora da amostra (bloco4 do OOF até 03/07/2024, modelo final depois)",
+  "limiar_de_aviso": "0,5 para as bases de valor único e a climatologia; L_liga do rain_v3 (reports/rain_v3/regras_alerta.json) para o rain_v3"
+ },
+ "resultado": {
+  "treino": {
+   "linhas": 81481,
+   "eventos_forte": 2,
+   "persistencia": {
+    "janela_0": {
+     "n_com_previsao": 77016,
+     "pinball": [
+      0.13473688325153219,
+      0.11636842528288283,
+      0.15535219012770798
+     ],
+     "crps": [
+      0.26947376650306437,
+      0.23273685056576565,
+      0.31070438025541597
+     ],
+     "ganho_pinball_sobre_persistencia": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "cobertura_p10_p90": 0.7892905370312663,
+     "cobertura_p10_p90_forte": 0.0,
+     "n_forte": 8,
+     "pinball_p50": [
+      0.13473688325153216,
+      0.11636842528288283,
+      0.15535219012770798
+     ],
+     "limiares": {
+      "atencao_10min": {
+       "n": 77016,
+       "positivos": 183,
+       "prevalencia": 0.002376129635400436,
+       "brier": 0.003466812090994079,
+       "bss_contra_climatologia": [
+        -0.48765922742485857,
+        -0.7380030251761605,
+        -0.25733600602976514
+       ],
+       "limiar_de_aviso": 0.5,
+       "tabela": {
+        "acertos": 13,
+        "falsos": 97,
+        "perdidos": 170,
+        "negativos": 76736
+       },
+       "pod": 0.07103825136612021,
+       "far": 0.8818181818181818,
+       "csi": 0.04642857142857143,
+       "taxa_falso_alarme": 0.0012624783621620918,
+       "sedi": 0.43671423724553526,
+       "confiabilidade": [
+        {
+         "faixa": [
+          0.0,
+          0.1
+         ],
+         "n": 76906,
+         "p_media": 0.0,
+         "frequencia": 0.002210490728941825
+        },
+        {
+         "faixa": [
+          0.1,
+          0.2
+         ],
+         "n": 0,
+         "p_media": null,
+         "frequencia": null
+        },
+        {
+         "faixa": [
+          0.2,
+          0.3
+         ],
+         "n": 0,
+         "p_media": null,
+         "frequencia": null
+        },
+        {
+         "faixa": [
+          0.3,
+          0.4
+         ],
+         "n": 0,
+         "p_media": null,
+         "frequencia": null
+        },
+        {
+         "faixa": [
+          0.4,
+          0.5
+         ],
+         "n": 0,
+         "p_media": null,
+         "frequencia": null
+        },
+        {
+         "faixa": [
+          0.5,
+          0.6
+         ],
+         "n": 0,
+         "p_media": null,
+         "frequencia": null
+        },
+        {
+         "faixa": [
+          0.6,
+          0.7
+         ],
+         "n": 0,
+         "p_media": null,
+         "frequencia": null
+        },
+        {
+         "faixa": [
+          0.7,
+          0.8
+         ],
+         "n": 0,
+         "p_media": null,
+         "frequencia": null
+        },
+        {
+         "faixa": [
+          0.8,
+          0.9
+         ],
+         "n": 0,
+         "p_media": null,
+         "frequencia": null
+        },
+        {
+         "faixa": [
+          0.9,
+          1.0
+         ],
+         "n": 110,
+         "p_media": 1.0,
+         "frequencia": 0.11818181818181818
+        }
+       ]
+      },
+      "forte_60min": {
+       "n": 77016,
+       "positivos": 8,
+       "prevalencia": 0.00010387451958034694,
+       "brier": 0.00016879609431806378,
+       "bss_contra_climatologia": [
+        -0.64243988588507,
+        -1.0166808583193903,
+        1.0
+       ],
+       "limiar_de_aviso": 0.5,
+       "tabela": {
+        "acertos": 0,
+        "falsos": 5,
+        "perdidos": 8,
+        "negativos": 77003
+       },
+       "pod": 0.0,
+       "far": 1.0,
+       "csi": 0.0,
+       "taxa_falso_alarme": 6.492831913567421e-05,
+       "sedi": NaN,
+       "confiabilidade": [
+        {
+         "faixa": [
+          0.0,
+          0.1
+         ],
+         "n": 77011,
+         "p_media": 0.0,
+         "frequencia": 0.0001038812637155731
+        },
+        {
+         "faixa": [
+          0.1,
+          0.2
+         ],
+         "n": 0,
+         "p_media": null,
+         "frequencia": null
+        },
+        {
+         "faixa": [
+          0.2,
+          0.3
+         ],
+         "n": 0,
+         "p_media": null,
+         "frequencia": null
+        },
+        {
+         "faixa": [
+          0.3,
+          0.4
+         ],
+         "n": 0,
+         "p_media": null,
+         "frequencia": null
+        },
+        {
+         "faixa": [
+          0.4,
+          0.5
+         ],
+         "n": 0,
+         "p_media": null,
+         "frequencia": null
+        },
+        {
+         "faixa": [
+          0.5,
+          0.6
+         ],
+         "n": 0,
+         "p_media": null,
+         "frequencia": null
+        },
+        {
+         "faixa": [
+          0.6,
+          0.7
+         ],
+         "n": 0,
+         "p_media": null,
+         "frequencia": null
+        },
+        {
+         "faixa": [
+          0.7,
+          0.8
+         ],
+         "n": 0,
+         "p_media": null,
+         "frequencia": null
+        },
+        {
+         "faixa": [
+          0.8,
+          0.9
+         ],
+         "n": 0,
+         "p_media": null,
+         "frequencia": null
+        },
+        {
+         "faixa": [
+          0.9,
+          1.0
+         ],
+         "n": 5,
+         "p_media": 1.0,
+         "frequencia": 0.0
+        }
+       ]
+      },
+      "intermediario_10mmh": {
+       "n": 77016,
+       "positivos": 229,
+       "prevalencia": 0.0029734081229874313,
+       "brier": 0.004116027838371248,
+       "bss_contra_climatologia": [
+        -0.41251929897308437,
+        -0.5957163693253792,
+        -0.2481548269812373
+       ],
+       "limiar_de_aviso": 0.5,
+       "tabela": {
+        "acertos": 26,
+        "falsos": 114,
+        "perdidos": 203,
+        "negativos": 76673
+       },
+       "pod": 0.11353711790393013,
+       "far": 0.8142857142857143,
+       "csi": 0.07580174927113703,
+       "taxa_falso_alarme": 0.0014846263039316552,
+       "sedi": 0.5057759415772834,
+       "confiabilidade": [
+        {
+         "faixa": [
+          0.0,
+          0.1
+         ],
+         "n": 76876,
+         "p_media": 0.0,
+         "frequencia": 0.0026406160570269003
+        },
+        {
+         "faixa": [
+          0.1,
+          0.2
+         ],
+         "n": 0,
+         "p_media": null,
+         "frequencia": null
+        },
+        {
+         "faixa": [
+          0.2,
+          0.3
+         ],
+         "n": 0,
+         "p_media": null,
+         "frequencia": null
+        },
+        {
+         "faixa": [
+          0.3,
+          0.4
+         ],
+         "n": 0,
+         "p_media": null,
+         "frequencia": null
+        },
+        {
+         "faixa": [
+          0.4,
+          0.5
+         ],
+         "n": 0,
+         "p_media": null,
+         "frequencia": null
+        },
+        {
+         "faixa": [
+          0.5,
+          0.6
+         ],
+         "n": 0,
+         "p_media": null,
+         "frequencia": null
+        },
+        {
+         "faixa": [
+          0.6,
+          0.7
+         ],
+         "n": 0,
+         "p_media": null,
+         "frequencia": null
+        },
+        {
+         "faixa": [
+          0.7,
+          0.8
+         ],
+         "n": 0,
+         "p_media": null,
+         "frequencia": null
+        },
+        {
+         "faixa": [
+          0.8,
+          0.9
+         ],
+         "n": 0,
+         "p_media": null,
+         "frequencia": null
+        },
+        {
+         "faixa": [
+          0.9,
+          1.0
+         ],
+         "n": 140,
+         "p_media": 1.0,
+         "frequencia": 0.18571428571428572
+        }
+       ]
+      }
+     }
+    },
+    "janela_1": {
+     "n_com_previsao": 77014,
+     "pinball": [
+      0.1566750833484821,
+      0.13461298639883068,
+      0.1814544949850595
+     ],
+     "crps": [
+      0.3133501666969642,
+      0.26922597279766136,
+      0.362908989970119
+     ],
+     "ganho_pinball_sobre_persistencia": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "cobertura_p10_p90": 0.7778196172124549,
+     "cobertura_p10_p90_forte": 0.0,
+     "n_forte": 8,
+     "pinball_p50": [
+      0.15667508334848207,
+      0.13461298639883068,
+      0.1814544949850595
+     ],
+     "limiares": {
+      "atencao_10min": {
+       "n": 77014,
+       "positivos": 183,
+       "prevalencia": 0.0023761913418339524,
+       "brier": 0.003674656555950866,
+       "bss_contra_climatologia": [
+        -0.5768072769880852,
+        -0.7884375894653857,
+        -0.37435829102075524
+       ],
+       "limiar_de_aviso": 0.5,
+       "tabela": {
+        "acertos": 5,
+        "falsos": 105,
+        "perdidos": 178,
+        "negativos": 76726
+       },
+       "pod": 0.0273224043715847,
+       "far": 0.9545454545454546,
+       "csi": 0.017361111111111112,
+       "taxa_falso_alarme": 0.0013666358631281644,
+       "sedi": 0.2955336258124445,
+       "confiabilidade": [
+        {
+         "faixa": [
+          0.0,
+          0.1
+         ],
+         "n": 76904,
+         "p_media": 0.0,
+         "frequencia": 0.0023145740143555604
+        },
+        {
+         "faixa": [
+          0.1,
+          0.2
+         ],
+         "n": 0,
+         "p_media": null,
+         "frequencia": null
+        },
+        {
+         "faixa": [
+          0.2,
+          0.3
+         ],
+         "n": 0,
+         "p_media": null,
+         "frequencia": null
+        },
+        {
+         "faixa": [
+          0.3,
+          0.4
+         ],
+         "n": 0,
+         "p_media": null,
+         "frequencia": null
+        },
+        {
+         "faixa": [
+          0.4,
+          0.5
+         ],
+         "n": 0,
+         "p_media": null,
+         "frequencia": null
+        },
+        {
+         "faixa": [
+          0.5,
+          0.6
+         ],
+         "n": 0,
+         "p_media": null,
+         "frequencia": null
+        },
+        {
+         "faixa": [
+          0.6,
+          0.7
+         ],
+         "n": 0,
+         "p_media": null,
+         "frequencia": null
+        },
+        {
+         "faixa": [
+          0.7,
+          0.8
+         ],
+         "n": 0,
+         "p_media": null,
+         "frequencia": null
+        },
+        {
+         "faixa": [
+          0.8,
+          0.9
+         ],
+         "n": 0,
+         "p_media": null,
+         "frequencia": null
+        },
+        {
+         "faixa": [
+          0.9,
+          1.0
+         ],
+         "n": 110,
+         "p_media": 1.0,
+         "frequencia": 0.045454545454545456
+        }
+       ]
+      },
+      "forte_60min": {
+       "n": 77014,
+       "positivos": 8,
+       "prevalencia": 0.00010387721712935311,
+       "brier": 0.0001688004778351988,
+       "bss_contra_climatologia": [
+        -0.64243988588507,
+        -1.0166808583193903,
+        1.0
+       ],
+       "limiar_de_aviso": 0.5,
+       "tabela": {
+        "acertos": 0,
+        "falsos": 5,
+        "perdidos": 8,
+        "negativos": 77001
+       },
+       "pod": 0.0,
+       "far": 1.0,
+       "csi": 0.0,
+       "taxa_falso_alarme": 6.493000545412046e-05,
+       "sedi": NaN,
+       "confiabilidade": [
+        {
+         "faixa": [
+          0.0,
+          0.1
+         ],
+         "n": 77009,
+         "p_media": 0.0,
+         "frequencia": 0.00010388396161487618
+        },
+        {
+         "faixa": [
+          0.1,
+          0.2
+         ],
+         "n": 0,
+         "p_media": null,
+         "frequencia": null
+        },
+        {
+         "faixa": [
+          0.2,
+          0.3
+         ],
+         "n": 0,
+         "p_media": null,
+         "frequencia": null
+        },
+        {
+         "faixa": [
+          0.3,
+          0.4
+         ],
+         "n": 0,
+         "p_media": null,
+         "frequencia": null
+        },
+        {
+         "faixa": [
+          0.4,
+          0.5
+         ],
+         "n": 0,
+         "p_media": null,
+         "frequencia": null
+        },
+        {
+         "faixa": [
+          0.5,
+          0.6
+         ],
+         "n": 0,
+         "p_media": null,
+         "frequencia": null
+        },
+        {
+         "faixa": [
+          0.6,
+          0.7
+         ],
+         "n": 0,
+         "p_media": null,
+         "frequencia": null
+        },
+        {
+         "faixa": [
+          0.7,
+          0.8
+         ],
+         "n": 0,
+         "p_media": null,
+         "frequencia": null
+        },
+        {
+         "faixa": [
+          0.8,
+          0.9
+         ],
+         "n": 0,
+         "p_media": null,
+         "frequencia": null
+        },
+        {
+         "faixa": [
+          0.9,
+          1.0
+         ],
+         "n": 5,
+         "p_media": 1.0,
+         "frequencia": 0.0
+        }
+       ]
+      },
+      "intermediario_10mmh": {
+       "n": 77014,
+       "positivos": 229,
+       "prevalencia": 0.0029734853403277327,
+       "brier": 0.004505674292985691,
+       "bss_contra_climatologia": [
+        -0.5461959880050509,
+        -0.8015820798184818,
+        -0.35140684321430155
+       ],
+       "limiar_de_aviso": 0.5,
+       "tabela": {
+        "acertos": 11,
+        "falsos": 129,
+        "perdidos": 218,
+        "negativos": 76656
+       },
+       "pod": 0.048034934497816595,
+       "far": 0.9214285714285714,
+       "csi": 0.030726256983240222,
+       "taxa_falso_alarme": 0.001680015628052354,
+       "sedi": 0.3588838321855072,
+       "confiabilidade": [
+        {
+         "faixa": [
+          0.0,
+          0.1
+         ],
+         "n": 76874,
+         "p_media": 0.0,
+         "frequencia": 0.002835809246299139
+        },
+        {
+         "faixa": [
+          0.1,
+          0.2
+         ],
+         "n": 0,
+         "p_media": null,
+         "frequencia": null
+        },
+        {
+         "faixa": [
+          0.2,
+          0.3
+         ],
+         "n": 0,
+         "p_media": null,
+         "frequencia": null
+        },
+        {
+         "faixa": [
+          0.3,
+          0.4
+         ],
+         "n": 0,
+         "p_media": null,
+         "frequencia": null
+        },
+        {
+         "faixa": [
+          0.4,
+          0.5
+         ],
+         "n": 0,
+         "p_media": null,
+         "frequencia": null
+        },
+        {
+         "faixa": [
+          0.5,
+          0.6
+         ],
+         "n": 0,
+         "p_media": null,
+         "frequencia": null
+        },
+        {
+         "faixa": [
+          0.6,
+          0.7
+         ],
+         "n": 0,
+         "p_media": null,
+         "frequencia": null
+        },
+        {
+         "faixa": [
+          0.7,
+          0.8
+         ],
+         "n": 0,
+         "p_media": null,
+         "frequencia": null
+        },
+        {
+         "faixa": [
+          0.8,
+          0.9
+         ],
+         "n": 0,
+         "p_media": null,
+         "frequencia": null
+        },
+        {
+         "faixa": [
+          0.9,
+          1.0
+         ],
+         "n": 140,
+         "p_media": 1.0,
+         "frequencia": 0.07857142857142857
+        }
+       ]
+      }
+     }
+    },
+    "janela_2": {
+     "n_com_previsao": 77014,
+     "pinball": [
+      0.1656635610408497,
+      0.14253936580138443,
+      0.19142922130756873
+     ],
+     "crps": [
+      0.3313271220816994,
+      0.28507873160276886,
+      0.38285844261513746
+     ],
+     "ganho_pinball_sobre_persistencia": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "cobertura_p10_p90": 0.770691043186953,
+     "cobertura_p10_p90_forte": 0.0,
+     "n_forte": 8,
+     "pinball_p50": [
+      0.1656635610408497,
+      0.14253936580138443,
+      0.19142922130756873
+     ],
+     "limiares": {
+      "atencao_10min": {
+       "n": 77014,
+       "positivos": 183,
+       "prevalencia": 0.0023761913418339524,
+       "brier": 0.0038045030773625576,
+       "bss_contra_climatologia": [
+        -0.6325250591694298,
+        -0.8525067799060143,
+        -0.41043677991050687
+       ],
+       "limiar_de_aviso": 0.5,
+       "tabela": {
+        "acertos": 0,
+        "falsos": 110,
+        "perdidos": 183,
+        "negativos": 76721
+       },
+       "pod": 0.0,
+       "far": 1.0,
+       "csi": 0.0,
+       "taxa_falso_alarme": 0.0014317137613723628,
+       "sedi": NaN,
+       "confiabilidade": [
+        {
+         "faixa": [
+          0.0,
+          0.1
+         ],
+         "n": 76904,
+         "p_media": 0.0,
+         "frequencia": 0.002379590138354312
+        },
+        {
+         "faixa": [
+          0.1,
+          0.2
+         ],
+         "n": 0,
+         "p_media": null,
+         "frequencia": null
+        },
+        {
+         "faixa": [
+          0.2,
+          0.3
+         ],
+         "n": 0,
+         "p_media": null,
+         "frequencia": null
+        },
+        {
+         "faixa": [
+          0.3,
+          0.4
+         ],
+         "n": 0,
+         "p_media": null,
+         "frequencia": null
+        },
+        {
+         "faixa": [
+          0.4,
+          0.5
+         ],
+         "n": 0,
+         "p_media": null,
+         "frequencia": null
+        },
+        {
+         "faixa": [
+          0.5,
+          0.6
+         ],
+         "n": 0,
+         "p_media": null,
+         "frequencia": null
+        },
+        {
+         "faixa": [
+          0.6,
+          0.7
+         ],
+         "n": 0,
+         "p_media": null,
+         "frequencia": null
+        },
+        {
+         "faixa": [
+          0.7,
+          0.8
+         ],
+         "n": 0,
+         "p_media": null,
+         "frequencia": null
+        },
+        {
+         "faixa": [
+          0.8,
+          0.9
+         ],
+         "n": 0,
+         "p_media": null,
+         "frequencia": null
+        },
+        {
+         "faixa": [
+          0.9,
+          1.0
+         ],
+         "n": 110,
+         "p_media": 1.0,
+         "frequencia": 0.0
+        }
+       ]
+      },
+      "forte_60min": {
+       "n": 77014,
+       "positivos": 8,
+       "prevalencia": 0.00010387721712935311,
+       "brier": 0.0001688004778351988,
+       "bss_contra_climatologia": [
+        -0.64243988588507,
+        -1.0166808583193903,
+        1.0
+       ],
+       "limiar_de_aviso": 0.5,
+       "tabela": {
+        "acertos": 0,
+        "falsos": 5,
+        "perdidos": 8,
+        "negativos": 77001
+       },
+       "pod": 0.0,
+       "far": 1.0,
+       "csi": 0.0,
+       "taxa_falso_alarme": 6.493000545412046e-05,
+       "sedi": NaN,
+       "confiabilidade": [
+        {
+         "faixa": [
+          0.0,
+          0.1
+         ],
+         "n": 77009,
+         "p_media": 0.0,
+         "frequencia": 0.00010388396161487618
+        },
+        {
+         "faixa": [
+          0.1,
+          0.2
+         ],
+         "n": 0,
+         "p_media": null,
+         "frequencia": null
+        },
+        {
+         "faixa": [
+          0.2,
+          0.3
+         ],
+         "n": 0,
+         "p_media": null,
+         "frequencia": null
+        },
+        {
+         "faixa": [
+          0.3,
+          0.4
+         ],
+         "n": 0,
+         "p_media": null,
+         "frequencia": null
+        },
+        {
+         "faixa": [
+          0.4,
+          0.5
+         ],
+         "n": 0,
+         "p_media": null,
+         "frequencia": null
+        },
+        {
+         "faixa": [
+          0.5,
+          0.6
+         ],
+         "n": 0,
+         "p_media": null,
+         "frequencia": null
+        },
+        {
+         "faixa": [
+          0.6,
+          0.7
+         ],
+         "n": 0,
+         "p_media": null,
+         "frequencia": null
+        },
+        {
+         "faixa": [
+          0.7,
+          0.8
+         ],
+         "n": 0,
+         "p_media": null,
+         "frequencia": null
+        },
+        {
+         "faixa": [
+          0.8,
+          0.9
+         ],
+         "n": 0,
+         "p_media": null,
+         "frequencia": null
+        },
+        {
+         "faixa": [
+          0.9,
+          1.0
+         ],
+         "n": 5,
+         "p_media": 1.0,
+         "frequencia": 0.0
+        }
+       ]
+      },
+      "intermediario_10mmh": {
+       "n": 77014,
+       "positivos": 229,
+       "prevalencia": 0.0029734853403277327,
+       "brier": 0.004713428727244397,
+       "bss_contra_climatologia": [
+        -0.6174901606723779,
+        -0.8518088482581497,
+        -0.43040112567354044
+       ],
+       "limiar_de_aviso": 0.5,
+       "tabela": {
+        "acertos": 3,
+        "falsos": 137,
+        "perdidos": 226,
+        "negativos": 76648
+       },
+       "pod": 0.013100436681222707,
+       "far": 0.9785714285714285,
+       "csi": 0.00819672131147541,
+       "taxa_falso_alarme": 0.0017842026437455232,
+       "sedi": 0.1877610526848554,
+       "confiabilidade": [
+        {
+         "faixa": [
+          0.0,
+          0.1
+         ],
+         "n": 76874,
+         "p_media": 0.0,
+         "frequencia": 0.0029398756406587402
+        },
+        {
+         "faixa": [
+          0.1,
+          0.2
+         ],
+         "n": 0,
+         "p_media": null,
+         "frequencia": null
+        },
+        {
+         "faixa": [
+          0.2,
+          0.3
+         ],
+         "n": 0,
+         "p_media": null,
+         "frequencia": null
+        },
+        {
+         "faixa": [
+          0.3,
+          0.4
+         ],
+         "n": 0,
+         "p_media": null,
+         "frequencia": null
+        },
+        {
+         "faixa": [
+          0.4,
+          0.5
+         ],
+         "n": 0,
+         "p_media": null,
+         "frequencia": null
+        },
+        {
+         "faixa": [
+          0.5,
+          0.6
+         ],
+         "n": 0,
+         "p_media": null,
+         "frequencia": null
+        },
+        {
+         "faixa": [
+          0.6,
+          0.7
+         ],
+         "n": 0,
+         "p_media": null,
+         "frequencia": null
+        },
+        {
+         "faixa": [
+          0.7,
+          0.8
+         ],
+         "n": 0,
+         "p_media": null,
+         "frequencia": null
+        },
+        {
+         "faixa": [
+          0.8,
+          0.9
+         ],
+         "n": 0,
+         "p_media": null,
+         "frequencia": null
+        },
+        {
+         "faixa": [
+          0.9,
+          1.0
+         ],
+         "n": 140,
+         "p_media": 1.0,
+         "frequencia": 0.02142857142857143
+        }
+       ]
+      }
+     }
+    },
+    "janela_3": {
+     "n_com_previsao": 77014,
+     "pinball": [
+      0.1724115698444439,
+      0.14799315896875723,
+      0.19927458467698758
+     ],
+     "crps": [
+      0.3448231396888878,
+      0.29598631793751445,
+      0.39854916935397516
+     ],
+     "ganho_pinball_sobre_persistencia": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "cobertura_p10_p90": 0.7645622873763211,
+     "cobertura_p10_p90_forte": 0.0,
+     "n_forte": 8,
+     "pinball_p50": [
+      0.17241156984444386,
+      0.14799315896875723,
+      0.19927458467698758
+     ],
+     "limiares": {
+      "atencao_10min": {
+       "n": 77014,
+       "positivos": 183,
+       "prevalencia": 0.0023761913418339524,
+       "brier": 0.0038045030773625576,
+       "bss_contra_climatologia": [
+        -0.6325250591694298,
+        -0.8301119434137493,
+        -0.40340715462469195
+       ],
+       "limiar_de_aviso": 0.5,
+       "tabela": {
+        "acertos": 0,
+        "falsos": 110,
+        "perdidos": 183,
+        "negativos": 76721
+       },
+       "pod": 0.0,
+       "far": 1.0,
+       "csi": 0.0,
+       "taxa_falso_alarme": 0.0014317137613723628,
+       "sedi": NaN,
+       "confiabilidade": [
+        {
+         "faixa": [
+          0.0,
+          0.1
+         ],
+         "n": 76904,
+         "p_media": 0.0,
+         "frequencia": 0.002379590138354312
+        },
+        {
+         "faixa": [
+          0.1,
+          0.2
+         ],
+         "n": 0,
+         "p_media": null,
+         "frequencia": null
+        },
+        {
+         "faixa": [
+          0.2,
+          0.3
+         ],
+         "n": 0,
+         "p_media": null,
+         "frequencia": null
+        },
+        {
+         "faixa": [
+          0.3,
+          0.4
+         ],
+         "n": 0,
+         "p_media": null,
+         "frequencia": null
+        },
+        {
+         "faixa": [
+          0.4,
+          0.5
+         ],
+         "n": 0,
+         "p_media": null,
+         "frequencia": null
+        },
+        {
+         "faixa": [
+          0.5,
+          0.6
+         ],
+         "n": 0,
+         "p_media": null,
+         "frequencia": null
+        },
+        {
+         "faixa": [
+          0.6,
+          0.7
+         ],
+         "n": 0,
+         "p_media": null,
+         "frequencia": null
+        },
+        {
+         "faixa": [
+          0.7,
+          0.8
+         ],
+         "n": 0,
+         "p_media": null,
+         "frequencia": null
+        },
+        {
+         "faixa": [
+          0.8,
+          0.9
+         ],
+         "n": 0,
+         "p_media": null,
+         "frequencia": null
+        },
+        {
+         "faixa": [
+          0.9,
+          1.0
+         ],
+         "n": 110,
+         "p_media": 1.0,
+         "frequencia": 0.0
+        }
+       ]
+      },
+      "forte_60min": {
+       "n": 77014,
+       "positivos": 8,
+       "prevalencia": 0.00010387721712935311,
+       "brier": 0.0001688004778351988,
+       "bss_contra_climatologia": [
+        -0.6424398858850697,
+        -1.0154423489474436,
+        1.0
+       ],
+       "limiar_de_aviso": 0.5,
+       "tabela": {
+        "acertos": 0,
+        "falsos": 5,
+        "perdidos": 8,
+        "negativos": 77001
+       },
+       "pod": 0.0,
+       "far": 1.0,
+       "csi": 0.0,
+       "taxa_falso_alarme": 6.493000545412046e-05,
+       "sedi": NaN,
+       "confiabilidade": [
+        {
+         "faixa": [
+          0.0,
+          0.1
+         ],
+         "n": 77009,
+         "p_media": 0.0,
+         "frequencia": 0.00010388396161487618
+        },
+        {
+         "faixa": [
+          0.1,
+          0.2
+         ],
+         "n": 0,
+         "p_media": null,
+         "frequencia": null
+        },
+        {
+         "faixa": [
+          0.2,
+          0.3
+         ],
+         "n": 0,
+         "p_media": null,
+         "frequencia": null
+        },
+        {
+         "faixa": [
+          0.3,
+          0.4
+         ],
+         "n": 0,
+         "p_media": null,
+         "frequencia": null
+        },
+        {
+         "faixa": [
+          0.4,
+          0.5
+         ],
+         "n": 0,
+         "p_media": null,
+         "frequencia": null
+        },
+        {
+         "faixa": [
+          0.5,
+          0.6
+         ],
+         "n": 0,
+         "p_media": null,
+         "frequencia": null
+        },
+        {
+         "faixa": [
+          0.6,
+          0.7
+         ],
+         "n": 0,
+         "p_media": null,
+         "frequencia": null
+        },
+        {
+         "faixa": [
+          0.7,
+          0.8
+         ],
+         "n": 0,
+         "p_media": null,
+         "frequencia": null
+        },
+        {
+         "faixa": [
+          0.8,
+          0.9
+         ],
+         "n": 0,
+         "p_media": null,
+         "frequencia": null
+        },
+        {
+         "faixa": [
+          0.9,
+          1.0
+         ],
+         "n": 5,
+         "p_media": 1.0,
+         "frequencia": 0.0
+        }
+       ]
+      },
+      "intermediario_10mmh": {
+       "n": 77014,
+       "positivos": 229,
+       "prevalencia": 0.0029734853403277327,
+       "brier": 0.004765367335809074,
+       "bss_contra_climatologia": [
+        -0.63531374371009,
+        -0.8753469484290284,
+        -0.42505323580511734
+       ],
+       "limiar_de_aviso": 0.5,
+       "tabela": {
+        "acertos": 1,
+        "falsos": 139,
+        "perdidos": 228,
+        "negativos": 76646
+       },
+       "pod": 0.004366812227074236,
+       "far": 0.9928571428571429,
+       "csi": 0.002717391304347826,
+       "taxa_falso_alarme": 0.0018102493976688155,
+       "sedi": 0.07513340476491201,
+       "confiabilidade": [
+        {
+         "faixa": [
+          0.0,
+          0.1
+         ],
+         "n": 76874,
+         "p_media": 0.0,
+         "frequencia": 0.002965892239248641
+        },
+        {
+         "faixa": [
+          0.1,
+          0.2
+         ],
+         "n": 0,
+         "p_media": null,
+         "frequencia": null
+        },
+        {
+         "faixa": [
+          0.2,
+          0.3
+         ],
+         "n": 0,
+         "p_media": null,
+         "frequencia": null
+        },
+        {
+         "faixa": [
+          0.3,
+          0.4
+         ],
+         "n": 0,
+         "p_media": null,
+         "frequencia": null
+        },
+        {
+         "faixa": [
+          0.4,
+          0.5
+         ],
+         "n": 0,
+         "p_media": null,
+         "frequencia": null
+        },
+        {
+         "faixa": [
+          0.5,
+          0.6
+         ],
+         "n": 0,
+         "p_media": null,
+         "frequencia": null
+        },
+        {
+         "faixa": [
+          0.6,
+          0.7
+         ],
+         "n": 0,
+         "p_media": null,
+         "frequencia": null
+        },
+        {
+         "faixa": [
+          0.7,
+          0.8
+         ],
+         "n": 0,
+         "p_media": null,
+         "frequencia": null
+        },
+        {
+         "faixa": [
+          0.8,
+          0.9
+         ],
+         "n": 0,
+         "p_media": null,
+         "frequencia": null
+        },
+        {
+         "faixa": [
+          0.9,
+          1.0
+         ],
+         "n": 140,
+         "p_media": 1.0,
+         "frequencia": 0.007142857142857143
+        }
+       ]
+      }
+     }
+    },
+    "antecedencia_forte_0_1h": {
+     "eventos": 2,
+     "avisados": 1,
+     "antecedencia_mediana_min": "evento perdido",
+     "por_evento": [
+      {
+       "fim_do_primeiro_periodo_forte": "2024-05-06 21:30:00+00:00",
+       "antecedencia_min": 0.0
+      },
+      {
+       "fim_do_primeiro_periodo_forte": "2025-01-28 05:10:00+00:00",
+       "antecedencia_min": null
+      }
+     ]
+    }
+   },
+   "climatologia": {
+    "janela_0": {
+     "n_com_previsao": 77020,
+     "pinball": [
+      0.11866738730892408,
+      0.10005683007744141,
+      0.13940129986098884
+     ],
+     "crps": [
+      0.23733477461784816,
+      0.20011366015488283,
+      0.2788025997219777
+     ],
+     "ganho_pinball_sobre_persistencia": [
+      0.11924910516820553,
+      0.029817229614316973,
+      0.19642325700737326
+     ],
+     "cobertura_p10_p90": 0.9230329784471566,
+     "cobertura_p10_p90_forte": 0.0,
+     "n_forte": 8,
+     "pinball_p50": [
+      0.1311917845624513,
+      0.10962098558387494,
+      0.1563253750344001
+     ],
+     "limiares": {
+      "atencao_10min": {
+       "n": 77020,
+       "positivos": 183,
+       "prevalencia": 0.0023760062321474943,
+       "brier": 0.0023302595992890267,
+       "bss_contra_climatologia": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "limiar_de_aviso": 0.5,
+       "tabela": {
+        "acertos": 0,
+        "falsos": 0,
+        "perdidos": 183,
+        "negativos": 76837
+       },
+       "pod": 0.0,
+       "far": NaN,
+       "csi": 0.0,
+       "taxa_falso_alarme": 0.0,
+       "sedi": NaN,
+       "confiabilidade": [
+        {
+         "faixa": [
+          0.0,
+          0.1
+         ],
+         "n": 77020,
+         "p_media": 0.0023760062321474943,
+         "frequencia": 0.0023760062321474943
+        },
+        {
+         "faixa": [
+          0.1,
+          0.2
+         ],
+         "n": 0,
+         "p_media": null,
+         "frequencia": null
+        },
+        {
+         "faixa": [
+          0.2,
+          0.3
+         ],
+         "n": 0,
+         "p_media": null,
+         "frequencia": null
+        },
+        {
+         "faixa": [
+          0.3,
+          0.4
+         ],
+         "n": 0,
+         "p_media": null,
+         "frequencia": null
+        },
+        {
+         "faixa": [
+          0.4,
+          0.5
+         ],
+         "n": 0,
+         "p_media": null,
+         "frequencia": null
+        },
+        {
+         "faixa": [
+          0.5,
+          0.6
+         ],
+         "n": 0,
+         "p_media": null,
+         "frequencia": null
+        },
+        {
+         "faixa": [
+          0.6,
+          0.7
+         ],
+         "n": 0,
+         "p_media": null,
+         "frequencia": null
+        },
+        {
+         "faixa": [
+          0.7,
+          0.8
+         ],
+         "n": 0,
+         "p_media": null,
+         "frequencia": null
+        },
+        {
+         "faixa": [
+          0.8,
+          0.9
+         ],
+         "n": 0,
+         "p_media": null,
+         "frequencia": null
+        },
+        {
+         "faixa": [
+          0.9,
+          1.0
+         ],
+         "n": 0,
+         "p_media": null,
+         "frequencia": null
+        }
+       ]
+      },
+      "forte_60min": {
+       "n": 77020,
+       "positivos": 8,
+       "prevalencia": 0.0001038691249026227,
+       "brier": 0.00010276621349572658,
+       "bss_contra_climatologia": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "limiar_de_aviso": 0.5,
+       "tabela": {
+        "acertos": 0,
+        "falsos": 0,
+        "perdidos": 8,
+        "negativos": 77012
+       },
+       "pod": 0.0,
+       "far": NaN,
+       "csi": 0.0,
+       "taxa_falso_alarme": 0.0,
+       "sedi": NaN,
+       "confiabilidade": [
+        {
+         "faixa": [
+          0.0,
+          0.1
+         ],
+         "n": 77020,
+         "p_media": 0.0001038691249026227,
+         "frequencia": 0.0001038691249026227
+        },
+        {
+         "faixa": [
+          0.1,
+          0.2
+         ],
+         "n": 0,
+         "p_media": null,
+         "frequencia": null
+        },
+        {
+         "faixa": [
+          0.2,
+          0.3
+         ],
+         "n": 0,
+         "p_media": null,
+         "frequencia": null
+        },
+        {
+         "faixa": [
+          0.3,
+          0.4
+         ],
+         "n": 0,
+         "p_media": null,
+         "frequencia": null
+        },
+        {
+         "faixa": [
+          0.4,
+          0.5
+         ],
+         "n": 0,
+         "p_media": null,
+         "frequencia": null
+        },
+        {
+         "faixa": [
+          0.5,
+          0.6
+         ],
+         "n": 0,
+         "p_media": null,
+         "frequencia": null
+        },
+        {
+         "faixa": [
+          0.6,
+          0.7
+         ],
+         "n": 0,
+         "p_media": null,
+         "frequencia": null
+        },
+        {
+         "faixa": [
+          0.7,
+          0.8
+         ],
+         "n": 0,
+         "p_media": null,
+         "frequencia": null
+        },
+        {
+         "faixa": [
+          0.8,
+          0.9
+         ],
+         "n": 0,
+         "p_media": null,
+         "frequencia": null
+        },
+        {
+         "faixa": [
+          0.9,
+          1.0
+         ],
+         "n": 0,
+         "p_media": null,
+         "frequencia": null
+        }
+       ]
+      },
+      "intermediario_10mmh": {
+       "n": 77020,
+       "positivos": 229,
+       "prevalencia": 0.0029732537003375747,
+       "brier": 0.0029138115687191092,
+       "bss_contra_climatologia": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "limiar_de_aviso": 0.5,
+       "tabela": {
+        "acertos": 0,
+        "falsos": 0,
+        "perdidos": 229,
+        "negativos": 76791
+       },
+       "pod": 0.0,
+       "far": NaN,
+       "csi": 0.0,
+       "taxa_falso_alarme": 0.0,
+       "sedi": NaN,
+       "confiabilidade": [
+        {
+         "faixa": [
+          0.0,
+          0.1
+         ],
+         "n": 77020,
+         "p_media": 0.0029732537003375747,
+         "frequencia": 0.0029732537003375747
+        },
+        {
+         "faixa": [
+          0.1,
+          0.2
+         ],
+         "n": 0,
+         "p_media": null,
+         "frequencia": null
+        },
+        {
+         "faixa": [
+          0.2,
+          0.3
+         ],
+         "n": 0,
+         "p_media": null,
+         "frequencia": null
+        },
+        {
+         "faixa": [
+          0.3,
+          0.4
+         ],
+         "n": 0,
+         "p_media": null,
+         "frequencia": null
+        },
+        {
+         "faixa": [
+          0.4,
+          0.5
+         ],
+         "n": 0,
+         "p_media": null,
+         "frequencia": null
+        },
+        {
+         "faixa": [
+          0.5,
+          0.6
+         ],
+         "n": 0,
+         "p_media": null,
+         "frequencia": null
+        },
+        {
+         "faixa": [
+          0.6,
+          0.7
+         ],
+         "n": 0,
+         "p_media": null,
+         "frequencia": null
+        },
+        {
+         "faixa": [
+          0.7,
+          0.8
+         ],
+         "n": 0,
+         "p_media": null,
+         "frequencia": null
+        },
+        {
+         "faixa": [
+          0.8,
+          0.9
+         ],
+         "n": 0,
+         "p_media": null,
+         "frequencia": null
+        },
+        {
+         "faixa": [
+          0.9,
+          1.0
+         ],
+         "n": 0,
+         "p_media": null,
+         "frequencia": null
+        }
+       ]
+      }
+     }
+    },
+    "janela_1": {
+     "n_com_previsao": 77020,
+     "pinball": [
+      0.11876850116896044,
+      0.10041093674593654,
+      0.13976645318709346
+     ],
+     "crps": [
+      0.23753700233792088,
+      0.20082187349187308,
+      0.27953290637418693
+     ],
+     "ganho_pinball_sobre_persistencia": [
+      0.24191926461020907,
+      0.16785902657588989,
+      0.3026198307747555
+     ],
+     "cobertura_p10_p90": 0.9229550766034796,
+     "cobertura_p10_p90_forte": 0.0,
+     "n_forte": 8,
+     "pinball_p50": [
+      0.13129289842248767,
+      0.10990073115981602,
+      0.15649042799712473
+     ],
+     "limiares": {
+      "atencao_10min": {
+       "n": 77020,
+       "positivos": 183,
+       "prevalencia": 0.0023760062321474943,
+       "brier": 0.002330259599289027,
+       "bss_contra_climatologia": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "limiar_de_aviso": 0.5,
+       "tabela": {
+        "acertos": 0,
+        "falsos": 0,
+        "perdidos": 183,
+        "negativos": 76837
+       },
+       "pod": 0.0,
+       "far": NaN,
+       "csi": 0.0,
+       "taxa_falso_alarme": 0.0,
+       "sedi": NaN,
+       "confiabilidade": [
+        {
+         "faixa": [
+          0.0,
+          0.1
+         ],
+         "n": 77020,
+         "p_media": 0.0023760062321474943,
+         "frequencia": 0.0023760062321474943
+        },
+        {
+         "faixa": [
+          0.1,
+          0.2
+         ],
+         "n": 0,
+         "p_media": null,
+         "frequencia": null
+        },
+        {
+         "faixa": [
+          0.2,
+          0.3
+         ],
+         "n": 0,
+         "p_media": null,
+         "frequencia": null
+        },
+        {
+         "faixa": [
+          0.3,
+          0.4
+         ],
+         "n": 0,
+         "p_media": null,
+         "frequencia": null
+        },
+        {
+         "faixa": [
+          0.4,
+          0.5
+         ],
+         "n": 0,
+         "p_media": null,
+         "frequencia": null
+        },
+        {
+         "faixa": [
+          0.5,
+          0.6
+         ],
+         "n": 0,
+         "p_media": null,
+         "frequencia": null
+        },
+        {
+         "faixa": [
+          0.6,
+          0.7
+         ],
+         "n": 0,
+         "p_media": null,
+         "frequencia": null
+        },
+        {
+         "faixa": [
+          0.7,
+          0.8
+         ],
+         "n": 0,
+         "p_media": null,
+         "frequencia": null
+        },
+        {
+         "faixa": [
+          0.8,
+          0.9
+         ],
+         "n": 0,
+         "p_media": null,
+         "frequencia": null
+        },
+        {
+         "faixa": [
+          0.9,
+          1.0
+         ],
+         "n": 0,
+         "p_media": null,
+         "frequencia": null
+        }
+       ]
+      },
+      "forte_60min": {
+       "n": 77020,
+       "positivos": 8,
+       "prevalencia": 0.0001038691249026227,
+       "brier": 0.00010276621349572658,
+       "bss_contra_climatologia": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "limiar_de_aviso": 0.5,
+       "tabela": {
+        "acertos": 0,
+        "falsos": 0,
+        "perdidos": 8,
+        "negativos": 77012
+       },
+       "pod": 0.0,
+       "far": NaN,
+       "csi": 0.0,
+       "taxa_falso_alarme": 0.0,
+       "sedi": NaN,
+       "confiabilidade": [
+        {
+         "faixa": [
+          0.0,
+          0.1
+         ],
+         "n": 77020,
+         "p_media": 0.0001038691249026227,
+         "frequencia": 0.0001038691249026227
+        },
+        {
+         "faixa": [
+          0.1,
+          0.2
+         ],
+         "n": 0,
+         "p_media": null,
+         "frequencia": null
+        },
+        {
+         "faixa": [
+          0.2,
+          0.3
+         ],
+         "n": 0,
+         "p_media": null,
+         "frequencia": null
+        },
+        {
+         "faixa": [
+          0.3,
+          0.4
+         ],
+         "n": 0,
+         "p_media": null,
+         "frequencia": null
+        },
+        {
+         "faixa": [
+          0.4,
+          0.5
+         ],
+         "n": 0,
+         "p_media": null,
+         "frequencia": null
+        },
+        {
+         "faixa": [
+          0.5,
+          0.6
+         ],
+         "n": 0,
+         "p_media": null,
+         "frequencia": null
+        },
+        {
+         "faixa": [
+          0.6,
+          0.7
+         ],
+         "n": 0,
+         "p_media": null,
+         "frequencia": null
+        },
+        {
+         "faixa": [
+          0.7,
+          0.8
+         ],
+         "n": 0,
+         "p_media": null,
+         "frequencia": null
+        },
+        {
+         "faixa": [
+          0.8,
+          0.9
+         ],
+         "n": 0,
+         "p_media": null,
+         "frequencia": null
+        },
+        {
+         "faixa": [
+          0.9,
+          1.0
+         ],
+         "n": 0,
+         "p_media": null,
+         "frequencia": null
+        }
+       ]
+      },
+      "intermediario_10mmh": {
+       "n": 77020,
+       "positivos": 229,
+       "prevalencia": 0.0029732537003375747,
+       "brier": 0.002913811568719109,
+       "bss_contra_climatologia": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "limiar_de_aviso": 0.5,
+       "tabela": {
+        "acertos": 0,
+        "falsos": 0,
+        "perdidos": 229,
+        "negativos": 76791
+       },
+       "pod": 0.0,
+       "far": NaN,
+       "csi": 0.0,
+       "taxa_falso_alarme": 0.0,
+       "sedi": NaN,
+       "confiabilidade": [
+        {
+         "faixa": [
+          0.0,
+          0.1
+         ],
+         "n": 77020,
+         "p_media": 0.0029732537003375747,
+         "frequencia": 0.0029732537003375747
+        },
+        {
+         "faixa": [
+          0.1,
+          0.2
+         ],
+         "n": 0,
+         "p_media": null,
+         "frequencia": null
+        },
+        {
+         "faixa": [
+          0.2,
+          0.3
+         ],
+         "n": 0,
+         "p_media": null,
+         "frequencia": null
+        },
+        {
+         "faixa": [
+          0.3,
+          0.4
+         ],
+         "n": 0,
+         "p_media": null,
+         "frequencia": null
+        },
+        {
+         "faixa": [
+          0.4,
+          0.5
+         ],
+         "n": 0,
+         "p_media": null,
+         "frequencia": null
+        },
+        {
+         "faixa": [
+          0.5,
+          0.6
+         ],
+         "n": 0,
+         "p_media": null,
+         "frequencia": null
+        },
+        {
+         "faixa": [
+          0.6,
+          0.7
+         ],
+         "n": 0,
+         "p_media": null,
+         "frequencia": null
+        },
+        {
+         "faixa": [
+          0.7,
+          0.8
+         ],
+         "n": 0,
+         "p_media": null,
+         "frequencia": null
+        },
+        {
+         "faixa": [
+          0.8,
+          0.9
+         ],
+         "n": 0,
+         "p_media": null,
+         "frequencia": null
+        },
+        {
+         "faixa": [
+          0.9,
+          1.0
+         ],
+         "n": 0,
+         "p_media": null,
+         "frequencia": null
+        }
+       ]
+      }
+     }
+    },
+    "janela_2": {
+     "n_com_previsao": 77020,
+     "pinball": [
+      0.11884335146758418,
+      0.10057766517360099,
+      0.13899087106298855
+     ],
+     "crps": [
+      0.23768670293516836,
+      0.20115533034720198,
+      0.2779817421259771
+     ],
+     "ganho_pinball_sobre_persistencia": [
+      0.28259586816124305,
+      0.2162423610329093,
+      0.3367394962451113
+     ],
+     "cobertura_p10_p90": 0.9228771747598027,
+     "cobertura_p10_p90_forte": 0.0,
+     "n_forte": 8,
+     "pinball_p50": [
+      0.13136826806673593,
+      0.11035630739649831,
+      0.15589314703550147
+     ],
+     "limiares": {
+      "atencao_10min": {
+       "n": 77020,
+       "positivos": 183,
+       "prevalencia": 0.0023760062321474943,
+       "brier": 0.0023302595992890276,
+       "bss_contra_climatologia": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "limiar_de_aviso": 0.5,
+       "tabela": {
+        "acertos": 0,
+        "falsos": 0,
+        "perdidos": 183,
+        "negativos": 76837
+       },
+       "pod": 0.0,
+       "far": NaN,
+       "csi": 0.0,
+       "taxa_falso_alarme": 0.0,
+       "sedi": NaN,
+       "confiabilidade": [
+        {
+         "faixa": [
+          0.0,
+          0.1
+         ],
+         "n": 77020,
+         "p_media": 0.0023760062321474943,
+         "frequencia": 0.0023760062321474943
+        },
+        {
+         "faixa": [
+          0.1,
+          0.2
+         ],
+         "n": 0,
+         "p_media": null,
+         "frequencia": null
+        },
+        {
+         "faixa": [
+          0.2,
+          0.3
+         ],
+         "n": 0,
+         "p_media": null,
+         "frequencia": null
+        },
+        {
+         "faixa": [
+          0.3,
+          0.4
+         ],
+         "n": 0,
+         "p_media": null,
+         "frequencia": null
+        },
+        {
+         "faixa": [
+          0.4,
+          0.5
+         ],
+         "n": 0,
+         "p_media": null,
+         "frequencia": null
+        },
+        {
+         "faixa": [
+          0.5,
+          0.6
+         ],
+         "n": 0,
+         "p_media": null,
+         "frequencia": null
+        },
+        {
+         "faixa": [
+          0.6,
+          0.7
+         ],
+         "n": 0,
+         "p_media": null,
+         "frequencia": null
+        },
+        {
+         "faixa": [
+          0.7,
+          0.8
+         ],
+         "n": 0,
+         "p_media": null,
+         "frequencia": null
+        },
+        {
+         "faixa": [
+          0.8,
+          0.9
+         ],
+         "n": 0,
+         "p_media": null,
+         "frequencia": null
+        },
+        {
+         "faixa": [
+          0.9,
+          1.0
+         ],
+         "n": 0,
+         "p_media": null,
+         "frequencia": null
+        }
+       ]
+      },
+      "forte_60min": {
+       "n": 77020,
+       "positivos": 8,
+       "prevalencia": 0.0001038691249026227,
+       "brier": 0.00010276621349572658,
+       "bss_contra_climatologia": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "limiar_de_aviso": 0.5,
+       "tabela": {
+        "acertos": 0,
+        "falsos": 0,
+        "perdidos": 8,
+        "negativos": 77012
+       },
+       "pod": 0.0,
+       "far": NaN,
+       "csi": 0.0,
+       "taxa_falso_alarme": 0.0,
+       "sedi": NaN,
+       "confiabilidade": [
+        {
+         "faixa": [
+          0.0,
+          0.1
+         ],
+         "n": 77020,
+         "p_media": 0.0001038691249026227,
+         "frequencia": 0.0001038691249026227
+        },
+        {
+         "faixa": [
+          0.1,
+          0.2
+         ],
+         "n": 0,
+         "p_media": null,
+         "frequencia": null
+        },
+        {
+         "faixa": [
+          0.2,
+          0.3
+         ],
+         "n": 0,
+         "p_media": null,
+         "frequencia": null
+        },
+        {
+         "faixa": [
+          0.3,
+          0.4
+         ],
+         "n": 0,
+         "p_media": null,
+         "frequencia": null
+        },
+        {
+         "faixa": [
+          0.4,
+          0.5
+         ],
+         "n": 0,
+         "p_media": null,
+         "frequencia": null
+        },
+        {
+         "faixa": [
+          0.5,
+          0.6
+         ],
+         "n": 0,
+         "p_media": null,
+         "frequencia": null
+        },
+        {
+         "faixa": [
+          0.6,
+          0.7
+         ],
+         "n": 0,
+         "p_media": null,
+         "frequencia": null
+        },
+        {
+         "faixa": [
+          0.7,
+          0.8
+         ],
+         "n": 0,
+         "p_media": null,
+         "frequencia": null
+        },
+        {
+         "faixa": [
+          0.8,
+          0.9
+         ],
+         "n": 0,
+         "p_media": null,
+         "frequencia": null
+        },
+        {
+         "faixa": [
+          0.9,
+          1.0
+         ],
+         "n": 0,
+         "p_media": null,
+         "frequencia": null
+        }
+       ]
+      },
+      "intermediario_10mmh": {
+       "n": 77020,
+       "positivos": 229,
+       "prevalencia": 0.0029732537003375747,
+       "brier": 0.002913811568719109,
+       "bss_contra_climatologia": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "limiar_de_aviso": 0.5,
+       "tabela": {
+        "acertos": 0,
+        "falsos": 0,
+        "perdidos": 229,
+        "negativos": 76791
+       },
+       "pod": 0.0,
+       "far": NaN,
+       "csi": 0.0,
+       "taxa_falso_alarme": 0.0,
+       "sedi": NaN,
+       "confiabilidade": [
+        {
+         "faixa": [
+          0.0,
+          0.1
+         ],
+         "n": 77020,
+         "p_media": 0.0029732537003375747,
+         "frequencia": 0.0029732537003375747
+        },
+        {
+         "faixa": [
+          0.1,
+          0.2
+         ],
+         "n": 0,
+         "p_media": null,
+         "frequencia": null
+        },
+        {
+         "faixa": [
+          0.2,
+          0.3
+         ],
+         "n": 0,
+         "p_media": null,
+         "frequencia": null
+        },
+        {
+         "faixa": [
+          0.3,
+          0.4
+         ],
+         "n": 0,
+         "p_media": null,
+         "frequencia": null
+        },
+        {
+         "faixa": [
+          0.4,
+          0.5
+         ],
+         "n": 0,
+         "p_media": null,
+         "frequencia": null
+        },
+        {
+         "faixa": [
+          0.5,
+          0.6
+         ],
+         "n": 0,
+         "p_media": null,
+         "frequencia": null
+        },
+        {
+         "faixa": [
+          0.6,
+          0.7
+         ],
+         "n": 0,
+         "p_media": null,
+         "frequencia": null
+        },
+        {
+         "faixa": [
+          0.7,
+          0.8
+         ],
+         "n": 0,
+         "p_media": null,
+         "frequencia": null
+        },
+        {
+         "faixa": [
+          0.8,
+          0.9
+         ],
+         "n": 0,
+         "p_media": null,
+         "frequencia": null
+        },
+        {
+         "faixa": [
+          0.9,
+          1.0
+         ],
+         "n": 0,
+         "p_media": null,
+         "frequencia": null
+        }
+       ]
+      }
+     }
+    },
+    "janela_3": {
+     "n_com_previsao": 77020,
+     "pinball": [
+      0.11892982813598199,
+      0.10015999661134425,
+      0.13996484344796736
+     ],
+     "crps": [
+      0.23785965627196398,
+      0.2003199932226885,
+      0.2799296868959347
+     ],
+     "ganho_pinball_sobre_persistencia": [
+      0.3101651753187771,
+      0.2503522889108597,
+      0.3636566351062835
+     ],
+     "cobertura_p10_p90": 0.9227992729161257,
+     "cobertura_p10_p90_forte": 0.0,
+     "n_forte": 8,
+     "pinball_p50": [
+      0.13145526408075825,
+      0.10983283193101699,
+      0.15692617188752303
+     ],
+     "limiares": {
+      "atencao_10min": {
+       "n": 77020,
+       "positivos": 183,
+       "prevalencia": 0.0023760062321474943,
+       "brier": 0.002330259599289027,
+       "bss_contra_climatologia": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "limiar_de_aviso": 0.5,
+       "tabela": {
+        "acertos": 0,
+        "falsos": 0,
+        "perdidos": 183,
+        "negativos": 76837
+       },
+       "pod": 0.0,
+       "far": NaN,
+       "csi": 0.0,
+       "taxa_falso_alarme": 0.0,
+       "sedi": NaN,
+       "confiabilidade": [
+        {
+         "faixa": [
+          0.0,
+          0.1
+         ],
+         "n": 77020,
+         "p_media": 0.0023760062321474943,
+         "frequencia": 0.0023760062321474943
+        },
+        {
+         "faixa": [
+          0.1,
+          0.2
+         ],
+         "n": 0,
+         "p_media": null,
+         "frequencia": null
+        },
+        {
+         "faixa": [
+          0.2,
+          0.3
+         ],
+         "n": 0,
+         "p_media": null,
+         "frequencia": null
+        },
+        {
+         "faixa": [
+          0.3,
+          0.4
+         ],
+         "n": 0,
+         "p_media": null,
+         "frequencia": null
+        },
+        {
+         "faixa": [
+          0.4,
+          0.5
+         ],
+         "n": 0,
+         "p_media": null,
+         "frequencia": null
+        },
+        {
+         "faixa": [
+          0.5,
+          0.6
+         ],
+         "n": 0,
+         "p_media": null,
+         "frequencia": null
+        },
+        {
+         "faixa": [
+          0.6,
+          0.7
+         ],
+         "n": 0,
+         "p_media": null,
+         "frequencia": null
+        },
+        {
+         "faixa": [
+          0.7,
+          0.8
+         ],
+         "n": 0,
+         "p_media": null,
+         "frequencia": null
+        },
+        {
+         "faixa": [
+          0.8,
+          0.9
+         ],
+         "n": 0,
+         "p_media": null,
+         "frequencia": null
+        },
+        {
+         "faixa": [
+          0.9,
+          1.0
+         ],
+         "n": 0,
+         "p_media": null,
+         "frequencia": null
+        }
+       ]
+      },
+      "forte_60min": {
+       "n": 77020,
+       "positivos": 8,
+       "prevalencia": 0.0001038691249026227,
+       "brier": 0.00010276621349572656,
+       "bss_contra_climatologia": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "limiar_de_aviso": 0.5,
+       "tabela": {
+        "acertos": 0,
+        "falsos": 0,
+        "perdidos": 8,
+        "negativos": 77012
+       },
+       "pod": 0.0,
+       "far": NaN,
+       "csi": 0.0,
+       "taxa_falso_alarme": 0.0,
+       "sedi": NaN,
+       "confiabilidade": [
+        {
+         "faixa": [
+          0.0,
+          0.1
+         ],
+         "n": 77020,
+         "p_media": 0.0001038691249026227,
+         "frequencia": 0.0001038691249026227
+        },
+        {
+         "faixa": [
+          0.1,
+          0.2
+         ],
+         "n": 0,
+         "p_media": null,
+         "frequencia": null
+        },
+        {
+         "faixa": [
+          0.2,
+          0.3
+         ],
+         "n": 0,
+         "p_media": null,
+         "frequencia": null
+        },
+        {
+         "faixa": [
+          0.3,
+          0.4
+         ],
+         "n": 0,
+         "p_media": null,
+         "frequencia": null
+        },
+        {
+         "faixa": [
+          0.4,
+          0.5
+         ],
+         "n": 0,
+         "p_media": null,
+         "frequencia": null
+        },
+        {
+         "faixa": [
+          0.5,
+          0.6
+         ],
+         "n": 0,
+         "p_media": null,
+         "frequencia": null
+        },
+        {
+         "faixa": [
+          0.6,
+          0.7
+         ],
+         "n": 0,
+         "p_media": null,
+         "frequencia": null
+        },
+        {
+         "faixa": [
+          0.7,
+          0.8
+         ],
+         "n": 0,
+         "p_media": null,
+         "frequencia": null
+        },
+        {
+         "faixa": [
+          0.8,
+          0.9
+         ],
+         "n": 0,
+         "p_media": null,
+         "frequencia": null
+        },
+        {
+         "faixa": [
+          0.9,
+          1.0
+         ],
+         "n": 0,
+         "p_media": null,
+         "frequencia": null
+        }
+       ]
+      },
+      "intermediario_10mmh": {
+       "n": 77020,
+       "positivos": 229,
+       "prevalencia": 0.0029732537003375747,
+       "brier": 0.0029138115687191092,
+       "bss_contra_climatologia": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "limiar_de_aviso": 0.5,
+       "tabela": {
+        "acertos": 0,
+        "falsos": 0,
+        "perdidos": 229,
+        "negativos": 76791
+       },
+       "pod": 0.0,
+       "far": NaN,
+       "csi": 0.0,
+       "taxa_falso_alarme": 0.0,
+       "sedi": NaN,
+       "confiabilidade": [
+        {
+         "faixa": [
+          0.0,
+          0.1
+         ],
+         "n": 77020,
+         "p_media": 0.0029732537003375747,
+         "frequencia": 0.0029732537003375747
+        },
+        {
+         "faixa": [
+          0.1,
+          0.2
+         ],
+         "n": 0,
+         "p_media": null,
+         "frequencia": null
+        },
+        {
+         "faixa": [
+          0.2,
+          0.3
+         ],
+         "n": 0,
+         "p_media": null,
+         "frequencia": null
+        },
+        {
+         "faixa": [
+          0.3,
+          0.4
+         ],
+         "n": 0,
+         "p_media": null,
+         "frequencia": null
+        },
+        {
+         "faixa": [
+          0.4,
+          0.5
+         ],
+         "n": 0,
+         "p_media": null,
+         "frequencia": null
+        },
+        {
+         "faixa": [
+          0.5,
+          0.6
+         ],
+         "n": 0,
+         "p_media": null,
+         "frequencia": null
+        },
+        {
+         "faixa": [
+          0.6,
+          0.7
+         ],
+         "n": 0,
+         "p_media": null,
+         "frequencia": null
+        },
+        {
+         "faixa": [
+          0.7,
+          0.8
+         ],
+         "n": 0,
+         "p_media": null,
+         "frequencia": null
+        },
+        {
+         "faixa": [
+          0.8,
+          0.9
+         ],
+         "n": 0,
+         "p_media": null,
+         "frequencia": null
+        },
+        {
+         "faixa": [
+          0.9,
+          1.0
+         ],
+         "n": 0,
+         "p_media": null,
+         "frequencia": null
+        }
+       ]
+      }
+     }
+    },
+    "antecedencia_forte_0_1h": {
+     "eventos": 2,
+     "avisados": 0,
+     "antecedencia_mediana_min": "evento perdido",
+     "por_evento": [
+      {
+       "fim_do_primeiro_periodo_forte": "2024-05-06 21:30:00+00:00",
+       "antecedencia_min": null
+      },
+      {
+       "fim_do_primeiro_periodo_forte": "2025-01-28 05:10:00+00:00",
+       "antecedencia_min": null
+      }
+     ]
+    }
+   },
+   "rain_v3": {
+    "janela_0": {
+     "n_com_previsao": 12829,
+     "pinball_p50": [
+      0.11083001414763427,
+      0.09271959266338621,
+      0.12889958907079488
+     ],
+     "limiares": {
+      "forte_60min": {
+       "n": 12829,
+       "positivos": 1,
+       "prevalencia": 7.794839816041781e-05,
+       "brier": 9.019374931795151e-05,
+       "bss_contra_climatologia": [
+        -0.15316904872298642,
+        -17.13561360902529,
+        -0.03998487062168291
+       ],
+       "limiar_de_aviso": 0.1634041874274308,
+       "tabela": {
+        "acertos": 0,
+        "falsos": 0,
+        "perdidos": 1,
+        "negativos": 12828
+       },
+       "pod": 0.0,
+       "far": NaN,
+       "csi": 0.0,
+       "taxa_falso_alarme": 0.0,
+       "sedi": NaN,
+       "confiabilidade": [
+        {
+         "faixa": [
+          0.0,
+          0.1
+         ],
+         "n": 12827,
+         "p_media": 0.00040888750292352073,
+         "frequencia": 7.796055196070789e-05
+        },
+        {
+         "faixa": [
+          0.1,
+          0.2
+         ],
+         "n": 2,
+         "p_media": 0.11775,
+         "frequencia": 0.0
+        },
+        {
+         "faixa": [
+          0.2,
+          0.3
+         ],
+         "n": 0,
+         "p_media": null,
+         "frequencia": null
+        },
+        {
+         "faixa": [
+          0.3,
+          0.4
+         ],
+         "n": 0,
+         "p_media": null,
+         "frequencia": null
+        },
+        {
+         "faixa": [
+          0.4,
+          0.5
+         ],
+         "n": 0,
+         "p_media": null,
+         "frequencia": null
+        },
+        {
+         "faixa": [
+          0.5,
+          0.6
+         ],
+         "n": 0,
+         "p_media": null,
+         "frequencia": null
+        },
+        {
+         "faixa": [
+          0.6,
+          0.7
+         ],
+         "n": 0,
+         "p_media": null,
+         "frequencia": null
+        },
+        {
+         "faixa": [
+          0.7,
+          0.8
+         ],
+         "n": 0,
+         "p_media": null,
+         "frequencia": null
+        },
+        {
+         "faixa": [
+          0.8,
+          0.9
+         ],
+         "n": 0,
+         "p_media": null,
+         "frequencia": null
+        },
+        {
+         "faixa": [
+          0.9,
+          1.0
+         ],
+         "n": 0,
+         "p_media": null,
+         "frequencia": null
+        }
+       ]
+      }
+     }
+    },
+    "janela_1": {
+     "n_com_previsao": 0,
+     "limiares": {}
+    },
+    "janela_2": {
+     "n_com_previsao": 0,
+     "limiares": {}
+    },
+    "janela_3": {
+     "n_com_previsao": 0,
+     "limiares": {}
+    },
+    "antecedencia_forte_0_1h": {
+     "eventos": 2,
+     "avisados": 0,
+     "antecedencia_mediana_min": "evento perdido",
+     "por_evento": [
+      {
+       "fim_do_primeiro_periodo_forte": "2024-05-06 21:30:00+00:00",
+       "antecedencia_min": null
+      },
+      {
+       "fim_do_primeiro_periodo_forte": "2025-01-28 05:10:00+00:00",
+       "antecedencia_min": null
+      }
+     ]
+    }
+   }
+  },
+  "calibracao": {
+   "linhas": 13225,
+   "eventos_forte": 0,
+   "persistencia": {
+    "janela_0": {
+     "n_com_previsao": 9419,
+     "pinball": [
+      0.0380657442934494,
+      0.019530788608946463,
+      0.061165258602582935
+     ],
+     "crps": [
+      0.0761314885868988,
+      0.039061577217892926,
+      0.12233051720516587
+     ],
+     "ganho_pinball_sobre_persistencia": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "cobertura_p10_p90": 0.9135789361928018,
+     "cobertura_p10_p90_forte": null,
+     "n_forte": 0,
+     "pinball_p50": [
+      0.0380657442934494,
+      0.019530788608946463,
+      0.061165258602582935
+     ],
+     "limiares": {
+      "atencao_10min": {
+       "n": 9419,
+       "positivos": 3,
+       "prevalencia": 0.0003185051491665782,
+       "brier": 0.0003185051491665782,
+       "bss_contra_climatologia": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "limiar_de_aviso": 0.5,
+       "tabela": {
+        "acertos": 0,
+        "falsos": 0,
+        "perdidos": 3,
+        "negativos": 9416
+       },
+       "pod": 0.0,
+       "far": NaN,
+       "csi": 0.0,
+       "taxa_falso_alarme": 0.0,
+       "sedi": NaN,
+       "confiabilidade": [
+        {
+         "faixa": [
+          0.0,
+          0.1
+         ],
+         "n": 9419,
+         "p_media": 0.0,
+         "frequencia": 0.0003185051491665782
+        },
+        {
+         "faixa": [
+          0.1,
+          0.2
+         ],
+         "n": 0,
+         "p_media": null,
+         "frequencia": null
+        },
+        {
+         "faixa": [
+          0.2,
+          0.3
+         ],
+         "n": 0,
+         "p_media": null,
+         "frequencia": null
+        },
+        {
+         "faixa": [
+          0.3,
+          0.4
+         ],
+         "n": 0,
+         "p_media": null,
+         "frequencia": null
+        },
+        {
+         "faixa": [
+          0.4,
+          0.5
+         ],
+         "n": 0,
+         "p_media": null,
+         "frequencia": null
+        },
+        {
+         "faixa": [
+          0.5,
+          0.6
+         ],
+         "n": 0,
+         "p_media": null,
+         "frequencia": null
+        },
+        {
+         "faixa": [
+          0.6,
+          0.7
+         ],
+         "n": 0,
+         "p_media": null,
+         "frequencia": null
+        },
+        {
+         "faixa": [
+          0.7,
+          0.8
+         ],
+         "n": 0,
+         "p_media": null,
+         "frequencia": null
+        },
+        {
+         "faixa": [
+          0.8,
+          0.9
+         ],
+         "n": 0,
+         "p_media": null,
+         "frequencia": null
+        },
+        {
+         "faixa": [
+          0.9,
+          1.0
+         ],
+         "n": 0,
+         "p_media": null,
+         "frequencia": null
+        }
+       ]
+      },
+      "forte_60min": {
+       "n": 9419,
+       "positivos": 0,
+       "prevalencia": 0.0,
+       "brier": 0.0,
+       "bss_contra_climatologia": [
+        NaN,
+        NaN,
+        NaN
+       ],
+       "limiar_de_aviso": 0.5,
+       "tabela": {
+        "acertos": 0,
+        "falsos": 0,
+        "perdidos": 0,
+        "negativos": 9419
+       },
+       "pod": NaN,
+       "far": NaN,
+       "csi": NaN,
+       "taxa_falso_alarme": 0.0,
+       "sedi": NaN,
+       "confiabilidade": [
+        {
+         "faixa": [
+          0.0,
+          0.1
+         ],
+         "n": 9419,
+         "p_media": 0.0,
+         "frequencia": 0.0
+        },
+        {
+         "faixa": [
+          0.1,
+          0.2
+         ],
+         "n": 0,
+         "p_media": null,
+         "frequencia": null
+        },
+        {
+         "faixa": [
+          0.2,
+          0.3
+         ],
+         "n": 0,
+         "p_media": null,
+         "frequencia": null
+        },
+        {
+         "faixa": [
+          0.3,
+          0.4
+         ],
+         "n": 0,
+         "p_media": null,
+         "frequencia": null
+        },
+        {
+         "faixa": [
+          0.4,
+          0.5
+         ],
+         "n": 0,
+         "p_media": null,
+         "frequencia": null
+        },
+        {
+         "faixa": [
+          0.5,
+          0.6
+         ],
+         "n": 0,
+         "p_media": null,
+         "frequencia": null
+        },
+        {
+         "faixa": [
+          0.6,
+          0.7
+         ],
+         "n": 0,
+         "p_media": null,
+         "frequencia": null
+        },
+        {
+         "faixa": [
+          0.7,
+          0.8
+         ],
+         "n": 0,
+         "p_media": null,
+         "frequencia": null
+        },
+        {
+         "faixa": [
+          0.8,
+          0.9
+         ],
+         "n": 0,
+         "p_media": null,
+         "frequencia": null
+        },
+        {
+         "faixa": [
+          0.9,
+          1.0
+         ],
+         "n": 0,
+         "p_media": null,
+         "frequencia": null
+        }
+       ]
+      },
+      "intermediario_10mmh": {
+       "n": 9419,
+       "positivos": 0,
+       "prevalencia": 0.0,
+       "brier": 0.0,
+       "bss_contra_climatologia": [
+        NaN,
+        NaN,
+        NaN
+       ],
+       "limiar_de_aviso": 0.5,
+       "tabela": {
+        "acertos": 0,
+        "falsos": 0,
+        "perdidos": 0,
+        "negativos": 9419
+       },
+       "pod": NaN,
+       "far": NaN,
+       "csi": NaN,
+       "taxa_falso_alarme": 0.0,
+       "sedi": NaN,
+       "confiabilidade": [
+        {
+         "faixa": [
+          0.0,
+          0.1
+         ],
+         "n": 9419,
+         "p_media": 0.0,
+         "frequencia": 0.0
+        },
+        {
+         "faixa": [
+          0.1,
+          0.2
+         ],
+         "n": 0,
+         "p_media": null,
+         "frequencia": null
+        },
+        {
+         "faixa": [
+          0.2,
+          0.3
+         ],
+         "n": 0,
+         "p_media": null,
+         "frequencia": null
+        },
+        {
+         "faixa": [
+          0.3,
+          0.4
+         ],
+         "n": 0,
+         "p_media": null,
+         "frequencia": null
+        },
+        {
+         "faixa": [
+          0.4,
+          0.5
+         ],
+         "n": 0,
+         "p_media": null,
+         "frequencia": null
+        },
+        {
+         "faixa": [
+          0.5,
+          0.6
+         ],
+         "n": 0,
+         "p_media": null,
+         "frequencia": null
+        },
+        {
+         "faixa": [
+          0.6,
+          0.7
+         ],
+         "n": 0,
+         "p_media": null,
+         "frequencia": null
+        },
+        {
+         "faixa": [
+          0.7,
+          0.8
+         ],
+         "n": 0,
+         "p_media": null,
+         "frequencia": null
+        },
+        {
+         "faixa": [
+          0.8,
+          0.9
+         ],
+         "n": 0,
+         "p_media": null,
+         "frequencia": null
+        },
+        {
+         "faixa": [
+          0.9,
+          1.0
+         ],
+         "n": 0,
+         "p_media": null,
+         "frequencia": null
+        }
+       ]
+      }
+     }
+    },
+    "janela_1": {
+     "n_com_previsao": 9419,
+     "pinball": [
+      0.03987992175390168,
+      0.0230228071336229,
+      0.06129287352382864
+     ],
+     "crps": [
+      0.07975984350780337,
+      0.0460456142672458,
+      0.12258574704765728
+     ],
+     "ganho_pinball_sobre_persistencia": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "cobertura_p10_p90": 0.9117740736808578,
+     "cobertura_p10_p90_forte": null,
+     "n_forte": 0,
+     "pinball_p50": [
+      0.03987992175390168,
+      0.0230228071336229,
+      0.06129287352382864
+     ],
+     "limiares": {
+      "atencao_10min": {
+       "n": 9419,
+       "positivos": 3,
+       "prevalencia": 0.0003185051491665782,
+       "brier": 0.0003185051491665782,
+       "bss_contra_climatologia": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "limiar_de_aviso": 0.5,
+       "tabela": {
+        "acertos": 0,
+        "falsos": 0,
+        "perdidos": 3,
+        "negativos": 9416
+       },
+       "pod": 0.0,
+       "far": NaN,
+       "csi": 0.0,
+       "taxa_falso_alarme": 0.0,
+       "sedi": NaN,
+       "confiabilidade": [
+        {
+         "faixa": [
+          0.0,
+          0.1
+         ],
+         "n": 9419,
+         "p_media": 0.0,
+         "frequencia": 0.0003185051491665782
+        },
+        {
+         "faixa": [
+          0.1,
+          0.2
+         ],
+         "n": 0,
+         "p_media": null,
+         "frequencia": null
+        },
+        {
+         "faixa": [
+          0.2,
+          0.3
+         ],
+         "n": 0,
+         "p_media": null,
+         "frequencia": null
+        },
+        {
+         "faixa": [
+          0.3,
+          0.4
+         ],
+         "n": 0,
+         "p_media": null,
+         "frequencia": null
+        },
+        {
+         "faixa": [
+          0.4,
+          0.5
+         ],
+         "n": 0,
+         "p_media": null,
+         "frequencia": null
+        },
+        {
+         "faixa": [
+          0.5,
+          0.6
+         ],
+         "n": 0,
+         "p_media": null,
+         "frequencia": null
+        },
+        {
+         "faixa": [
+          0.6,
+          0.7
+         ],
+         "n": 0,
+         "p_media": null,
+         "frequencia": null
+        },
+        {
+         "faixa": [
+          0.7,
+          0.8
+         ],
+         "n": 0,
+         "p_media": null,
+         "frequencia": null
+        },
+        {
+         "faixa": [
+          0.8,
+          0.9
+         ],
+         "n": 0,
+         "p_media": null,
+         "frequencia": null
+        },
+        {
+         "faixa": [
+          0.9,
+          1.0
+         ],
+         "n": 0,
+         "p_media": null,
+         "frequencia": null
+        }
+       ]
+      },
+      "forte_60min": {
+       "n": 9419,
+       "positivos": 0,
+       "prevalencia": 0.0,
+       "brier": 0.0,
+       "bss_contra_climatologia": [
+        NaN,
+        NaN,
+        NaN
+       ],
+       "limiar_de_aviso": 0.5,
+       "tabela": {
+        "acertos": 0,
+        "falsos": 0,
+        "perdidos": 0,
+        "negativos": 9419
+       },
+       "pod": NaN,
+       "far": NaN,
+       "csi": NaN,
+       "taxa_falso_alarme": 0.0,
+       "sedi": NaN,
+       "confiabilidade": [
+        {
+         "faixa": [
+          0.0,
+          0.1
+         ],
+         "n": 9419,
+         "p_media": 0.0,
+         "frequencia": 0.0
+        },
+        {
+         "faixa": [
+          0.1,
+          0.2
+         ],
+         "n": 0,
+         "p_media": null,
+         "frequencia": null
+        },
+        {
+         "faixa": [
+          0.2,
+          0.3
+         ],
+         "n": 0,
+         "p_media": null,
+         "frequencia": null
+        },
+        {
+         "faixa": [
+          0.3,
+          0.4
+         ],
+         "n": 0,
+         "p_media": null,
+         "frequencia": null
+        },
+        {
+         "faixa": [
+          0.4,
+          0.5
+         ],
+         "n": 0,
+         "p_media": null,
+         "frequencia": null
+        },
+        {
+         "faixa": [
+          0.5,
+          0.6
+         ],
+         "n": 0,
+         "p_media": null,
+         "frequencia": null
+        },
+        {
+         "faixa": [
+          0.6,
+          0.7
+         ],
+         "n": 0,
+         "p_media": null,
+         "frequencia": null
+        },
+        {
+         "faixa": [
+          0.7,
+          0.8
+         ],
+         "n": 0,
+         "p_media": null,
+         "frequencia": null
+        },
+        {
+         "faixa": [
+          0.8,
+          0.9
+         ],
+         "n": 0,
+         "p_media": null,
+         "frequencia": null
+        },
+        {
+         "faixa": [
+          0.9,
+          1.0
+         ],
+         "n": 0,
+         "p_media": null,
+         "frequencia": null
+        }
+       ]
+      },
+      "intermediario_10mmh": {
+       "n": 9419,
+       "positivos": 0,
+       "prevalencia": 0.0,
+       "brier": 0.0,
+       "bss_contra_climatologia": [
+        NaN,
+        NaN,
+        NaN
+       ],
+       "limiar_de_aviso": 0.5,
+       "tabela": {
+        "acertos": 0,
+        "falsos": 0,
+        "perdidos": 0,
+        "negativos": 9419
+       },
+       "pod": NaN,
+       "far": NaN,
+       "csi": NaN,
+       "taxa_falso_alarme": 0.0,
+       "sedi": NaN,
+       "confiabilidade": [
+        {
+         "faixa": [
+          0.0,
+          0.1
+         ],
+         "n": 9419,
+         "p_media": 0.0,
+         "frequencia": 0.0
+        },
+        {
+         "faixa": [
+          0.1,
+          0.2
+         ],
+         "n": 0,
+         "p_media": null,
+         "frequencia": null
+        },
+        {
+         "faixa": [
+          0.2,
+          0.3
+         ],
+         "n": 0,
+         "p_media": null,
+         "frequencia": null
+        },
+        {
+         "faixa": [
+          0.3,
+          0.4
+         ],
+         "n": 0,
+         "p_media": null,
+         "frequencia": null
+        },
+        {
+         "faixa": [
+          0.4,
+          0.5
+         ],
+         "n": 0,
+         "p_media": null,
+         "frequencia": null
+        },
+        {
+         "faixa": [
+          0.5,
+          0.6
+         ],
+         "n": 0,
+         "p_media": null,
+         "frequencia": null
+        },
+        {
+         "faixa": [
+          0.6,
+          0.7
+         ],
+         "n": 0,
+         "p_media": null,
+         "frequencia": null
+        },
+        {
+         "faixa": [
+          0.7,
+          0.8
+         ],
+         "n": 0,
+         "p_media": null,
+         "frequencia": null
+        },
+        {
+         "faixa": [
+          0.8,
+          0.9
+         ],
+         "n": 0,
+         "p_media": null,
+         "frequencia": null
+        },
+        {
+         "faixa": [
+          0.9,
+          1.0
+         ],
+         "n": 0,
+         "p_media": null,
+         "frequencia": null
+        }
+       ]
+      }
+     }
+    },
+    "janela_2": {
+     "n_com_previsao": 9419,
+     "pinball": [
+      0.039489042892026746,
+      0.02328955064635658,
+      0.06024764577294564
+     ],
+     "crps": [
+      0.07897808578405349,
+      0.04657910129271316,
+      0.12049529154589128
+     ],
+     "ganho_pinball_sobre_persistencia": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "cobertura_p10_p90": 0.9138974413419684,
+     "cobertura_p10_p90_forte": null,
+     "n_forte": 0,
+     "pinball_p50": [
+      0.039489042892026746,
+      0.02328955064635658,
+      0.06024764577294564
+     ],
+     "limiares": {
+      "atencao_10min": {
+       "n": 9419,
+       "positivos": 3,
+       "prevalencia": 0.0003185051491665782,
+       "brier": 0.0003185051491665782,
+       "bss_contra_climatologia": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "limiar_de_aviso": 0.5,
+       "tabela": {
+        "acertos": 0,
+        "falsos": 0,
+        "perdidos": 3,
+        "negativos": 9416
+       },
+       "pod": 0.0,
+       "far": NaN,
+       "csi": 0.0,
+       "taxa_falso_alarme": 0.0,
+       "sedi": NaN,
+       "confiabilidade": [
+        {
+         "faixa": [
+          0.0,
+          0.1
+         ],
+         "n": 9419,
+         "p_media": 0.0,
+         "frequencia": 0.0003185051491665782
+        },
+        {
+         "faixa": [
+          0.1,
+          0.2
+         ],
+         "n": 0,
+         "p_media": null,
+         "frequencia": null
+        },
+        {
+         "faixa": [
+          0.2,
+          0.3
+         ],
+         "n": 0,
+         "p_media": null,
+         "frequencia": null
+        },
+        {
+         "faixa": [
+          0.3,
+          0.4
+         ],
+         "n": 0,
+         "p_media": null,
+         "frequencia": null
+        },
+        {
+         "faixa": [
+          0.4,
+          0.5
+         ],
+         "n": 0,
+         "p_media": null,
+         "frequencia": null
+        },
+        {
+         "faixa": [
+          0.5,
+          0.6
+         ],
+         "n": 0,
+         "p_media": null,
+         "frequencia": null
+        },
+        {
+         "faixa": [
+          0.6,
+          0.7
+         ],
+         "n": 0,
+         "p_media": null,
+         "frequencia": null
+        },
+        {
+         "faixa": [
+          0.7,
+          0.8
+         ],
+         "n": 0,
+         "p_media": null,
+         "frequencia": null
+        },
+        {
+         "faixa": [
+          0.8,
+          0.9
+         ],
+         "n": 0,
+         "p_media": null,
+         "frequencia": null
+        },
+        {
+         "faixa": [
+          0.9,
+          1.0
+         ],
+         "n": 0,
+         "p_media": null,
+         "frequencia": null
+        }
+       ]
+      },
+      "forte_60min": {
+       "n": 9419,
+       "positivos": 0,
+       "prevalencia": 0.0,
+       "brier": 0.0,
+       "bss_contra_climatologia": [
+        NaN,
+        NaN,
+        NaN
+       ],
+       "limiar_de_aviso": 0.5,
+       "tabela": {
+        "acertos": 0,
+        "falsos": 0,
+        "perdidos": 0,
+        "negativos": 9419
+       },
+       "pod": NaN,
+       "far": NaN,
+       "csi": NaN,
+       "taxa_falso_alarme": 0.0,
+       "sedi": NaN,
+       "confiabilidade": [
+        {
+         "faixa": [
+          0.0,
+          0.1
+         ],
+         "n": 9419,
+         "p_media": 0.0,
+         "frequencia": 0.0
+        },
+        {
+         "faixa": [
+          0.1,
+          0.2
+         ],
+         "n": 0,
+         "p_media": null,
+         "frequencia": null
+        },
+        {
+         "faixa": [
+          0.2,
+          0.3
+         ],
+         "n": 0,
+         "p_media": null,
+         "frequencia": null
+        },
+        {
+         "faixa": [
+          0.3,
+          0.4
+         ],
+         "n": 0,
+         "p_media": null,
+         "frequencia": null
+        },
+        {
+         "faixa": [
+          0.4,
+          0.5
+         ],
+         "n": 0,
+         "p_media": null,
+         "frequencia": null
+        },
+        {
+         "faixa": [
+          0.5,
+          0.6
+         ],
+         "n": 0,
+         "p_media": null,
+         "frequencia": null
+        },
+        {
+         "faixa": [
+          0.6,
+          0.7
+         ],
+         "n": 0,
+         "p_media": null,
+         "frequencia": null
+        },
+        {
+         "faixa": [
+          0.7,
+          0.8
+         ],
+         "n": 0,
+         "p_media": null,
+         "frequencia": null
+        },
+        {
+         "faixa": [
+          0.8,
+          0.9
+         ],
+         "n": 0,
+         "p_media": null,
+         "frequencia": null
+        },
+        {
+         "faixa": [
+          0.9,
+          1.0
+         ],
+         "n": 0,
+         "p_media": null,
+         "frequencia": null
+        }
+       ]
+      },
+      "intermediario_10mmh": {
+       "n": 9419,
+       "positivos": 0,
+       "prevalencia": 0.0,
+       "brier": 0.0,
+       "bss_contra_climatologia": [
+        NaN,
+        NaN,
+        NaN
+       ],
+       "limiar_de_aviso": 0.5,
+       "tabela": {
+        "acertos": 0,
+        "falsos": 0,
+        "perdidos": 0,
+        "negativos": 9419
+       },
+       "pod": NaN,
+       "far": NaN,
+       "csi": NaN,
+       "taxa_falso_alarme": 0.0,
+       "sedi": NaN,
+       "confiabilidade": [
+        {
+         "faixa": [
+          0.0,
+          0.1
+         ],
+         "n": 9419,
+         "p_media": 0.0,
+         "frequencia": 0.0
+        },
+        {
+         "faixa": [
+          0.1,
+          0.2
+         ],
+         "n": 0,
+         "p_media": null,
+         "frequencia": null
+        },
+        {
+         "faixa": [
+          0.2,
+          0.3
+         ],
+         "n": 0,
+         "p_media": null,
+         "frequencia": null
+        },
+        {
+         "faixa": [
+          0.3,
+          0.4
+         ],
+         "n": 0,
+         "p_media": null,
+         "frequencia": null
+        },
+        {
+         "faixa": [
+          0.4,
+          0.5
+         ],
+         "n": 0,
+         "p_media": null,
+         "frequencia": null
+        },
+        {
+         "faixa": [
+          0.5,
+          0.6
+         ],
+         "n": 0,
+         "p_media": null,
+         "frequencia": null
+        },
+        {
+         "faixa": [
+          0.6,
+          0.7
+         ],
+         "n": 0,
+         "p_media": null,
+         "frequencia": null
+        },
+        {
+         "faixa": [
+          0.7,
+          0.8
+         ],
+         "n": 0,
+         "p_media": null,
+         "frequencia": null
+        },
+        {
+         "faixa": [
+          0.8,
+          0.9
+         ],
+         "n": 0,
+         "p_media": null,
+         "frequencia": null
+        },
+        {
+         "faixa": [
+          0.9,
+          1.0
+         ],
+         "n": 0,
+         "p_media": null,
+         "frequencia": null
+        }
+       ]
+      }
+     }
+    },
+    "janela_3": {
+     "n_com_previsao": 9417,
+     "pinball": [
+      0.03957900658383774,
+      0.02363805354266724,
+      0.06057569794933557
+     ],
+     "crps": [
+      0.07915801316767548,
+      0.04727610708533448,
+      0.12115139589867115
+     ],
+     "ganho_pinball_sobre_persistencia": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "cobertura_p10_p90": 0.9147286821705426,
+     "cobertura_p10_p90_forte": null,
+     "n_forte": 0,
+     "pinball_p50": [
+      0.03957900658383774,
+      0.02363805354266724,
+      0.06057569794933557
+     ],
+     "limiares": {
+      "atencao_10min": {
+       "n": 9417,
+       "positivos": 3,
+       "prevalencia": 0.00031857279388340236,
+       "brier": 0.00031857279388340236,
+       "bss_contra_climatologia": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "limiar_de_aviso": 0.5,
+       "tabela": {
+        "acertos": 0,
+        "falsos": 0,
+        "perdidos": 3,
+        "negativos": 9414
+       },
+       "pod": 0.0,
+       "far": NaN,
+       "csi": 0.0,
+       "taxa_falso_alarme": 0.0,
+       "sedi": NaN,
+       "confiabilidade": [
+        {
+         "faixa": [
+          0.0,
+          0.1
+         ],
+         "n": 9417,
+         "p_media": 0.0,
+         "frequencia": 0.00031857279388340236
+        },
+        {
+         "faixa": [
+          0.1,
+          0.2
+         ],
+         "n": 0,
+         "p_media": null,
+         "frequencia": null
+        },
+        {
+         "faixa": [
+          0.2,
+          0.3
+         ],
+         "n": 0,
+         "p_media": null,
+         "frequencia": null
+        },
+        {
+         "faixa": [
+          0.3,
+          0.4
+         ],
+         "n": 0,
+         "p_media": null,
+         "frequencia": null
+        },
+        {
+         "faixa": [
+          0.4,
+          0.5
+         ],
+         "n": 0,
+         "p_media": null,
+         "frequencia": null
+        },
+        {
+         "faixa": [
+          0.5,
+          0.6
+         ],
+         "n": 0,
+         "p_media": null,
+         "frequencia": null
+        },
+        {
+         "faixa": [
+          0.6,
+          0.7
+         ],
+         "n": 0,
+         "p_media": null,
+         "frequencia": null
+        },
+        {
+         "faixa": [
+          0.7,
+          0.8
+         ],
+         "n": 0,
+         "p_media": null,
+         "frequencia": null
+        },
+        {
+         "faixa": [
+          0.8,
+          0.9
+         ],
+         "n": 0,
+         "p_media": null,
+         "frequencia": null
+        },
+        {
+         "faixa": [
+          0.9,
+          1.0
+         ],
+         "n": 0,
+         "p_media": null,
+         "frequencia": null
+        }
+       ]
+      },
+      "forte_60min": {
+       "n": 9417,
+       "positivos": 0,
+       "prevalencia": 0.0,
+       "brier": 0.0,
+       "bss_contra_climatologia": [
+        NaN,
+        NaN,
+        NaN
+       ],
+       "limiar_de_aviso": 0.5,
+       "tabela": {
+        "acertos": 0,
+        "falsos": 0,
+        "perdidos": 0,
+        "negativos": 9417
+       },
+       "pod": NaN,
+       "far": NaN,
+       "csi": NaN,
+       "taxa_falso_alarme": 0.0,
+       "sedi": NaN,
+       "confiabilidade": [
+        {
+         "faixa": [
+          0.0,
+          0.1
+         ],
+         "n": 9417,
+         "p_media": 0.0,
+         "frequencia": 0.0
+        },
+        {
+         "faixa": [
+          0.1,
+          0.2
+         ],
+         "n": 0,
+         "p_media": null,
+         "frequencia": null
+        },
+        {
+         "faixa": [
+          0.2,
+          0.3
+         ],
+         "n": 0,
+         "p_media": null,
+         "frequencia": null
+        },
+        {
+         "faixa": [
+          0.3,
+          0.4
+         ],
+         "n": 0,
+         "p_media": null,
+         "frequencia": null
+        },
+        {
+         "faixa": [
+          0.4,
+          0.5
+         ],
+         "n": 0,
+         "p_media": null,
+         "frequencia": null
+        },
+        {
+         "faixa": [
+          0.5,
+          0.6
+         ],
+         "n": 0,
+         "p_media": null,
+         "frequencia": null
+        },
+        {
+         "faixa": [
+          0.6,
+          0.7
+         ],
+         "n": 0,
+         "p_media": null,
+         "frequencia": null
+        },
+        {
+         "faixa": [
+          0.7,
+          0.8
+         ],
+         "n": 0,
+         "p_media": null,
+         "frequencia": null
+        },
+        {
+         "faixa": [
+          0.8,
+          0.9
+         ],
+         "n": 0,
+         "p_media": null,
+         "frequencia": null
+        },
+        {
+         "faixa": [
+          0.9,
+          1.0
+         ],
+         "n": 0,
+         "p_media": null,
+         "frequencia": null
+        }
+       ]
+      },
+      "intermediario_10mmh": {
+       "n": 9417,
+       "positivos": 0,
+       "prevalencia": 0.0,
+       "brier": 0.0,
+       "bss_contra_climatologia": [
+        NaN,
+        NaN,
+        NaN
+       ],
+       "limiar_de_aviso": 0.5,
+       "tabela": {
+        "acertos": 0,
+        "falsos": 0,
+        "perdidos": 0,
+        "negativos": 9417
+       },
+       "pod": NaN,
+       "far": NaN,
+       "csi": NaN,
+       "taxa_falso_alarme": 0.0,
+       "sedi": NaN,
+       "confiabilidade": [
+        {
+         "faixa": [
+          0.0,
+          0.1
+         ],
+         "n": 9417,
+         "p_media": 0.0,
+         "frequencia": 0.0
+        },
+        {
+         "faixa": [
+          0.1,
+          0.2
+         ],
+         "n": 0,
+         "p_media": null,
+         "frequencia": null
+        },
+        {
+         "faixa": [
+          0.2,
+          0.3
+         ],
+         "n": 0,
+         "p_media": null,
+         "frequencia": null
+        },
+        {
+         "faixa": [
+          0.3,
+          0.4
+         ],
+         "n": 0,
+         "p_media": null,
+         "frequencia": null
+        },
+        {
+         "faixa": [
+          0.4,
+          0.5
+         ],
+         "n": 0,
+         "p_media": null,
+         "frequencia": null
+        },
+        {
+         "faixa": [
+          0.5,
+          0.6
+         ],
+         "n": 0,
+         "p_media": null,
+         "frequencia": null
+        },
+        {
+         "faixa": [
+          0.6,
+          0.7
+         ],
+         "n": 0,
+         "p_media": null,
+         "frequencia": null
+        },
+        {
+         "faixa": [
+          0.7,
+          0.8
+         ],
+         "n": 0,
+         "p_media": null,
+         "frequencia": null
+        },
+        {
+         "faixa": [
+          0.8,
+          0.9
+         ],
+         "n": 0,
+         "p_media": null,
+         "frequencia": null
+        },
+        {
+         "faixa": [
+          0.9,
+          1.0
+         ],
+         "n": 0,
+         "p_media": null,
+         "frequencia": null
+        }
+       ]
+      }
+     }
+    },
+    "antecedencia_forte_0_1h": {
+     "eventos": 0
+    }
+   },
+   "climatologia": {
+    "janela_0": {
+     "n_com_previsao": 9400,
+     "pinball": [
+      0.028010366595744685,
+      0.013327881894553868,
+      0.04588422697135046
+     ],
+     "crps": [
+      0.05602073319148937,
+      0.026655763789107736,
+      0.09176845394270092
+     ],
+     "ganho_pinball_sobre_persistencia": [
+      0.2640265798274827,
+      0.15213699388569307,
+      0.36960877276437415
+     ],
+     "cobertura_p10_p90": 0.9435106382978723,
+     "cobertura_p10_p90_forte": null,
+     "n_forte": 0,
+     "pinball_p50": [
+      0.028010366595744685,
+      0.013327881894553868,
+      0.04588422697135046
+     ],
+     "limiares": {
+      "atencao_10min": {
+       "n": 9400,
+       "positivos": 3,
+       "prevalencia": 0.00031914893617021275,
+       "brier": 0.00031914893617021275,
+       "bss_contra_climatologia": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "limiar_de_aviso": 0.5,
+       "tabela": {
+        "acertos": 0,
+        "falsos": 0,
+        "perdidos": 3,
+        "negativos": 9397
+       },
+       "pod": 0.0,
+       "far": NaN,
+       "csi": 0.0,
+       "taxa_falso_alarme": 0.0,
+       "sedi": NaN,
+       "confiabilidade": [
+        {
+         "faixa": [
+          0.0,
+          0.1
+         ],
+         "n": 9400,
+         "p_media": 0.0,
+         "frequencia": 0.00031914893617021275
+        },
+        {
+         "faixa": [
+          0.1,
+          0.2
+         ],
+         "n": 0,
+         "p_media": null,
+         "frequencia": null
+        },
+        {
+         "faixa": [
+          0.2,
+          0.3
+         ],
+         "n": 0,
+         "p_media": null,
+         "frequencia": null
+        },
+        {
+         "faixa": [
+          0.3,
+          0.4
+         ],
+         "n": 0,
+         "p_media": null,
+         "frequencia": null
+        },
+        {
+         "faixa": [
+          0.4,
+          0.5
+         ],
+         "n": 0,
+         "p_media": null,
+         "frequencia": null
+        },
+        {
+         "faixa": [
+          0.5,
+          0.6
+         ],
+         "n": 0,
+         "p_media": null,
+         "frequencia": null
+        },
+        {
+         "faixa": [
+          0.6,
+          0.7
+         ],
+         "n": 0,
+         "p_media": null,
+         "frequencia": null
+        },
+        {
+         "faixa": [
+          0.7,
+          0.8
+         ],
+         "n": 0,
+         "p_media": null,
+         "frequencia": null
+        },
+        {
+         "faixa": [
+          0.8,
+          0.9
+         ],
+         "n": 0,
+         "p_media": null,
+         "frequencia": null
+        },
+        {
+         "faixa": [
+          0.9,
+          1.0
+         ],
+         "n": 0,
+         "p_media": null,
+         "frequencia": null
+        }
+       ]
+      },
+      "forte_60min": {
+       "n": 9400,
+       "positivos": 0,
+       "prevalencia": 0.0,
+       "brier": 0.0,
+       "bss_contra_climatologia": [
+        NaN,
+        NaN,
+        NaN
+       ],
+       "limiar_de_aviso": 0.5,
+       "tabela": {
+        "acertos": 0,
+        "falsos": 0,
+        "perdidos": 0,
+        "negativos": 9400
+       },
+       "pod": NaN,
+       "far": NaN,
+       "csi": NaN,
+       "taxa_falso_alarme": 0.0,
+       "sedi": NaN,
+       "confiabilidade": [
+        {
+         "faixa": [
+          0.0,
+          0.1
+         ],
+         "n": 9400,
+         "p_media": 0.0,
+         "frequencia": 0.0
+        },
+        {
+         "faixa": [
+          0.1,
+          0.2
+         ],
+         "n": 0,
+         "p_media": null,
+         "frequencia": null
+        },
+        {
+         "faixa": [
+          0.2,
+          0.3
+         ],
+         "n": 0,
+         "p_media": null,
+         "frequencia": null
+        },
+        {
+         "faixa": [
+          0.3,
+          0.4
+         ],
+         "n": 0,
+         "p_media": null,
+         "frequencia": null
+        },
+        {
+         "faixa": [
+          0.4,
+          0.5
+         ],
+         "n": 0,
+         "p_media": null,
+         "frequencia": null
+        },
+        {
+         "faixa": [
+          0.5,
+          0.6
+         ],
+         "n": 0,
+         "p_media": null,
+         "frequencia": null
+        },
+        {
+         "faixa": [
+          0.6,
+          0.7
+         ],
+         "n": 0,
+         "p_media": null,
+         "frequencia": null
+        },
+        {
+         "faixa": [
+          0.7,
+          0.8
+         ],
+         "n": 0,
+         "p_media": null,
+         "frequencia": null
+        },
+        {
+         "faixa": [
+          0.8,
+          0.9
+         ],
+         "n": 0,
+         "p_media": null,
+         "frequencia": null
+        },
+        {
+         "faixa": [
+          0.9,
+          1.0
+         ],
+         "n": 0,
+         "p_media": null,
+         "frequencia": null
+        }
+       ]
+      },
+      "intermediario_10mmh": {
+       "n": 9400,
+       "positivos": 0,
+       "prevalencia": 0.0,
+       "brier": 0.0,
+       "bss_contra_climatologia": [
+        NaN,
+        NaN,
+        NaN
+       ],
+       "limiar_de_aviso": 0.5,
+       "tabela": {
+        "acertos": 0,
+        "falsos": 0,
+        "perdidos": 0,
+        "negativos": 9400
+       },
+       "pod": NaN,
+       "far": NaN,
+       "csi": NaN,
+       "taxa_falso_alarme": 0.0,
+       "sedi": NaN,
+       "confiabilidade": [
+        {
+         "faixa": [
+          0.0,
+          0.1
+         ],
+         "n": 9400,
+         "p_media": 0.0,
+         "frequencia": 0.0
+        },
+        {
+         "faixa": [
+          0.1,
+          0.2
+         ],
+         "n": 0,
+         "p_media": null,
+         "frequencia": null
+        },
+        {
+         "faixa": [
+          0.2,
+          0.3
+         ],
+         "n": 0,
+         "p_media": null,
+         "frequencia": null
+        },
+        {
+         "faixa": [
+          0.3,
+          0.4
+         ],
+         "n": 0,
+         "p_media": null,
+         "frequencia": null
+        },
+        {
+         "faixa": [
+          0.4,
+          0.5
+         ],
+         "n": 0,
+         "p_media": null,
+         "frequencia": null
+        },
+        {
+         "faixa": [
+          0.5,
+          0.6
+         ],
+         "n": 0,
+         "p_media": null,
+         "frequencia": null
+        },
+        {
+         "faixa": [
+          0.6,
+          0.7
+         ],
+         "n": 0,
+         "p_media": null,
+         "frequencia": null
+        },
+        {
+         "faixa": [
+          0.7,
+          0.8
+         ],
+         "n": 0,
+         "p_media": null,
+         "frequencia": null
+        },
+        {
+         "faixa": [
+          0.8,
+          0.9
+         ],
+         "n": 0,
+         "p_media": null,
+         "frequencia": null
+        },
+        {
+         "faixa": [
+          0.9,
+          1.0
+         ],
+         "n": 0,
+         "p_media": null,
+         "frequencia": null
+        }
+       ]
+      }
+     }
+    },
+    "janela_1": {
+     "n_com_previsao": 9399,
+     "pinball": [
+      0.030012223587615707,
+      0.015735185382704,
+      0.047956928300255046
+     ],
+     "crps": [
+      0.060024447175231414,
+      0.031470370765408,
+      0.09591385660051009
+     ],
+     "ganho_pinball_sobre_persistencia": [
+      0.24468210885025243,
+      0.1494429243087779,
+      0.3521245674571154
+     ],
+     "cobertura_p10_p90": 0.9436110224491967,
+     "cobertura_p10_p90_forte": null,
+     "n_forte": 0,
+     "pinball_p50": [
+      0.030012223587615707,
+      0.015735185382704,
+      0.047956928300255046
+     ],
+     "limiares": {
+      "atencao_10min": {
+       "n": 9399,
+       "positivos": 3,
+       "prevalencia": 0.0003191828917969997,
+       "brier": 0.0003191828917969997,
+       "bss_contra_climatologia": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "limiar_de_aviso": 0.5,
+       "tabela": {
+        "acertos": 0,
+        "falsos": 0,
+        "perdidos": 3,
+        "negativos": 9396
+       },
+       "pod": 0.0,
+       "far": NaN,
+       "csi": 0.0,
+       "taxa_falso_alarme": 0.0,
+       "sedi": NaN,
+       "confiabilidade": [
+        {
+         "faixa": [
+          0.0,
+          0.1
+         ],
+         "n": 9399,
+         "p_media": 0.0,
+         "frequencia": 0.0003191828917969997
+        },
+        {
+         "faixa": [
+          0.1,
+          0.2
+         ],
+         "n": 0,
+         "p_media": null,
+         "frequencia": null
+        },
+        {
+         "faixa": [
+          0.2,
+          0.3
+         ],
+         "n": 0,
+         "p_media": null,
+         "frequencia": null
+        },
+        {
+         "faixa": [
+          0.3,
+          0.4
+         ],
+         "n": 0,
+         "p_media": null,
+         "frequencia": null
+        },
+        {
+         "faixa": [
+          0.4,
+          0.5
+         ],
+         "n": 0,
+         "p_media": null,
+         "frequencia": null
+        },
+        {
+         "faixa": [
+          0.5,
+          0.6
+         ],
+         "n": 0,
+         "p_media": null,
+         "frequencia": null
+        },
+        {
+         "faixa": [
+          0.6,
+          0.7
+         ],
+         "n": 0,
+         "p_media": null,
+         "frequencia": null
+        },
+        {
+         "faixa": [
+          0.7,
+          0.8
+         ],
+         "n": 0,
+         "p_media": null,
+         "frequencia": null
+        },
+        {
+         "faixa": [
+          0.8,
+          0.9
+         ],
+         "n": 0,
+         "p_media": null,
+         "frequencia": null
+        },
+        {
+         "faixa": [
+          0.9,
+          1.0
+         ],
+         "n": 0,
+         "p_media": null,
+         "frequencia": null
+        }
+       ]
+      },
+      "forte_60min": {
+       "n": 9399,
+       "positivos": 0,
+       "prevalencia": 0.0,
+       "brier": 0.0,
+       "bss_contra_climatologia": [
+        NaN,
+        NaN,
+        NaN
+       ],
+       "limiar_de_aviso": 0.5,
+       "tabela": {
+        "acertos": 0,
+        "falsos": 0,
+        "perdidos": 0,
+        "negativos": 9399
+       },
+       "pod": NaN,
+       "far": NaN,
+       "csi": NaN,
+       "taxa_falso_alarme": 0.0,
+       "sedi": NaN,
+       "confiabilidade": [
+        {
+         "faixa": [
+          0.0,
+          0.1
+         ],
+         "n": 9399,
+         "p_media": 0.0,
+         "frequencia": 0.0
+        },
+        {
+         "faixa": [
+          0.1,
+          0.2
+         ],
+         "n": 0,
+         "p_media": null,
+         "frequencia": null
+        },
+        {
+         "faixa": [
+          0.2,
+          0.3
+         ],
+         "n": 0,
+         "p_media": null,
+         "frequencia": null
+        },
+        {
+         "faixa": [
+          0.3,
+          0.4
+         ],
+         "n": 0,
+         "p_media": null,
+         "frequencia": null
+        },
+        {
+         "faixa": [
+          0.4,
+          0.5
+         ],
+         "n": 0,
+         "p_media": null,
+         "frequencia": null
+        },
+        {
+         "faixa": [
+          0.5,
+          0.6
+         ],
+         "n": 0,
+         "p_media": null,
+         "frequencia": null
+        },
+        {
+         "faixa": [
+          0.6,
+          0.7
+         ],
+         "n": 0,
+         "p_media": null,
+         "frequencia": null
+        },
+        {
+         "faixa": [
+          0.7,
+          0.8
+         ],
+         "n": 0,
+         "p_media": null,
+         "frequencia": null
+        },
+        {
+         "faixa": [
+          0.8,
+          0.9
+         ],
+         "n": 0,
+         "p_media": null,
+         "frequencia": null
+        },
+        {
+         "faixa": [
+          0.9,
+          1.0
+         ],
+         "n": 0,
+         "p_media": null,
+         "frequencia": null
+        }
+       ]
+      },
+      "intermediario_10mmh": {
+       "n": 9399,
+       "positivos": 0,
+       "prevalencia": 0.0,
+       "brier": 0.0,
+       "bss_contra_climatologia": [
+        NaN,
+        NaN,
+        NaN
+       ],
+       "limiar_de_aviso": 0.5,
+       "tabela": {
+        "acertos": 0,
+        "falsos": 0,
+        "perdidos": 0,
+        "negativos": 9399
+       },
+       "pod": NaN,
+       "far": NaN,
+       "csi": NaN,
+       "taxa_falso_alarme": 0.0,
+       "sedi": NaN,
+       "confiabilidade": [
+        {
+         "faixa": [
+          0.0,
+          0.1
+         ],
+         "n": 9399,
+         "p_media": 0.0,
+         "frequencia": 0.0
+        },
+        {
+         "faixa": [
+          0.1,
+          0.2
+         ],
+         "n": 0,
+         "p_media": null,
+         "frequencia": null
+        },
+        {
+         "faixa": [
+          0.2,
+          0.3
+         ],
+         "n": 0,
+         "p_media": null,
+         "frequencia": null
+        },
+        {
+         "faixa": [
+          0.3,
+          0.4
+         ],
+         "n": 0,
+         "p_media": null,
+         "frequencia": null
+        },
+        {
+         "faixa": [
+          0.4,
+          0.5
+         ],
+         "n": 0,
+         "p_media": null,
+         "frequencia": null
+        },
+        {
+         "faixa": [
+          0.5,
+          0.6
+         ],
+         "n": 0,
+         "p_media": null,
+         "frequencia": null
+        },
+        {
+         "faixa": [
+          0.6,
+          0.7
+         ],
+         "n": 0,
+         "p_media": null,
+         "frequencia": null
+        },
+        {
+         "faixa": [
+          0.7,
+          0.8
+         ],
+         "n": 0,
+         "p_media": null,
+         "frequencia": null
+        },
+        {
+         "faixa": [
+          0.8,
+          0.9
+         ],
+         "n": 0,
+         "p_media": null,
+         "frequencia": null
+        },
+        {
+         "faixa": [
+          0.9,
+          1.0
+         ],
+         "n": 0,
+         "p_media": null,
+         "frequencia": null
+        }
+       ]
+      }
+     }
+    },
+    "janela_2": {
+     "n_com_previsao": 9394,
+     "pinball": [
+      0.029943036991696825,
+      0.01600522389928642,
+      0.047116344118760756
+     ],
+     "crps": [
+      0.05988607398339365,
+      0.03201044779857284,
+      0.09423268823752151
+     ],
+     "ganho_pinball_sobre_persistencia": [
+      0.22904238004502453,
+      0.1422280074396939,
+      0.3349677634863685
+     ],
+     "cobertura_p10_p90": 0.944113263785395,
+     "cobertura_p10_p90_forte": null,
+     "n_forte": 0,
+     "pinball_p50": [
+      0.029943036991696825,
+      0.01600522389928642,
+      0.04711634411876075
+     ],
+     "limiares": {
+      "atencao_10min": {
+       "n": 9394,
+       "positivos": 3,
+       "prevalencia": 0.0003193527783691718,
+       "brier": 0.0003193527783691718,
+       "bss_contra_climatologia": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "limiar_de_aviso": 0.5,
+       "tabela": {
+        "acertos": 0,
+        "falsos": 0,
+        "perdidos": 3,
+        "negativos": 9391
+       },
+       "pod": 0.0,
+       "far": NaN,
+       "csi": 0.0,
+       "taxa_falso_alarme": 0.0,
+       "sedi": NaN,
+       "confiabilidade": [
+        {
+         "faixa": [
+          0.0,
+          0.1
+         ],
+         "n": 9394,
+         "p_media": 0.0,
+         "frequencia": 0.0003193527783691718
+        },
+        {
+         "faixa": [
+          0.1,
+          0.2
+         ],
+         "n": 0,
+         "p_media": null,
+         "frequencia": null
+        },
+        {
+         "faixa": [
+          0.2,
+          0.3
+         ],
+         "n": 0,
+         "p_media": null,
+         "frequencia": null
+        },
+        {
+         "faixa": [
+          0.3,
+          0.4
+         ],
+         "n": 0,
+         "p_media": null,
+         "frequencia": null
+        },
+        {
+         "faixa": [
+          0.4,
+          0.5
+         ],
+         "n": 0,
+         "p_media": null,
+         "frequencia": null
+        },
+        {
+         "faixa": [
+          0.5,
+          0.6
+         ],
+         "n": 0,
+         "p_media": null,
+         "frequencia": null
+        },
+        {
+         "faixa": [
+          0.6,
+          0.7
+         ],
+         "n": 0,
+         "p_media": null,
+         "frequencia": null
+        },
+        {
+         "faixa": [
+          0.7,
+          0.8
+         ],
+         "n": 0,
+         "p_media": null,
+         "frequencia": null
+        },
+        {
+         "faixa": [
+          0.8,
+          0.9
+         ],
+         "n": 0,
+         "p_media": null,
+         "frequencia": null
+        },
+        {
+         "faixa": [
+          0.9,
+          1.0
+         ],
+         "n": 0,
+         "p_media": null,
+         "frequencia": null
+        }
+       ]
+      },
+      "forte_60min": {
+       "n": 9394,
+       "positivos": 0,
+       "prevalencia": 0.0,
+       "brier": 0.0,
+       "bss_contra_climatologia": [
+        NaN,
+        NaN,
+        NaN
+       ],
+       "limiar_de_aviso": 0.5,
+       "tabela": {
+        "acertos": 0,
+        "falsos": 0,
+        "perdidos": 0,
+        "negativos": 9394
+       },
+       "pod": NaN,
+       "far": NaN,
+       "csi": NaN,
+       "taxa_falso_alarme": 0.0,
+       "sedi": NaN,
+       "confiabilidade": [
+        {
+         "faixa": [
+          0.0,
+          0.1
+         ],
+         "n": 9394,
+         "p_media": 0.0,
+         "frequencia": 0.0
+        },
+        {
+         "faixa": [
+          0.1,
+          0.2
+         ],
+         "n": 0,
+         "p_media": null,
+         "frequencia": null
+        },
+        {
+         "faixa": [
+          0.2,
+          0.3
+         ],
+         "n": 0,
+         "p_media": null,
+         "frequencia": null
+        },
+        {
+         "faixa": [
+          0.3,
+          0.4
+         ],
+         "n": 0,
+         "p_media": null,
+         "frequencia": null
+        },
+        {
+         "faixa": [
+          0.4,
+          0.5
+         ],
+         "n": 0,
+         "p_media": null,
+         "frequencia": null
+        },
+        {
+         "faixa": [
+          0.5,
+          0.6
+         ],
+         "n": 0,
+         "p_media": null,
+         "frequencia": null
+        },
+        {
+         "faixa": [
+          0.6,
+          0.7
+         ],
+         "n": 0,
+         "p_media": null,
+         "frequencia": null
+        },
+        {
+         "faixa": [
+          0.7,
+          0.8
+         ],
+         "n": 0,
+         "p_media": null,
+         "frequencia": null
+        },
+        {
+         "faixa": [
+          0.8,
+          0.9
+         ],
+         "n": 0,
+         "p_media": null,
+         "frequencia": null
+        },
+        {
+         "faixa": [
+          0.9,
+          1.0
+         ],
+         "n": 0,
+         "p_media": null,
+         "frequencia": null
+        }
+       ]
+      },
+      "intermediario_10mmh": {
+       "n": 9394,
+       "positivos": 0,
+       "prevalencia": 0.0,
+       "brier": 0.0,
+       "bss_contra_climatologia": [
+        NaN,
+        NaN,
+        NaN
+       ],
+       "limiar_de_aviso": 0.5,
+       "tabela": {
+        "acertos": 0,
+        "falsos": 0,
+        "perdidos": 0,
+        "negativos": 9394
+       },
+       "pod": NaN,
+       "far": NaN,
+       "csi": NaN,
+       "taxa_falso_alarme": 0.0,
+       "sedi": NaN,
+       "confiabilidade": [
+        {
+         "faixa": [
+          0.0,
+          0.1
+         ],
+         "n": 9394,
+         "p_media": 0.0,
+         "frequencia": 0.0
+        },
+        {
+         "faixa": [
+          0.1,
+          0.2
+         ],
+         "n": 0,
+         "p_media": null,
+         "frequencia": null
+        },
+        {
+         "faixa": [
+          0.2,
+          0.3
+         ],
+         "n": 0,
+         "p_media": null,
+         "frequencia": null
+        },
+        {
+         "faixa": [
+          0.3,
+          0.4
+         ],
+         "n": 0,
+         "p_media": null,
+         "frequencia": null
+        },
+        {
+         "faixa": [
+          0.4,
+          0.5
+         ],
+         "n": 0,
+         "p_media": null,
+         "frequencia": null
+        },
+        {
+         "faixa": [
+          0.5,
+          0.6
+         ],
+         "n": 0,
+         "p_media": null,
+         "frequencia": null
+        },
+        {
+         "faixa": [
+          0.6,
+          0.7
+         ],
+         "n": 0,
+         "p_media": null,
+         "frequencia": null
+        },
+        {
+         "faixa": [
+          0.7,
+          0.8
+         ],
+         "n": 0,
+         "p_media": null,
+         "frequencia": null
+        },
+        {
+         "faixa": [
+          0.8,
+          0.9
+         ],
+         "n": 0,
+         "p_media": null,
+         "frequencia": null
+        },
+        {
+         "faixa": [
+          0.9,
+          1.0
+         ],
+         "n": 0,
+         "p_media": null,
+         "frequencia": null
+        }
+       ]
+      }
+     }
+    },
+    "janela_3": {
+     "n_com_previsao": 9392,
+     "pinball": [
+      0.0298546444846678,
+      0.01652961317433777,
+      0.047389810129020916
+     ],
+     "crps": [
+      0.0597092889693356,
+      0.03305922634867554,
+      0.09477962025804183
+     ],
+     "ganho_pinball_sobre_persistencia": [
+      0.23309666548305463,
+      0.1436524364775474,
+      0.3290081301828838
+     ],
+     "cobertura_p10_p90": 0.9444207836456558,
+     "cobertura_p10_p90_forte": null,
+     "n_forte": 0,
+     "pinball_p50": [
+      0.0298546444846678,
+      0.016529613174337765,
+      0.047389810129020916
+     ],
+     "limiares": {
+      "atencao_10min": {
+       "n": 9392,
+       "positivos": 3,
+       "prevalencia": 0.00031942078364565585,
+       "brier": 0.00031942078364565585,
+       "bss_contra_climatologia": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "limiar_de_aviso": 0.5,
+       "tabela": {
+        "acertos": 0,
+        "falsos": 0,
+        "perdidos": 3,
+        "negativos": 9389
+       },
+       "pod": 0.0,
+       "far": NaN,
+       "csi": 0.0,
+       "taxa_falso_alarme": 0.0,
+       "sedi": NaN,
+       "confiabilidade": [
+        {
+         "faixa": [
+          0.0,
+          0.1
+         ],
+         "n": 9392,
+         "p_media": 0.0,
+         "frequencia": 0.00031942078364565585
+        },
+        {
+         "faixa": [
+          0.1,
+          0.2
+         ],
+         "n": 0,
+         "p_media": null,
+         "frequencia": null
+        },
+        {
+         "faixa": [
+          0.2,
+          0.3
+         ],
+         "n": 0,
+         "p_media": null,
+         "frequencia": null
+        },
+        {
+         "faixa": [
+          0.3,
+          0.4
+         ],
+         "n": 0,
+         "p_media": null,
+         "frequencia": null
+        },
+        {
+         "faixa": [
+          0.4,
+          0.5
+         ],
+         "n": 0,
+         "p_media": null,
+         "frequencia": null
+        },
+        {
+         "faixa": [
+          0.5,
+          0.6
+         ],
+         "n": 0,
+         "p_media": null,
+         "frequencia": null
+        },
+        {
+         "faixa": [
+          0.6,
+          0.7
+         ],
+         "n": 0,
+         "p_media": null,
+         "frequencia": null
+        },
+        {
+         "faixa": [
+          0.7,
+          0.8
+         ],
+         "n": 0,
+         "p_media": null,
+         "frequencia": null
+        },
+        {
+         "faixa": [
+          0.8,
+          0.9
+         ],
+         "n": 0,
+         "p_media": null,
+         "frequencia": null
+        },
+        {
+         "faixa": [
+          0.9,
+          1.0
+         ],
+         "n": 0,
+         "p_media": null,
+         "frequencia": null
+        }
+       ]
+      },
+      "forte_60min": {
+       "n": 9392,
+       "positivos": 0,
+       "prevalencia": 0.0,
+       "brier": 0.0,
+       "bss_contra_climatologia": [
+        NaN,
+        NaN,
+        NaN
+       ],
+       "limiar_de_aviso": 0.5,
+       "tabela": {
+        "acertos": 0,
+        "falsos": 0,
+        "perdidos": 0,
+        "negativos": 9392
+       },
+       "pod": NaN,
+       "far": NaN,
+       "csi": NaN,
+       "taxa_falso_alarme": 0.0,
+       "sedi": NaN,
+       "confiabilidade": [
+        {
+         "faixa": [
+          0.0,
+          0.1
+         ],
+         "n": 9392,
+         "p_media": 0.0,
+         "frequencia": 0.0
+        },
+        {
+         "faixa": [
+          0.1,
+          0.2
+         ],
+         "n": 0,
+         "p_media": null,
+         "frequencia": null
+        },
+        {
+         "faixa": [
+          0.2,
+          0.3
+         ],
+         "n": 0,
+         "p_media": null,
+         "frequencia": null
+        },
+        {
+         "faixa": [
+          0.3,
+          0.4
+         ],
+         "n": 0,
+         "p_media": null,
+         "frequencia": null
+        },
+        {
+         "faixa": [
+          0.4,
+          0.5
+         ],
+         "n": 0,
+         "p_media": null,
+         "frequencia": null
+        },
+        {
+         "faixa": [
+          0.5,
+          0.6
+         ],
+         "n": 0,
+         "p_media": null,
+         "frequencia": null
+        },
+        {
+         "faixa": [
+          0.6,
+          0.7
+         ],
+         "n": 0,
+         "p_media": null,
+         "frequencia": null
+        },
+        {
+         "faixa": [
+          0.7,
+          0.8
+         ],
+         "n": 0,
+         "p_media": null,
+         "frequencia": null
+        },
+        {
+         "faixa": [
+          0.8,
+          0.9
+         ],
+         "n": 0,
+         "p_media": null,
+         "frequencia": null
+        },
+        {
+         "faixa": [
+          0.9,
+          1.0
+         ],
+         "n": 0,
+         "p_media": null,
+         "frequencia": null
+        }
+       ]
+      },
+      "intermediario_10mmh": {
+       "n": 9392,
+       "positivos": 0,
+       "prevalencia": 0.0,
+       "brier": 0.0,
+       "bss_contra_climatologia": [
+        NaN,
+        NaN,
+        NaN
+       ],
+       "limiar_de_aviso": 0.5,
+       "tabela": {
+        "acertos": 0,
+        "falsos": 0,
+        "perdidos": 0,
+        "negativos": 9392
+       },
+       "pod": NaN,
+       "far": NaN,
+       "csi": NaN,
+       "taxa_falso_alarme": 0.0,
+       "sedi": NaN,
+       "confiabilidade": [
+        {
+         "faixa": [
+          0.0,
+          0.1
+         ],
+         "n": 9392,
+         "p_media": 0.0,
+         "frequencia": 0.0
+        },
+        {
+         "faixa": [
+          0.1,
+          0.2
+         ],
+         "n": 0,
+         "p_media": null,
+         "frequencia": null
+        },
+        {
+         "faixa": [
+          0.2,
+          0.3
+         ],
+         "n": 0,
+         "p_media": null,
+         "frequencia": null
+        },
+        {
+         "faixa": [
+          0.3,
+          0.4
+         ],
+         "n": 0,
+         "p_media": null,
+         "frequencia": null
+        },
+        {
+         "faixa": [
+          0.4,
+          0.5
+         ],
+         "n": 0,
+         "p_media": null,
+         "frequencia": null
+        },
+        {
+         "faixa": [
+          0.5,
+          0.6
+         ],
+         "n": 0,
+         "p_media": null,
+         "frequencia": null
+        },
+        {
+         "faixa": [
+          0.6,
+          0.7
+         ],
+         "n": 0,
+         "p_media": null,
+         "frequencia": null
+        },
+        {
+         "faixa": [
+          0.7,
+          0.8
+         ],
+         "n": 0,
+         "p_media": null,
+         "frequencia": null
+        },
+        {
+         "faixa": [
+          0.8,
+          0.9
+         ],
+         "n": 0,
+         "p_media": null,
+         "frequencia": null
+        },
+        {
+         "faixa": [
+          0.9,
+          1.0
+         ],
+         "n": 0,
+         "p_media": null,
+         "frequencia": null
+        }
+       ]
+      }
+     }
+    },
+    "antecedencia_forte_0_1h": {
+     "eventos": 0
+    }
+   },
+   "rain_v3": {
+    "janela_0": {
+     "n_com_previsao": 1567,
+     "pinball_p50": [
+      0.03267253126994256,
+      0.014767355808601041,
+      0.055793282034607324
+     ],
+     "limiares": {
+      "forte_60min": {
+       "n": 1567,
+       "positivos": 0,
+       "prevalencia": 0.0,
+       "brier": 2.2100829610721127e-07,
+       "bss_contra_climatologia": [
+        NaN,
+        NaN,
+        NaN
+       ],
+       "limiar_de_aviso": 0.1634041874274308,
+       "tabela": {
+        "acertos": 0,
+        "falsos": 0,
+        "perdidos": 0,
+        "negativos": 1567
+       },
+       "pod": NaN,
+       "far": NaN,
+       "csi": NaN,
+       "taxa_falso_alarme": 0.0,
+       "sedi": NaN,
+       "confiabilidade": [
+        {
+         "faixa": [
+          0.0,
+          0.1
+         ],
+         "n": 1567,
+         "p_media": 4.4671346522016586e-05,
+         "frequencia": 0.0
+        },
+        {
+         "faixa": [
+          0.1,
+          0.2
+         ],
+         "n": 0,
+         "p_media": null,
+         "frequencia": null
+        },
+        {
+         "faixa": [
+          0.2,
+          0.3
+         ],
+         "n": 0,
+         "p_media": null,
+         "frequencia": null
+        },
+        {
+         "faixa": [
+          0.3,
+          0.4
+         ],
+         "n": 0,
+         "p_media": null,
+         "frequencia": null
+        },
+        {
+         "faixa": [
+          0.4,
+          0.5
+         ],
+         "n": 0,
+         "p_media": null,
+         "frequencia": null
+        },
+        {
+         "faixa": [
+          0.5,
+          0.6
+         ],
+         "n": 0,
+         "p_media": null,
+         "frequencia": null
+        },
+        {
+         "faixa": [
+          0.6,
+          0.7
+         ],
+         "n": 0,
+         "p_media": null,
+         "frequencia": null
+        },
+        {
+         "faixa": [
+          0.7,
+          0.8
+         ],
+         "n": 0,
+         "p_media": null,
+         "frequencia": null
+        },
+        {
+         "faixa": [
+          0.8,
+          0.9
+         ],
+         "n": 0,
+         "p_media": null,
+         "frequencia": null
+        },
+        {
+         "faixa": [
+          0.9,
+          1.0
+         ],
+         "n": 0,
+         "p_media": null,
+         "frequencia": null
+        }
+       ]
+      }
+     }
+    },
+    "janela_1": {
+     "n_com_previsao": 0,
+     "limiares": {}
+    },
+    "janela_2": {
+     "n_com_previsao": 0,
+     "limiares": {}
+    },
+    "janela_3": {
+     "n_com_previsao": 0,
+     "limiares": {}
+    },
+    "antecedencia_forte_0_1h": {
+     "eventos": 0
+    }
+   }
+  }
+ }
+}

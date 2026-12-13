@@ -1,0 +1,47 @@
+{
+  "versao": "qc-pluv-1",
+  "ate": "2026-12-12T00:00:00Z",
+  "leituras": 4695813,
+  "por_nivel": {
+    "OK": 4197173,
+    "FORA_DO_ALVO": 447363,
+    "INFO": 42250,
+    "SUSPEITA": 9021,
+    "ERRO": 6
+  },
+  "por_regra": {
+    "INTERVALO_LONGO": 39434,
+    "DUPLICADA": 9822,
+    "PICO_ISOLADO": 898,
+    "ACUMULADO_TRAVADO": 31284,
+    "VIZINHO_INCOERENTE": 216,
+    "ENTUPIMENTO": 342821,
+    "MES_PARTIAL_COVERAGE": 9769,
+    "MES_STUCK_ZERO": 138069,
+    "MES_UNDERCATCH": 241651,
+    "MES_OVERCATCH": 11113,
+    "LIMITE_10MIN": 3,
+    "LIMITE_60MIN": 4,
+    "TETO_V55": 5
+  },
+  "detalhe": {
+    "ACUMULADO_TRAVADO_valor_repetido": 4394,
+    "ACUMULADO_TRAVADO_dia_em_zero": 26890,
+    "dias_em_zero": 834,
+    "meses_entupimento": 384,
+    "ENTUPIMENTO_sem_MES": 49062
+  },
+  "meses_por_status": {
+    "PASS": 4152,
+    "FAIL": 558,
+    "UNCHECKED": 494
+  },
+  "nota": "leitura ausente de flags.csv.gz tem nível OK e nenhuma flag",
+  "arquivos": {
+    "entrada_leituras.csv.gz": "5bc9770c22675f35ad7a19e4ce113690ac7f19ffb974a9aee515c3ac83e1a9d9",
+    "flags.csv.gz": "52097b5321daeb08e66c0652feb6ee41c30525202beba72334c809bc7f0e57b4",
+    "checagem_mensal.csv": "e271eb8943ee73ba7e0e3664e787565f198d39a8bb624ded18680f3df9497031",
+    "estacoes.csv": "f76cce8dff7da4236763d6ef95609d0dbe91abd5c3c2bb674767155e3796a922",
+    "quarentena.csv": "f60a055902c771865a98c722b8a7dc7de4cc4f446e41bce90671f94e40c1b618"
+  }
+}
