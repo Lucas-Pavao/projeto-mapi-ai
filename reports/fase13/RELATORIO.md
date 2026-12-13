@@ -1,7 +1,7 @@
 # Fase 13 — reconstrução de 5 anos e critério de adoção
 
 - Rodado em 29/11/2026 (21h36 UTC) com `python -m mapi_ai.flood.criterio_fase13`, pelas regras e pelo critério fixados antes
-  em `projeto-mapi-api/docs/PRE-REGISTRO-FISICA-CANAIS.md` (emendas 1 a 3 feitas antes de rodar). Números:
+  em `projeto-mapi-api/docs/estudos/fisica-canais/PRE-REGISTRO-FISICA-CANAIS.md` (emendas 1 a 3 feitas antes de rodar). Números:
   `reports/fase13/resultado.json`.
 - Máquina: a de `reconstrucao.py` (estado = 24 h medidas antes de t; ALERTA com Q_max no q50; ATENÇÃO com Q_min no q95; pico
   do rain_v1p), vetorizada, com canal, captação, carga e mistura da 156. Conferência: com as regras de hoje, Mascarenhas dá

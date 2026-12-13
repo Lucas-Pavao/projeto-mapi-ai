@@ -1,6 +1,6 @@
 # Perfil da chuva prevista: prever o pico de 10 min (onda 16, Fase 4.2)
 
-Pré-registro: `projeto-mapi-api/docs/PRE-REGISTRO-PERFIL-CHUVA.md` (escrito antes). Rodado por `python -m mapi_ai.rain.perfil`
+Pré-registro: `projeto-mapi-api/docs/estudos/perfil-chuva/PRE-REGISTRO-PERFIL-CHUVA.md` (escrito antes). Rodado por `python -m mapi_ai.rain.perfil`
 em 2026-11-23 (`reports/perfil_chuva/perfil_chuva.json`). Só chuva: nenhum rótulo de alagamento.
 
 ## Resultado no teste do rain_v1 (depois de 31/07/2025), só linhas com chuva medida no horizonte (≥ 1 mm)

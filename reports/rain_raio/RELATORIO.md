@@ -1,6 +1,6 @@
 # Raio da chuva do ponto no treino do rain: 5, 3 e 2 km e a mais próxima (onda 19)
 
-- Pré-registro: `projeto-mapi-api/docs/PRE-REGISTRO-RAIO-RAIN.md`, commit `0f1ba75`, gravado antes de montar os datasets.
+- Pré-registro: `projeto-mapi-api/docs/estudos/raio-rain/PRE-REGISTRO-RAIO-RAIN.md`, commit `0f1ba75`, gravado antes de montar os datasets.
 - Rodado em 2026-12-05:
   - `MAPI_RAIN_VERSION=rain_r3|rain_r2 python -m mapi_ai.rain.dataset` e `... .train` (cerca de 1,5 min cada);
   - `python -m mapi_ai.rain.raio` (`raio.json`).

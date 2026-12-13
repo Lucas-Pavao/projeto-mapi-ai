@@ -1,6 +1,6 @@
 # Suscetibilidade do lugar com muitos lugares (onda 19, etapa 3)
 
-- Pré-registro: `projeto-mapi-api/docs/PRE-REGISTRO-SUSCETIBILIDADE.md`, commit `b4455f3`, gravado antes de geocodificar.
+- Pré-registro: `projeto-mapi-api/docs/estudos/suscetibilidade/PRE-REGISTRO-SUSCETIBILIDADE.md`, commit `b4455f3`, gravado antes de geocodificar.
 - Rodado em 2026-12-05: `python -m mapi_ai.replicavel.suscetibilidade` (`suscetibilidade.json`, `descritores.png`).
 
 ## Lugares

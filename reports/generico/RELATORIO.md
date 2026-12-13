@@ -1,7 +1,7 @@
 # Balde genérico — relatório (onda 16, Fase 14)
 
-- Pré-registro: `projeto-mapi-api/docs/PRE-REGISTRO-BALDE-GENERICO.md` (commit `2753630`, antes de qualquer conta).
-- Desenho: `projeto-mapi-api/docs/superpowers/specs/2026-11-30-balde-generico-design.md`.
+- Pré-registro: `projeto-mapi-api/docs/estudos/balde-generico/PRE-REGISTRO-BALDE-GENERICO.md` (commit `2753630`, antes de qualquer conta).
+- Desenho: `projeto-mapi-api/docs/estudos/balde-generico/2026-11-30-balde-generico-design.md`.
 - Terreno: `data/generico/generico.json` (SHA-256 `e024a16c…`), cópia de `projeto-mapi-api/docs/terreno/generico/`
   (etapa `generico`, commit `91b0359` da api).
 

@@ -1,6 +1,6 @@
 # Modelo replicável gatilho × lugar × saída: teste de deixar um ponto de fora (onda 19, etapas 4 e 5)
 
-- Pré-registro: `projeto-mapi-api/docs/PRE-REGISTRO-MODELO-REPLICAVEL.md`, commit `e8952b7`, gravado antes de treinar e
+- Pré-registro: `projeto-mapi-api/docs/estudos/modelo-replicavel/PRE-REGISTRO-MODELO-REPLICAVEL.md`, commit `e8952b7`, gravado antes de treinar e
   antes do resultado da etapa 3.
 - Rodado em 2026-12-05: `python -m mapi_ai.replicavel.run`.
   - Saídas: `replicavel.json` e `dataset_replicavel.csv` (SHA-256 `da356c92…`); artefato em `models/replicavel/`.

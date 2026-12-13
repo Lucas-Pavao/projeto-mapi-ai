@@ -1,6 +1,6 @@
 # CQR do rain_v1: a garantia é na média (onda 16, Fase 9.3)
 
-- Data: 2026-11-28 · Pré-registro: `projeto-mapi-api/docs/PRE-REGISTRO-CQR-RAIN-V1.md` (commit 4db67a0 da api, antes de rodar)
+- Data: 2026-11-28 · Pré-registro: `projeto-mapi-api/docs/estudos/cqr-rain-v1/PRE-REGISTRO-CQR-RAIN-V1.md` (commit 4db67a0 da api, antes de rodar)
 - Código: `mapi_ai/rain/cqr.py` · Números: `reports/cqr/cqr.json` · Comando: `python -m mapi_ai.rain.cqr`
 - Calibração: validação do rain_v1 (282 mil linhas); teste: 329 mil linhas, 458 dias. IC 95% por bootstrap de bloco de dia.
 

@@ -72,7 +72,7 @@ Fonte: bloco `diagnostico` de `validacao.json`.
 
 A entrada de água nunca passa da capacidade da galeria. O balde não acumula, e a regra não tem como disparar com os parâmetros atuais. A falha é de estrutura, não de calibração fina. Ela tem duas causas:
 
-1. a capacidade é a intensidade de projeto na duração de 10 min, um teto teórico que ignora obstrução e subdimensionamento (o PDDR reconhece os dois; `projeto-mapi-api/docs/PARAMETROS-MODELO-FISICO.md`);
+1. a capacidade é a intensidade de projeto na duração de 10 min, um teto teórico que ignora obstrução e subdimensionamento (o PDDR reconhece os dois; `projeto-mapi-api/docs/sistema/PARAMETROS-MODELO-FISICO.md`);
 2. espalhar por igual o acumulado previsto apaga o pico de intensidade.
 
 A sensibilidade mostra que tudo depende de `f`, o parâmetro sem fonte. Nenhum parâmetro foi mudado depois deste resultado: escolher `f` agora seria ajustar ao teste.
@@ -111,7 +111,7 @@ Resumo; números e fontes nos arquivos citados.
    de cada um na resposta. Maré entra a cada passo de 10 min do prazo. O alerta do ADR 0026 parou de gravar nível. Em 5 anos
    de chuva medida, a maré muda a lâmina de Mascarenhas em 113 episódios (mediana +2,7 cm, máx. +10,6 cm; `reports/fatores/`).
 2. **Pontos destravados** (Fase 3): Mascarenhas na via citada, numa depressão real de 0,62 m; Jaboatão na Av. Barão de
-   Lucena, a 28 m do Duas Unas; Derby segue em revisão (`projeto-mapi-api/docs/ONDA16-FASE3-PONTOS.md`).
+   Lucena, a 28 m do Duas Unas; Derby segue em revisão (`projeto-mapi-api/docs/arquivo/ONDA16-FASE3-PONTOS.md`).
 3. **Balde que pode encher** (ADR 0032, Fase 4): capacidade em faixa com fonte e pico de 10 min previsto (rain_v1p).
    Reconstrução de 5 anos, só frequência: Mascarenhas 9,75 episódios de ALERTA e 60,1 de ALERTA ou ATENÇÃO por ponto-mês
    (27% do tempo); CIn 0,13; Ibura e Jaboatão 0 (`reports/reconstrucao/RELATORIO.md`). Antes, 0 em todos.
@@ -124,4 +124,4 @@ Resumo; números e fontes nos arquivos citados.
 7. **Satélite** (Fase 6): rain_v2 pré-registrado; resultado em `reports/v4/rain_v2/` quando o histórico terminar.
 
 Continua valendo: nenhum modelo do nível aprende com rótulo de alagamento; modo sombra ligado; a validação é a de 2027
-(`projeto-mapi-api/docs/PRE-REGISTRO-VALIDACAO-2027.md`).
+(`projeto-mapi-api/docs/estudos/validacao-2027/PRE-REGISTRO-VALIDACAO-2027.md`).

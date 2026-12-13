@@ -302,7 +302,7 @@ Os dados são "parecidos com quem"? (poucas colunas, bem escaladas, e posso guar
 
 ### 5.2 Onde o ML ainda entra no plano
 
-Pelos documentos de modelagem (`projeto-mapi-api/docs/MODELAGEM-IA.md` §0), o ML deixou de ser "o modelo que decide se
+Pelos documentos de modelagem (`projeto-mapi-api/docs/estudos/avaliacao-f1/MODELAGEM-IA.md` §0), o ML deixou de ser "o modelo que decide se
 alaga" e passou a ser planejado para:
 - **Emulador:** uma IA treinada para imitar rapidamente um modelo físico mais pesado (rede de Petri) — aí os "rótulos"
   são gerados por simulação e existem aos milhares. Algoritmos citados: gradient boosting e MLP. **Trabalho futuro**,
@@ -386,7 +386,7 @@ Tudo com semente fixa e hashes conferidos: qualquer pessoa reroda e obtém **exa
 
 ## 7. O que a avaliação descobriu (resultados honestos)
 
-Fonte: `../avaliacao-f1/resultado_etapa2.json` e `projeto-mapi-api/docs/INTERPRETACAO-F1.md`.
+Fonte: `../avaliacao-f1/resultado_etapa2.json` e `projeto-mapi-api/docs/estudos/avaliacao-f1/INTERPRETACAO-F1.md`.
 
 | Modelo | AUC | IC 95% |
 |---|---|---|
@@ -460,7 +460,7 @@ Não são correções feitas, apenas coisas que vale entender se alguém pergunt
 6. `mapi_ai/app.py` — a API de previsão
 7. `avaliacao/balde.py` — o modelo físico (curto, ~70 linhas)
 8. `avaliacao/gerar_escores.py` e `avaliar_h1_h2.py` — a avaliação científica
-9. `projeto-mapi-api/docs/MEMO-ESCASSEZ-DE-ROTULO.md`, `MODELAGEM-IA.md`, `INTERPRETACAO-F1.md` — o raciocínio por trás
+9. `projeto-mapi-api/docs/estudos/avaliacao-f1/MEMO-ESCASSEZ-DE-ROTULO.md`, `MODELAGEM-IA.md`, `INTERPRETACAO-F1.md` — o raciocínio por trás
 
 ## 11. Onda 19 — modelo replicável e relatórios para download (05/12/2026)
 

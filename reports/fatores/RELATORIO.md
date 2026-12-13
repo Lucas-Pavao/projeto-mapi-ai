@@ -15,7 +15,7 @@ parâmetro foi ajustado. As datas no JSON são saídas do balde, não acertos.
 | Soleira de Mascarenhas | 0,638 m no MDT (CG 88084) + Δ 0,821 m = 1,459 m NR; D = 0,6 m | `AlertaProperties.Refluxo`; ADR 0009 emendas 1 e 3 |
 | Cenário de viés | MDT − RN = −0,369 m: soleira 1,828 m NR | `projeto-mapi-api/docs/extratos/referencia-vertical.md:101` |
 | Limpeza de Mascarenhas | regime permanente, λ = 0,03331/dia, D_E = 44,2 dias, π_E = 0,596 | `LimpezaProperties` (emenda 1 da 156) |
-| Galeria entupida | f_E = 0 (padrão, sem fonte) e f_E = 0,5 (ponta da faixa) | `docs/PARAMETROS-ENTUPIMENTO.md` |
+| Galeria entupida | f_E = 0 (padrão, sem fonte) e f_E = 0,5 (ponta da faixa) | `docs/estudos/entupimento-156/PARAMETROS-ENTUPIMENTO.md` |
 
 ## Resultado
 
@@ -52,7 +52,7 @@ Maré em Mascarenhas, cenário central: a saída fica reduzida em 42,3% do tempo
 ## Atualização da Fase 3 (terreno novo de 22/11)
 
 Na Fase 3 a posição de Mascarenhas foi projetada no eixo da avenida (estava 24,4 m fora dela, no centro dos lotes do
-Nominatim) e o exutório passou a seguir a via citada (regra R2; `projeto-mapi-api/docs/ONDA16-FASE3-PONTOS.md`). O ponto agora
+Nominatim) e o exutório passou a seguir a via citada (regra R2; `projeto-mapi-api/docs/arquivo/ONDA16-FASE3-PONTOS.md`). O ponto agora
 fica dentro de uma depressão real do MDT (0,20 m no ponto; 0,62 m no fundo, 9.243 m²) e a área de contribuição vai de 713 para
 40.159 m². Rodado de novo com o mesmo script (`fatores_5anos.json` regenerado):
 
