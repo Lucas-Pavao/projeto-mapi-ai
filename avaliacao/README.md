@@ -1,6 +1,6 @@
 # avaliacao/ — avaliação F1 do MAPi (pré-registro)
 
-Código que gera os escores cegos (etapa 1) e avalia H1 e H2 (etapa 2) do `docs/PRE-REGISTRO-AVALIACAO.md` (repo da API).
+Código que gera os escores cegos (etapa 1) e avalia H1 e H2 (etapa 2) do `docs/estudos/avaliacao-f1/PRE-REGISTRO-AVALIACAO.md` (repo da API).
 Esta pasta **reproduz** o que já foi feito. Ela não roda análise nova sobre rótulos e não altera o pré-registro.
 
 ## Reproduzir (um comando por modo)
@@ -36,9 +36,9 @@ pandas 2.2.3, psycopg2-binary 2.9.10, pytest 8.3.4; o script cria `.venv-repro/`
 
 1. **Banco `tide_db`** com a chuva `OPEN_METEO_ARCHIVE`. Restaurar o dump pós-carga (SHA-256 `24aa31ce…`): banco vazio com
    TimescaleDB 2.30.2, `timescaledb_pre_restore()`, `pg_restore --no-owner`, `timescaledb_post_restore()`
-   (`docs/snapshots/2026-10-10-troca-de-imagem.md`). Compose sempre com `-p projeto-mapi-api`.
+   (`docs/arquivo/snapshots/2026-10-10-troca-de-imagem.md`). Compose sempre com `-p projeto-mapi-api`.
 2. **O backfill 2021-02→09 não está nesse dump.** Foi feito depois, em dois runs (`902c2b09…`, 2021-03-31→07-01; `8cba199e…`,
-   2021-07-01→10-01). Para refazer, pelo endpoint de runs (`docs/INGESTAO.md`), um de cada vez, esperando `status` sair de
+   2021-07-01→10-01). Para refazer, pelo endpoint de runs (`docs/sistema/INGESTAO.md`), um de cada vez, esperando `status` sair de
    `RUNNING`: `POST /api/admin/ingestion/runs` com `{"source":"OPEN_METEO_ARCHIVE","mode":"REFETCH","from":...,"to":...}`.
    Sem ele, `reproduzir.sh fontes` avisa que faltam horas e o hash `ef6772b7…` diverge.
 3. **Reanálise revisável:** o refetch do Open-Meteo pode devolver valores diferentes dos de 2026-10-11. Diferença aí é

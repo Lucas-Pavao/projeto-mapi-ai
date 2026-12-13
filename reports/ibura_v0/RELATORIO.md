@@ -1,6 +1,6 @@
 # Ibura v0 — chuva × maré prevista e escada de antecedência (onda 18)
 
-- Pré-registro: `projeto-mapi-api/docs/PRE-REGISTRO-IBURA-V0.md`, commit `40e62cf` (escrito e gravado antes de rodar).
+- Pré-registro: `projeto-mapi-api/docs/estudos/ibura-v0/PRE-REGISTRO-IBURA-V0.md`, commit `40e62cf` (escrito e gravado antes de rodar).
 - Rodado em 2026-12-05: `python -m mapi_ai.ibura_v0` (`ibura_v0.json`, `curva_chuva_mare.png`, `confiabilidade.png`) e
   `python -m mapi_ai.ibura_escada` (`escada.json`).
 - **Natureza:** ajuste e diagnóstico dentro da amostra de calibração (os 18 dias da Defesa Civil já tinham sido olhados).

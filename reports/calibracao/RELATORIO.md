@@ -1,6 +1,6 @@
 # Calibração inversa da capacidade (onda 16, Fase 4.3)
 
-Pré-registro: `projeto-mapi-api/docs/PRE-REGISTRO-CALIBRACAO-INVERSA.md` (escrito antes). Rodado por `python -m mapi_ai.calibracao`
+Pré-registro: `projeto-mapi-api/docs/estudos/capacidade-galeria/PRE-REGISTRO-CALIBRACAO-INVERSA.md` (escrito antes). Rodado por `python -m mapi_ai.calibracao`
 em 2026-11-23 (`reports/calibracao/calibracao.json`). Aval do orientador: **pendente** (o prompt pede; o Lucas deu o aval geral).
 
 ## Resultado

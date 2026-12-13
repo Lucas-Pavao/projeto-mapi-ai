@@ -1,7 +1,7 @@
 # rain_v2 — satélite sobre o mar (onda 16, Fase 6.2): resultado
 
 - Rodado uma vez, em 29/11/2026 (21h23 UTC), com `python -m mapi_ai.rain.v2_satelite tudo`, pelas regras fixadas antes em
-  `projeto-mapi-api/docs/PRE-REGISTRO-RAIN-V2-SATELITE.md`. O teste foi lido uma vez, no fim.
+  `projeto-mapi-api/docs/estudos/satelite-rain-v2/PRE-REGISTRO-RAIN-V2-SATELITE.md`. O teste foi lido uma vez, no fim.
 - Satélite: `data/satelite/rrqpe_caixas.csv.gz` (SHA-256 `1e7840a5f3fe…`), 269.452 varreduras de 31/08/2021 23h a
   31/10/2026 23h50 UTC. Houve 0 falha de leitura na retomada de 29/11. Há 2 varreduras repetidas em 18/02/2025: reprocessamentos
   da NOAA, com hora de criação diferente e valor igual.

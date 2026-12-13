@@ -11,6 +11,26 @@ O **MAPI AI** é o componente de inteligência do ecossistema MAPI, responsável
 >
 > As seções abaixo que descrevem XGBoost e LSTM como "modelo do serviço" contam a história do projeto e ficam para a dissertação.
 
+## Modelos: o que existe e o que está no ar
+
+Conferido em 2026-12-13 no `mapi_ai/app.py` e no `PROGRESSO.md` da api. A lista de todos os estudos, com o relatório de
+cada um, está em [`reports/README.md`](reports/README.md). Como as peças se juntam: [`COMO-FUNCIONA.md`](https://github.com/Lucas-Pavao/projeto-mapi-api/blob/main/docs/COMO-FUNCIONA.md).
+
+| Modelo | O que faz | Situação | Relatório |
+|---|---|---|---|
+| `rain_v1` | chuva medida no ponto em 1, 3 e 6 h (q50, q80, q95) | **no ar**: `POST /v1/forecast/rain` | [`reports/v4/rain/RELATORIO.md`](reports/v4/rain/RELATORIO.md) |
+| Balde M1a a 10 min | lâmina na rua a partir da chuva medida e prevista | **no ar**: `POST /v1/bucket/point10` e dentro do alerta | [`sistema/PARAMETROS-MODELO-FISICO.md`](https://github.com/Lucas-Pavao/projeto-mapi-api/blob/main/docs/sistema/PARAMETROS-MODELO-FISICO.md) |
+| Alerta único (`mapi_ai/flood`) | `rain_v1` → balde → ALERTA, ATENÇÃO, SEM ALERTA ou SEM DADO | **no ar em modo sombra** (só o ADMIN vê): `POST /v1/flood/forecast` | [`reports/RELATORIO-REGRESSAO.md`](reports/RELATORIO-REGRESSAO.md), [`reports/fase13/RELATORIO.md`](reports/fase13/RELATORIO.md) |
+| Balde M1a horário | simulação ilustrativa, não é previsão | no ar: `POST /v1/simulate/bucket` | ADR 0014 da api |
+| `rain_v3` | `rain_v1` com a estação mais próxima | em sombra, ao lado do `rain_v1` | [`reports/rain_v3/RELATORIO.md`](reports/rain_v3/RELATORIO.md) |
+| `rain_v2` (onda 20) | chuva de 0 a 4 h em Ibura | em construção (fase 6) | [`reports/rain_v2/RELATORIO-FASE6.md`](reports/rain_v2/RELATORIO-FASE6.md) |
+| `rain_v1b` | `rain_v1` com o dado como chega | só estudo | [`reports/rain_v1b/SIMULACAO.md`](reports/rain_v1b/SIMULACAO.md) |
+| `logreg_v3`, `xgb_v2`, XGBoost legado, LSTM | classificadores de alagamento | **fora do serviço desde 21/11**: rótulo sintético | [`reports/v3/RELATORIO.md`](reports/v3/RELATORIO.md), [`reports/v4/RELATORIO.md`](reports/v4/RELATORIO.md), seção IN1165 abaixo |
+| Modelo replicável | gatilho × lugar × saída | rejeitado (2 de 4 pontos) | [`reports/replicavel/RELATORIO.md`](reports/replicavel/RELATORIO.md) |
+
+O guia didático antigo (`GUIA-DO-PROJETO-IA.md`) foi para [`docs/arquivo/`](docs/arquivo/): ele explica o XGBoost e a
+LSTM como modelos do serviço, o que deixou de valer em 21/11.
+
 ## 🌐 Ecossistema MAPI
 
 Este projeto atua como um **microserviço especializado de inferência síncrona**:

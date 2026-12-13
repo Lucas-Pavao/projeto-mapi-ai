@@ -1,6 +1,6 @@
 # Índice caixa branca com rótulo real (onda 16, Fase 5; ADR 0031)
 
-Pré-registro: `projeto-mapi-api/docs/PRE-REGISTRO-INDICE-CAIXA-BRANCA.md` (escrito antes). Rodado por `python -m mapi_ai.indice`
+Pré-registro: `projeto-mapi-api/docs/estudos/indice-caixa-branca/PRE-REGISTRO-INDICE-CAIXA-BRANCA.md` (escrito antes). Rodado por `python -m mapi_ai.indice`
 em 2026-11-23 (`reports/indice/indice.json`, `curvas_ebm.png`, `confiabilidade.png`). **Só comparação: nada vai para a tela.**
 Aval do orientador: pendente.
 
