@@ -145,3 +145,38 @@ def test_bootstrap_ganho_igual_e_zero():
     assert g == 0.0 and lo == 0.0 and hi == 0.0
     g, lo, hi = M.bootstrap_ganho(perda, perda / 2, blocos, n=200)
     assert g == pytest.approx(0.5) and lo == pytest.approx(0.5)
+
+
+def test_blocos_contiguos_com_folga():
+    from mapi_ai.rain_v2 import treino as TR
+    t = pd.Series(pd.date_range("2024-04-01", periods=4 * 144, freq="10min", tz="UTC"))
+    b = TR.blocos(t)
+    assert set(b) == {-1, 0, 1, 2, 3}
+    assert (np.diff(b[b >= 0]) >= 0).all()           # contíguos e em ordem
+    assert (b == -1).sum() == 3 * 24                 # 3 cortes x 4 h de folga
+
+
+def test_treinar_e_prever_sintetico():
+    from mapi_ai.rain_v2 import treino as TR
+    rng = np.random.default_rng(1)
+    n = 3000
+    t = pd.Series(pd.date_range("2024-04-01", periods=n, freq="10min", tz="UTC"))
+    x = rng.gamma(0.3, 3, n)
+    d = pd.DataFrame({"t": t, "bloco": "treino"})
+    X = {}
+    for k in C.JANELAS:
+        y = np.clip(x * 0.8 + rng.normal(0, 0.5, n), 0, None)
+        d[f"y_soma_{k}"] = y
+        d[f"y_max10_{k}"] = y / 3
+        for nome, (col, lim) in C.LIMIARES.items():
+            d[f"y_{nome}_{k}"] = (d[f"y_{col}_{k}"] >= lim).astype(float)
+        X[k] = pd.DataFrame({"p_60": x, "ruido": rng.normal(size=n)})
+    TR.LGB.update(n_estimators=30)
+    art = TR.treinar(d, X)
+    p = TR.prever(art, X)
+    for k in C.JANELAS:
+        assert (p[f"q10_{k}"] <= p[f"q50_{k}"]).all() and (p[f"q50_{k}"] <= p[f"q90_{k}"]).all()
+        assert p[f"p_intermediario_10mmh_{k}"].between(0, 1).all()
+    assert not np.isnan(art["oof"][(0, "q50")][art["blocos"] >= 0]).any()
+    with pytest.raises(ValueError):
+        TR.treinar(d.assign(bloco="calibracao"), X)
