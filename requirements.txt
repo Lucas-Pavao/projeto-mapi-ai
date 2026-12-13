@@ -5,6 +5,7 @@ numpy==2.4.6
 scipy==1.17.1
 scikit-learn==1.9.0
 xgboost==3.2.0
+lightgbm==4.7.0   # rain_v2 (onda 20, pré-registro aprovado em 13/12/2026)
 joblib==1.5.3
 # Explicabilidade (IN1165, Etapas 5 e 6)
 shap==0.54.1
