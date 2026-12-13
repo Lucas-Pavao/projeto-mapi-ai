@@ -43,6 +43,11 @@ jobs:
           python -m pip install --upgrade pip
           pip install -r requirements.txt
 
+      # scripts/modelo_card.py lê `git rev-parse main` nos dois repositórios; num PR o checkout
+      # fica no merge ref, sem branch main local.
+      - name: Criar branch main local
+        run: git show-ref --verify --quiet refs/heads/main || git fetch --no-tags --depth=1 origin main:main
+
       - name: Rodar testes
         run: python -m pytest -q --junitxml=pytest-report.xml
 
