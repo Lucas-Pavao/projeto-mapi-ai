@@ -26,3 +26,4 @@ data/rain_r2/
 data/rain_r3/
 models/rain_r2/
 models/rain_r3/
+pytest-report.xml
