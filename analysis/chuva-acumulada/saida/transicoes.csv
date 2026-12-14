@@ -1,0 +1,17 @@
+de,para,contagem,probabilidade
+seco,seco,35329,0.9313
+seco,fraca,2483,0.0655
+seco,media,121,0.0032
+seco,forte,2,0.0001
+fraca,seco,2513,0.4842
+fraca,fraca,2445,0.4711
+fraca,media,228,0.0439
+fraca,forte,4,0.0008
+media,seco,97,0.1876
+media,fraca,254,0.4913
+media,media,158,0.3056
+media,forte,8,0.0155
+forte,seco,0,0.0000
+forte,fraca,5,0.3333
+forte,media,9,0.6000
+forte,forte,1,0.0667

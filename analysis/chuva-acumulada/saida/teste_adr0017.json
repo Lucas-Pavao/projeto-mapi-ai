@@ -1,0 +1,17 @@
+{
+ "eventos_ano_min0_2": {
+  "gap_3h": 332.3,
+  "gap_6h": 235.49,
+  "gap_12h": 159.33,
+  "mudanca_3h_para_12h": 0.521,
+  "passa_de_30pct": true
+ },
+ "eventos_ano_min1": {
+  "gap_3h": 187.39,
+  "gap_6h": 152.72,
+  "gap_12h": 116.04,
+  "mudanca_3h_para_12h": 0.381,
+  "passa_de_30pct": true
+ },
+ "regra": "ADR 0017: mudança da taxa de chegada entre 3 h e 12 h > 30% exige justificativa física do intervalo seco (tempo de esvaziamento da galeria e do canal)."
+}
