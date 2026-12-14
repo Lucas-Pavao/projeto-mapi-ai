@@ -51,10 +51,21 @@ def previsoes(d: pd.DataFrame) -> tuple[dict, dict]:
             notas[f"modelo_{m}"] = "sem rodada publicada no treino nem na calibração"
             continue
         prev[f"modelo_{m}"] = B.numerica(d, r)
+    if RAIN_V2_PREV.exists():
+        v = pd.read_csv(RAIN_V2_PREV)
+        v["t"] = pd.to_datetime(v.t, utc=True)
+        prev["rain_v2"] = v.set_index("t").reindex(d.t).reset_index(drop=True).set_index(d.index)
+        notas["rain_v2"] = "treino: previsões fora do bloco (4 blocos), já calibradas; calibração: modelo final"
     return prev, notas
 
 
-def _limiar_aviso(base: str) -> float:
+RAIN_V2_PREV = C.ROOT / "models" / "rain_v2" / "previsoes.csv.gz"
+RAIN_V2_META = C.ROOT / "models" / "rain_v2" / "metadata.json"
+
+
+def _limiar_aviso(base: str, n: str = "forte_60min", k: int = 0) -> float:
+    if base == "rain_v2":
+        return float(json.loads(RAIN_V2_META.read_text())["limiar_de_aviso"][f"{n}_{k}"])
     if base == "rain_v3":
         return float(json.loads(C.RAIN_V3_REGRAS.read_text())["L_liga"])
     return 0.5
@@ -80,11 +91,19 @@ def metricas_janela(d: pd.DataFrame, p: pd.DataFrame, ref: pd.DataFrame, pers: p
             forte = d[f"y_forte_60min_{k}"].to_numpy(float) == 1
             out["cobertura_p10_p90_forte"] = M.cobertura(y[forte], Qs[forte, 0], Qs[forte, 2]) if forte.any() else None
             out["n_forte"] = int(forte.sum())
+            # pré-registro do rain_v2, seção 7 (adotada em 13/12): cobertura nas linhas com chuva e em >= 10 mm/h
+            chuva = (y > 0) | (d.obs_soma_60.to_numpy(float) > 0)
+            out["cobertura_p10_p90_com_chuva"] = M.cobertura(y[chuva], Qs[chuva, 0], Qs[chuva, 2])
+            i10 = d[f"y_intermediario_10mmh_{k}"].to_numpy(float) == 1
+            out["cobertura_p10_p90_10mmh"] = M.cobertura(y[i10], Qs[i10, 0], Qs[i10, 2]) if i10.any() else None
+            out["pinball_por_estacao_do_alvo"] = {
+                str(s): float(np.nanmean(perda[(d[f"estacao_{k}"] == s).to_numpy()]))
+                for s in d[f"estacao_{k}"].dropna().unique()}
         q50 = Q[:, 1]
         out["pinball_p50"] = M.bootstrap_media(M.pinball(y, q50, 0.5), dias, C.N_BOOT, C.SEED)
-    lim = _limiar_aviso(base)
     out["limiares"] = {}
     for n in C.LIMIARES:
+        lim = _limiar_aviso(base, n, k)
         e = d[f"y_{n}_{k}"].to_numpy(float)
         pr = p[f"p_{n}_{k}"].to_numpy(float)
         ok = ~np.isnan(e) & ~np.isnan(pr)
@@ -106,20 +125,21 @@ def _finito(v: float):
     return "evento perdido" if v == -np.inf else v
 
 
-def antecedencia_forte(d: pd.DataFrame, p: pd.DataFrame, base: str) -> dict | None:
+def antecedencia_forte(d: pd.DataFrame, p: pd.DataFrame, base: str, n: str = "forte_60min") -> dict | None:
     """
-    Janela 0-1 h. Evento = chuva forte (>= 25,15 mm em 60 min) agrupada a 6 h; T = fim do primeiro período forte
-    (t + 1 h da primeira emissão cuja janela 0 é forte). Aviso = p_forte_60min_0 >= limiar, emitido em [T - 60 min, T].
+    Janela 0-1 h. Evento = limiar n na janela 0 (forte_60min, ou intermediario_10mmh pelo pré-registro do rain_v2),
+    agrupado a 6 h; T = fim do primeiro período (t + 1 h da primeira emissão cuja janela 0 passa o limiar).
+    Aviso = p_<n>_0 >= limiar de aviso, emitido em [T - 60 min, T].
     """
-    e = d.y_forte_60min_0.to_numpy(float) == 1
-    pr = p.p_forte_60min_0.to_numpy(float)
+    e = d[f"y_{n}_0"].to_numpy(float) == 1
+    pr = p[f"p_{n}_0"].to_numpy(float)
     if np.isnan(pr).all():
         return None
     T = d.t[e] + pd.Timedelta(hours=1)
     ev = M.eventos(T, C.EVENTO_SEPARACAO)
     if ev.empty:
         return {"eventos": 0}
-    aviso = np.nan_to_num(pr, nan=0.0) >= _limiar_aviso(base)
+    aviso = np.nan_to_num(pr, nan=0.0) >= _limiar_aviso(base, n, 0)
     a = M.antecedencia(d.t, aviso, ev.inicio, pd.Timedelta(hours=1))
     return {"eventos": int(len(a)), "avisados": int(a.antecedencia_min.notna().sum()),
             "antecedencia_mediana_min": _finito(M.antecedencia_mediana(a.antecedencia_min)),
@@ -149,6 +169,7 @@ def run() -> dict:
         for n, p in pb.items():
             res[n] = {f"janela_{k}": metricas_janela(db, p, pb["climatologia"], pb["persistencia"], k, n) for k in C.JANELAS}
             res[n]["antecedencia_forte_0_1h"] = antecedencia_forte(db, p, n)
+            res[n]["antecedencia_10mmh_0_1h"] = antecedencia_forte(db, p, n, "intermediario_10mmh")
         out["resultado"][bl] = res
     C.REPORTS_DIR.mkdir(parents=True, exist_ok=True)
     (C.REPORTS_DIR / "bases.json").write_text(json.dumps(out, indent=1, ensure_ascii=False, default=float))

@@ -148,9 +148,10 @@ def main():
     if not C.IFS_SINGLE_RUN.exists():
         raise SystemExit(f"falta {C.IFS_SINGLE_RUN}: rode scripts/rain_v2_extrair_previsoes.sh no mapi-db")
     rot = C.DATA_DIR / f"rotulos_{C.PONTO}.csv.gz"
-    d = pd.read_csv(rot)
-    d["t"] = pd.to_datetime(d.t, utc=True)
-    d = d[d.bloco == "treino"].reset_index(drop=True)
+    todos = pd.read_csv(rot)
+    todos["t"] = pd.to_datetime(todos.t, utc=True)
+    d = todos[todos.bloco == "treino"].reset_index(drop=True)
+    conf = todos[todos.bloco == "calibracao"].reset_index(drop=True)   # out–dez/2025: só conferência (decisão de 13/12)
     ifs = B.carregar_rodadas(C.IFS_SINGLE_RUN, "ecmwf_ifs", "single_run")
     X = entradas(d, ifs)
     art = treinar(d, X)
@@ -160,6 +161,22 @@ def main():
     oof.insert(0, "t", d.t.dt.strftime("%Y-%m-%dT%H:%M:%SZ"))
     oof["bloco_oof"] = art["blocos"]
     oof.to_csv(MODELS_DIR / "oof_treino.csv.gz", index=False, compression={"method": "gzip", "mtime": 0})
+    # previsões para a avaliação: treino = fora do bloco (calibradas, quantis ordenados); conferência = modelo final
+    cols = {}
+    for k in C.JANELAS:
+        Q = np.column_stack([art["oof"][(k, f"q{int(a * 100)}")] for a in C.QUANTIS])
+        Q = np.where(np.isnan(Q).any(axis=1, keepdims=True), np.nan, M.ordenar_quantis(np.clip(np.nan_to_num(Q), 0, None)))
+        for i, a in enumerate(C.QUANTIS):
+            cols[f"q{int(a * 100)}_{k}"] = Q[:, i]
+        for n in C.LIMIARES:
+            cols[f"p_{n}_{k}"] = art["oof"][(k, f"pc_{n}")]
+    p_tr = pd.DataFrame(cols)
+    p_tr.insert(0, "t", d.t)
+    p_cf = prever(art, entradas(conf, ifs))
+    p_cf.insert(0, "t", conf.t)
+    prev = pd.concat([p_tr, p_cf], ignore_index=True)
+    prev["t"] = prev.t.dt.strftime("%Y-%m-%dT%H:%M:%SZ")
+    prev.to_csv(MODELS_DIR / "previsoes.csv.gz", index=False, compression={"method": "gzip", "mtime": 0})
     commit = subprocess.run(["git", "rev-parse", "HEAD"], capture_output=True, text=True, cwd=C.ROOT).stdout.strip()
     meta = {"versao": "rain_v2", "ponto": C.PONTO, "pre_registro": "projeto-mapi-api/docs/PRE-REGISTRO-RAIN-V2.md (api f94f81f)",
             "commit": commit, "semente": C.SEED, "lgb": LGB, "k_blocos": K_BLOCOS, "passo_treino": PASSO_TREINO,
