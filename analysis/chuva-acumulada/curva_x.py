@@ -5,6 +5,9 @@ Onda 21, fase 4 — insumos da emenda 2027 (R-ACUM). Nada aqui usa rótulo.
    de 3, 6 e 12 h. Com a frequência-alvo k x N_rel (dias por ano com relato em Ibura), o X sai desta curva.
 2. controles_negativos.csv: dias locais com 15 a 40 mm no ponto (as 24 horas válidas; regra dos controles negativos da
    validação, seção 3) e em quantos deles a R-ACUM liga.
+4. d1_partes.csv: a regra de decisão D1 ("R60 móvel ou R-ACUM", decisão do Lucas de 14/12/2026), com intervalo seco de
+   6 h: dias por ano em que liga só a R60, só a R-ACUM, as duas e a união; fração dos controles negativos em cada parte;
+   e, nos 5 dias de alagamento (CIRCULAR, dia D ou D-1), quais partes ligam. É descrição: não escolhe X.
 3. janela_x_dias_alagamento.csv: nos 5 dias de alagamento (CONFERÊNCIA CIRCULAR), o evento com mais chuva na janela de
    24 h do dia e a hora UTC (fim da hora) em que o acumulado dele passa X. Só mostra o atraso estrutural da regra; não escolhe X.
 
@@ -23,7 +26,9 @@ from regras import dia_local
 
 GAPS = (3, 6, 12)
 XS = tuple(range(20, 155, 5))
-XS_CONTROLE = (20, 30, 40, 50, 60, 80)
+XS_CONTROLE = (20, 30, 40, 50, 60, 80, 90)
+XS_D1 = (40, 60, 80, 90)
+GAP_D1 = 6
 XS_JANELA = (30, 40, 50, 60, 80)
 
 
@@ -80,6 +85,23 @@ def main():
     n = int(sum(d in r60 for d in ctrl.index))
     cont.append({"gap_h": "-", "x_mm": "R60_movel", "dias_controle": len(ctrl), "controle_por_ano": len(ctrl) / anos,
                  "liga_no_controle": n, "fracao": n / len(ctrl)})
+    # D1: partes da união R60 móvel ou R-ACUM (G = 6 h)
+    he6 = A.horas_do_evento(s, E.detectar(s, GAP_D1))
+    d1 = []
+    cset = set(ctrl.index)
+    for x in XS_D1:
+        ra = dias_liga(s, he6, x)
+        partes = {"so_r60": r60 - ra, "so_racum": ra - r60, "as_duas": r60 & ra, "uniao": r60 | ra}
+        linha = {"gap_h": GAP_D1, "x_mm": x}
+        for nome, ds in partes.items():
+            linha[f"{nome}_dias_ano"] = len(ds) / anos
+            linha[f"{nome}_frac_controle"] = len(ds & cset) / len(ctrl)
+        for nome, ds in (("r60", r60), ("racum", ra)):
+            linha[f"alag_{nome}"] = ";".join(str(d) for d in alag if d in ds or (d - pd.Timedelta(days=1)) in ds)
+        linha["conferencia_alag"] = "circular"
+        d1.append(linha)
+    K.gravar(pd.DataFrame(d1), "d1_partes.csv", float_format="%.4f")
+    print(pd.DataFrame(d1).round(3).to_string(index=False))
     K.gravar(pd.DataFrame(curva), "curva_x.csv", float_format="%.4f")
     K.gravar(pd.DataFrame(cont), "controles_negativos.csv", float_format="%.4f")
     K.gravar(pd.DataFrame(jan), "janela_x_dias_alagamento.csv")
