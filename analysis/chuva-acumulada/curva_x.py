@@ -75,6 +75,11 @@ def main():
                 c = hk[hk.acum >= x - 1e-9]
                 linha[f"cruza_{x}mm"] = s.t.iat[int(c.i.iat[0])] if len(c) else None
             jan.append(linha)
+    mov = K.ler_movel60()
+    r60 = set(dia_local(mov.t[mov.mm >= 25.15]))
+    n = int(sum(d in r60 for d in ctrl.index))
+    cont.append({"gap_h": "-", "x_mm": "R60_movel", "dias_controle": len(ctrl), "controle_por_ano": len(ctrl) / anos,
+                 "liga_no_controle": n, "fracao": n / len(ctrl)})
     K.gravar(pd.DataFrame(curva), "curva_x.csv", float_format="%.4f")
     K.gravar(pd.DataFrame(cont), "controles_negativos.csv", float_format="%.4f")
     K.gravar(pd.DataFrame(jan), "janela_x_dias_alagamento.csv")
