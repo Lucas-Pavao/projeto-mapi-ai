@@ -20,6 +20,7 @@ from mapi_ai.rain_v2 import config as C
 from mapi_ai.rain_v2 import metricas as M
 
 NIVEIS = (0.1, 0.5, 0.9)
+F_SECO = 0.2   # mm na hora anterior (emenda 1, item 4)
 # Modelos ao vivo da V42 (application.yml da api, mapi.open-meteo-models.live): ecmwf_ifs, ecmwf_ifs025,
 # dwd_icon_global_native e best_match. Lidos do arquivo extraído, não desta lista.
 
@@ -51,21 +52,23 @@ def previsoes(d: pd.DataFrame) -> tuple[dict, dict]:
             notas[f"modelo_{m}"] = "sem rodada publicada no treino nem na calibração"
             continue
         prev[f"modelo_{m}"] = B.numerica(d, r)
-    if RAIN_V2_PREV.exists():
-        v = pd.read_csv(RAIN_V2_PREV)
-        v["t"] = pd.to_datetime(v.t, utc=True)
-        prev["rain_v2"] = v.set_index("t").reindex(d.t).reset_index(drop=True).set_index(d.index)
-        notas["rain_v2"] = "treino: previsões fora do bloco (4 blocos), já calibradas; calibração: modelo final"
+    for nome, pasta in VERSOES_V2.items():
+        arq = C.ROOT / "models" / pasta / "previsoes.csv.gz"
+        if arq.exists():
+            v = pd.read_csv(arq)
+            v["t"] = pd.to_datetime(v.t, utc=True)
+            prev[nome] = v.set_index("t").reindex(d.t).reset_index(drop=True).set_index(d.index)
+            notas[nome] = "treino: previsões fora do bloco (4 blocos), já calibradas; calibração: modelo final"
     return prev, notas
 
 
-RAIN_V2_PREV = C.ROOT / "models" / "rain_v2" / "previsoes.csv.gz"
-RAIN_V2_META = C.ROOT / "models" / "rain_v2" / "metadata.json"
+VERSOES_V2 = {"rain_v2": "rain_v2", "rain_v2_1": "rain_v2_1"}   # 2.0 (pré-registro) e 2.1 (emenda 1)
 
 
 def _limiar_aviso(base: str, n: str = "forte_60min", k: int = 0) -> float:
-    if base == "rain_v2":
-        return float(json.loads(RAIN_V2_META.read_text())["limiar_de_aviso"][f"{n}_{k}"])
+    if base in VERSOES_V2:
+        meta = C.ROOT / "models" / VERSOES_V2[base] / "metadata.json"
+        return float(json.loads(meta.read_text())["limiar_de_aviso"][f"{n}_{k}"])
     if base == "rain_v3":
         return float(json.loads(C.RAIN_V3_REGRAS.read_text())["L_liga"])
     return 0.5
@@ -141,7 +144,13 @@ def antecedencia_forte(d: pd.DataFrame, p: pd.DataFrame, base: str, n: str = "fo
         return {"eventos": 0}
     aviso = np.nan_to_num(pr, nan=0.0) >= _limiar_aviso(base, n, 0)
     a = M.antecedencia(d.t, aviso, ev.inicio, pd.Timedelta(hours=1))
-    return {"eventos": int(len(a)), "avisados": int(a.antecedencia_min.notna().sum()),
+    # emenda 1, item 4: começo com o ponto seco (chuva da hora anterior ao período <= 0,2 mm) ou já chovendo
+    obs = d.set_index("t").obs_soma_60
+    a["seco"] = [bool(obs.get(T - pd.Timedelta(hours=1), np.nan) <= F_SECO) for T in a.inicio]
+    grupos = {g: {"eventos": int(len(x)), "avisados": int(x.antecedencia_min.notna().sum()),
+                  "antecedencia_mediana_min": _finito(M.antecedencia_mediana(x.antecedencia_min))}
+              for g, x in (("ponto_seco_antes", a[a.seco]), ("ja_chovendo", a[~a.seco]))}
+    return {"eventos": int(len(a)), "avisados": int(a.antecedencia_min.notna().sum()), "por_grupo": grupos,
             "antecedencia_mediana_min": _finito(M.antecedencia_mediana(a.antecedencia_min)),
             "por_evento": [{"fim_do_primeiro_periodo_forte": str(r.inicio),
                             "antecedencia_min": None if np.isnan(r.antecedencia_min) else float(r.antecedencia_min)}
