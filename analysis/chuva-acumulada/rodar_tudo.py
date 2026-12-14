@@ -10,6 +10,7 @@ import dias_alagamento
 import eventos
 import regras
 import sensibilidade
+import curva_x
 import serie_hora
 
 GAPS = (3, 6, 12)
@@ -23,3 +24,4 @@ if __name__ == "__main__":
     dias_alagamento.main()
     conferencia.main()
     sensibilidade.main(GAPS)
+    curva_x.main()

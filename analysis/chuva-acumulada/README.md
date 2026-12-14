@@ -24,6 +24,7 @@ Entradas (versionadas neste repositório):
 | `dias_alagamento.py` | 6. A chuva dos 5 dias de alagamento (circular) | `dias_alagamento.csv` |
 | `conferencia.py` | Números obtidos contra os de referência do Lucas | `conferencia_fase0.csv` |
 | `sensibilidade.py` | Fase 1: 3, 6 e 12 h lado a lado; teste do ADR 0017 | `sensibilidade_intervalo_seco.csv`, `teste_adr0017.json` |
+| `curva_x.py` | Fase 4 (insumo da emenda 2027): dias por ano × X da R-ACUM, controles negativos (dias de 15 a 40 mm) e hora em que os 5 dias de alagamento passam X (circular) | `curva_x.csv`, `controles_negativos.csv`, `janela_x_dias_alagamento.csv` |
 
 Convenções que reproduzem os números de referência (cada uma conferida contra a alternativa):
 
