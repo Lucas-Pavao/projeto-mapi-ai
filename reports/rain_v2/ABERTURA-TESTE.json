@@ -1,0 +1,33 @@
+{
+ "versao": "rain_v2.1",
+ "decisao": "Lucas, 14/12/2026: abrir o teste com a rain_v2.1 (emenda 1, seção 3)",
+ "pre_registro": "projeto-mapi-api/docs/PRE-REGISTRO-RAIN-V2.md (seção 4) e EMENDA-1-PRE-REGISTRO-RAIN-V2.md",
+ "bloco_teste": [
+  "2026-01-01 00:00:00+00:00",
+  "2026-12-01 00:00:00+00:00"
+ ],
+ "commit_do_codigo": "52b897da45f68e51ed4601f408300042f50155be",
+ "sha256": {
+  "modelo_joblib": "cc1773f1af069e43f336a8d2ed0c45f0186431e13ab8712c3de66e062d77aaea",
+  "metadata_json": "afef304623fded86a94514ea781ca0d070b5deb412aed3addba24e98df155e9e",
+  "codigo": {
+   "mapi_ai/rain_v2/__init__.py": "bca1a31922b487b3bceac34e8645a18134ae3007f3733d11aaea79f4dc7e100e",
+   "mapi_ai/rain_v2/avaliar_bases.py": "32a074da4c29d14570827a57b7444227fef80a10b6fb002948508f279fd9811b",
+   "mapi_ai/rain_v2/bases.py": "a3f1432ec206510c2bbdaf30de967c1f26b27b21ba485a56a38860cf5efacfda",
+   "mapi_ai/rain_v2/config.py": "96f07a4f6609f0791b126faf6b045bb75d9b2d0aad00730f553f974335b24f65",
+   "mapi_ai/rain_v2/metricas.py": "2dc81ef4483737bd57ac98b29f79bd6e3466e04177bbcb19106fc6fef4aa27df",
+   "mapi_ai/rain_v2/rotulos.py": "2a4728f6599dbf2c92694ab601489b17279a856c5d062ac4dc9e0b1a691375e5",
+   "mapi_ai/rain_v2/teste.py": "b3699aa3f6914482ba390109b4a2caf23a157850464837d4d3b70d9ae5a3a957",
+   "mapi_ai/rain_v2/treino.py": "368ef785433df985ae015537e203b2a5e9160d9b8df95a58c8062d35aa50c292",
+   "mapi_ai/rain/features.py": "1766e99437c71e4a7f8c65330e089b5328bf3747722ccc3c1019d015fff0c672"
+  },
+  "dados": {
+   "leituras": "a73d56aadb3b8ae94e6c6364c42d83f2dd1fc2dee65b3ccae8f41f23cb47b2a1",
+   "estacoes": "969f946fd4603561f46a01d657b54e6290445d9cae76fd3b34b0b979fa2e7e26",
+   "qc_flags": "52097b5321daeb08e66c0652feb6ee41c30525202beba72334c809bc7f0e57b4",
+   "ifs": "2b3d1d874869355b8bbbe4550daaa8e5290fef56875d901873982b94d1053a74",
+   "rotulos_treino_calibracao": "d09c7401c86a0aa860c1feb43c85f34b7a413e1c18a98b8216b008acc9f54370",
+   "rain_v3_oof": "80b02520452cbd33bc67c08f305196e0c251317652c194a698ce18d1607bf8d7"
+  }
+ }
+}
