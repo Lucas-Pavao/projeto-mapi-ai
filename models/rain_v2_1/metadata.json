@@ -1,0 +1,246 @@
+{
+ "versao": "rain_v2.1",
+ "emenda": "projeto-mapi-api/docs/EMENDA-1-PRE-REGISTRO-RAIN-V2.md (api 1c23746)",
+ "cqr_qhat": {
+  "0": {
+   "chovendo": 0.009295358511580006,
+   "seco": 0.0
+  },
+  "1": {
+   "chovendo": 0.006672128043914566,
+   "seco": 0.0
+  },
+  "2": {
+   "chovendo": 0.009638888024637067,
+   "seco": 0.0
+  },
+  "3": {
+   "chovendo": 0.008368142432994259,
+   "seco": 0.0
+  }
+ },
+ "desbalanceamento": {
+  "atencao_10min_0": {
+   "escolhida": "sem_peso",
+   "ganho_brier_com_peso": [
+    0.00031182430388909665,
+    -0.002012153917567533,
+    0.003265539733894257
+   ],
+   "peso": 419.55737704918033
+  },
+  "forte_60min_0": {
+   "escolhida": "sem_peso",
+   "ganho_brier_com_peso": [
+    0.005515602060531366,
+    -20.422072710259496,
+    0.023007975906841314
+   ],
+   "peso": 8550.333333333334
+  },
+  "intermediario_10mmh_0": {
+   "escolhida": "sem_peso",
+   "ganho_brier_com_peso": [
+    0.007044664400494671,
+    -0.00831793659580563,
+    0.02534208870529311
+   ],
+   "peso": 327.8974358974359
+  },
+  "atencao_10min_1": {
+   "escolhida": "com_peso",
+   "ganho_brier_com_peso": [
+    0.003326049441004564,
+    0.0019463723601096494,
+    0.005508272436384065
+   ],
+   "peso": 419.55737704918033
+  },
+  "forte_60min_1": {
+   "escolhida": "sem_peso",
+   "ganho_brier_com_peso": [
+    0.004455838945482848,
+    -56.89236776653113,
+    0.013314964827753597
+   ],
+   "peso": 8550.333333333334
+  },
+  "intermediario_10mmh_1": {
+   "escolhida": "sem_peso",
+   "ganho_brier_com_peso": [
+    0.0030891072530969677,
+    -0.006711376910949807,
+    0.01178860222990417
+   ],
+   "peso": 327.8974358974359
+  },
+  "atencao_10min_2": {
+   "escolhida": "sem_peso",
+   "ganho_brier_com_peso": [
+    3.634176809719225e-05,
+    -0.0003427897939193902,
+    0.0003425810124352418
+   ],
+   "peso": 419.55737704918033
+  },
+  "forte_60min_2": {
+   "escolhida": "com_peso",
+   "ganho_brier_com_peso": [
+    0.0003217836722937406,
+    2.1731982232070524e-06,
+    0.7662109349965444
+   ],
+   "peso": 8550.333333333334
+  },
+  "intermediario_10mmh_2": {
+   "escolhida": "sem_peso",
+   "ganho_brier_com_peso": [
+    0.0011523720219444034,
+    -0.000915644614639205,
+    0.003676873602040677
+   ],
+   "peso": 327.8974358974359
+  },
+  "atencao_10min_3": {
+   "escolhida": "sem_peso",
+   "ganho_brier_com_peso": [
+    7.64371738110059e-05,
+    -0.00029024502309708545,
+    0.0003873021467169529
+   ],
+   "peso": 419.55737704918033
+  },
+  "forte_60min_3": {
+   "escolhida": "com_peso",
+   "ganho_brier_com_peso": [
+    0.0003841627703898842,
+    0.00013543090658039715,
+    0.7695936987429582
+   ],
+   "peso": 8550.333333333334
+  },
+  "intermediario_10mmh_3": {
+   "escolhida": "com_peso",
+   "ganho_brier_com_peso": [
+    0.000977191857425952,
+    2.0676375009529018e-05,
+    0.00203020781425324
+   ],
+   "peso": 327.8974358974359
+  }
+ },
+ "ponto": "AV_RECIFE_IBURA",
+ "pre_registro": "projeto-mapi-api/docs/PRE-REGISTRO-RAIN-V2.md (api f94f81f)",
+ "commit": "e28d55afe92c2081b8e8edc9ae3cd31e1c5bcfce",
+ "semente": 42,
+ "lgb": {
+  "n_estimators": 400,
+  "learning_rate": 0.05,
+  "num_leaves": 31,
+  "min_child_samples": 50,
+  "subsample": 0.8,
+  "subsample_freq": 1,
+  "colsample_bytree": 0.8,
+  "random_state": 42,
+  "n_jobs": 8,
+  "verbose": -1
+ },
+ "k_blocos": 4,
+ "passo_treino": 3,
+ "entradas": [
+  "p_10",
+  "p_30",
+  "p_60",
+  "p_180",
+  "p_trend",
+  "N_max_30",
+  "N_max_60",
+  "N_frac_wet_60",
+  "N_min_since_onset",
+  "S_max_30",
+  "S_max_60",
+  "S_frac_wet_60",
+  "S_min_since_onset",
+  "L_max_30",
+  "L_max_60",
+  "L_frac_wet_60",
+  "L_min_since_onset",
+  "O_max_30",
+  "O_max_60",
+  "O_frac_wet_60",
+  "O_min_since_onset",
+  "r5_15_max_60",
+  "r5_15_mean_60",
+  "r5_15_frac_wet_60",
+  "r15_40_max_60",
+  "r15_40_mean_60",
+  "r15_40_frac_wet_60",
+  "net_valid_frac",
+  "n_near_valid",
+  "hour_sin",
+  "hour_cos",
+  "month_sin",
+  "month_cos",
+  "ifs_soma",
+  "ifs_idade_h",
+  "ifs_disponivel",
+  "ifs_hindcast"
+ ],
+ "janelas": [
+  0,
+  1,
+  2,
+  3
+ ],
+ "quantis": [
+  0.1,
+  0.5,
+  0.9
+ ],
+ "limiares": {
+  "atencao_10min": [
+   "max10",
+   5.4
+  ],
+  "forte_60min": [
+   "soma",
+   25.15
+  ],
+  "intermediario_10mmh": [
+   "soma",
+   10.0
+  ]
+ },
+ "limiar_de_aviso": {
+  "atencao_10min_0": 0.0081035032489198,
+  "forte_60min_0": 0.00010830936371560746,
+  "intermediario_10mmh_0": 0.012536620725824699,
+  "atencao_10min_1": 0.003460744726096783,
+  "forte_60min_1": 0.0001054038752712035,
+  "intermediario_10mmh_1": 0.04907811640308115,
+  "atencao_10min_2": 0.004107009125011731,
+  "forte_60min_2": 0.00012552702488005215,
+  "intermediario_10mmh_2": 0.003635356985612792,
+  "atencao_10min_3": 0.002499979242132897,
+  "forte_60min_3": 0.00012234812592354111,
+  "intermediario_10mmh_3": 0.0054805112173274525
+ },
+ "treino": [
+  "2024-03-14 00:00:00+00:00",
+  "2025-09-30 20:00:00+00:00"
+ ],
+ "linhas_treino": 81481,
+ "sha256": {
+  "rotulos": "d09c7401c86a0aa860c1feb43c85f34b7a413e1c18a98b8216b008acc9f54370",
+  "ifs": "2b3d1d874869355b8bbbe4550daaa8e5290fef56875d901873982b94d1053a74",
+  "leituras": "a73d56aadb3b8ae94e6c6364c42d83f2dd1fc2dee65b3ccae8f41f23cb47b2a1",
+  "qc_flags": "52097b5321daeb08e66c0652feb6ee41c30525202beba72334c809bc7f0e57b4"
+ },
+ "versoes": {
+  "python": "3.12.3",
+  "lightgbm": "4.7.0",
+  "scikit-learn": "1.9.0",
+  "pandas": "3.0.3",
+  "numpy": "2.4.6"
+ }
+}

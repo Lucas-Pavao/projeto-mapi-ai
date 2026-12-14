@@ -110,9 +110,12 @@ def observado_ate(leituras: pd.DataFrame, estacoes: pd.DataFrame, lat: float, lo
     return pd.DataFrame({"obs_soma_60": j.soma.to_numpy(), "obs_max10_60": j.max10.to_numpy()}, index=tempos)
 
 
-def linhas(ponto: str = C.PONTO, blocos=C.BLOCOS_ABERTOS) -> pd.DataFrame:
-    """Emissões a cada 10 min dos blocos pedidos, com rótulos e a observação até t. O teste é recusado (fase 8)."""
-    fechados = set(blocos) - set(C.BLOCOS_ABERTOS)
+def linhas(ponto: str = C.PONTO, blocos=C.BLOCOS_ABERTOS, abrir_teste: bool = False) -> pd.DataFrame:
+    """
+    Emissões a cada 10 min dos blocos pedidos, com rótulos e a observação até t. O teste é recusado, a não ser com
+    abrir_teste=True, que só `mapi_ai.rain_v2.teste` passa (abertura única decidida pelo Lucas em 14/12/2026).
+    """
+    fechados = set(blocos) - set(C.BLOCOS_ABERTOS) - ({"teste"} if abrir_teste else set())
     if fechados:
         raise PermissionError(f"bloco fechado até o ok do Lucas (fase 8): {sorted(fechados)}")
     pts = pd.read_csv(C.POINTS).set_index("slug")
