@@ -30,6 +30,15 @@ Convenções que reproduzem os números de referência (cada uma conferida contr
 
 - Hora rotulada pelo fim, UTC. Dia local (America/Recife) = dia local do fim da hora.
 - Por ano = contagem ÷ anos válidos (horas válidas ÷ 8 766).
-- Chuva das 4 h seguintes = soma das horas válidas de t+1 a t+4; a variante com as 4 horas válidas sai nas colunas
-  `*_estrito`.
+- Chuva das 4 h seguintes:
+  - a referência soma as horas válidas de t+1 a t+4;
+  - **o número a citar é a versão estrita**, com as 4 horas válidas: colunas `*_estrito`;
+  - é a versão da rota `/api/analise/eventos-chuva/tabela`.
+- Chuva dos 5 dias de alagamento:
+  - **a citar: 24 h** (horas com fim em (D−1 15:00, D 15:00] UTC);
+  - os números de referência do pedido saíram de **25 h** (as duas pontas incluídas), nas colunas `*_25h` de
+    `dias_alagamento.csv`: 151,6; 214,8; 128,6; 80,3 e 94,8 mm, todos iguais à referência;
+  - a diferença só pesa em 06/02/2025: 120,2 mm em 24 h contra 128,6 em 25 h.
+- R60 em janela móvel: 4,41 dias/ano, pega 2 de 5 (`regras_gap3.csv`). A rota da api dá 4,40 sobre o banco
+  (`projeto-mapi-api/docs/estudos/chuva-acumulada/CONCILIACAO-TABELA.md`, seção 2).
 - Os 5 dias de alagamento e o limiar de 80 mm são conferência circular: não escolhem limiar nem intervalo seco.
