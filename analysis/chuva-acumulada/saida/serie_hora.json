@@ -1,0 +1,62 @@
+{
+ "ponto": "AV_RECIFE_IBURA",
+ "lat": -8.10791,
+ "lon": -34.927138,
+ "estacoes_ate_5km": [
+  {
+   "station_id": "261160621A",
+   "nome": "Areias",
+   "km": 0.688
+  },
+  {
+   "station_id": "261160609A",
+   "nome": "Imbiribeira",
+   "km": 2.051
+  },
+  {
+   "station_id": "261160606G",
+   "nome": "Lagoa Encantada - COHAB",
+   "km": 2.763
+  },
+  {
+   "station_id": "261160615A",
+   "nome": "Ibura",
+   "km": 3.444
+  },
+  {
+   "station_id": "261160611G",
+   "nome": "UR12 - COHAB II",
+   "km": 3.515
+  },
+  {
+   "station_id": "261160619A",
+   "nome": "San Martin",
+   "km": 3.889
+  },
+  {
+   "station_id": "261160617A",
+   "nome": "Pina",
+   "km": 4.528
+  }
+ ],
+ "primeira_hora": "2021-09-01 01:00:00+00:00",
+ "ultima_hora": "2026-11-16 17:00:00+00:00",
+ "ultima_leitura": "2026-11-16 17:00:00+00:00",
+ "entradas": {
+  "leituras": "a73d56aadb3b8ae94e6c6364c42d83f2dd1fc2dee65b3ccae8f41f23cb47b2a1",
+  "qc_flags": "52097b5321daeb08e66c0652feb6ee41c30525202beba72334c809bc7f0e57b4"
+ },
+ "horas": 45665,
+ "horas_validas": 43738,
+ "fracao_valida": 0.9578,
+ "anos_validos": 4.99,
+ "estacao_pct": {
+  "261160621A": 72.1,
+  "261160609A": 17.0,
+  "261160606G": 8.1,
+  "261160611G": 1.8,
+  "261160615A": 0.6,
+  "261160617A": 0.2,
+  "261160619A": 0.2
+ }
+}
