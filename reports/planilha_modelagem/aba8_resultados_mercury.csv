@@ -1,0 +1,9 @@
+metrica,expressao,unidade,observacao,valor
+P(galeria cheia),P{#CAPACIDADE_LIVRE=0},adim.,,
+horas por ano com a galeria cheia,P{#CAPACIDADE_LIVRE=0} * 8760,h/ano,,
+COA (capacidade ociosa média),E{#CAPACIDADE_LIVRE}/5,adim.,,
+horas alagadas por ano,P{#RUA_ALAGADA>0} * 8760,h/ano,nome do lugar da rua a conferir no modelo,
+alagamentos por ano,vazão (throughput) das transições de transbordo * 8760,eventos/ano,somar as transições que levam a rua de 0 para > 0; conferir a sintaxe no Mercury,
+duração média do alagamento,(horas alagadas por ano) / (alagamentos por ano),h,,
+disponibilidade das bombas,P{#BOMBAS_OK>=2},adim.,Ibura: 3 bombas; Derby: 6 (ajustar o limiar),
+P(galeria livre de entupimento),P{#GALERIA_ENTUPIDA=0},adim.,,

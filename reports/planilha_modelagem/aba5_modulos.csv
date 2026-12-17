@@ -1,0 +1,63 @@
+modulo,ponto,parametro,valor,unidade,tipo,fonte
+entupimento_156,AV_RECIFE_IBURA,bairro_oficial,IBURA,,MEDIDA,"projeto-mapi-api docs/extratos/emlurb-156/entupimento/parametros.json (emenda 1, bairro oficial)"
+entupimento_156,AV_RECIFE_IBURA,limpezas_casadas,19,contagem,MEDIDA,"projeto-mapi-api docs/extratos/emlurb-156/entupimento/parametros.json (emenda 1, bairro oficial)"
+entupimento_156,AV_RECIFE_IBURA,λ_re,0.01038,1/dia,MEDIDA,"projeto-mapi-api docs/extratos/emlurb-156/entupimento/parametros.json (emenda 1, bairro oficial)"
+entupimento_156,AV_RECIFE_IBURA,tempo_medio_livre_1_sobre_λ_re,2312.1387283236995,h,MEDIDA,"projeto-mapi-api docs/extratos/emlurb-156/entupimento/parametros.json (emenda 1, bairro oficial); 24/λ_re"
+entupimento_156,AV_RECIFE_IBURA,D_E,75.9,dias,MEDIDA,"projeto-mapi-api docs/extratos/emlurb-156/entupimento/parametros.json (emenda 1, bairro oficial) (fonte do D_E: ponto)"
+entupimento_156,AV_RECIFE_IBURA,D_E_h,1821.6000000000001,h,MEDIDA,"projeto-mapi-api docs/extratos/emlurb-156/entupimento/parametros.json (emenda 1, bairro oficial); × 24"
+entupimento_156,AV_RECIFE_IBURA,π_E_permanente,0.4406,adim.,MEDIDA,"projeto-mapi-api docs/extratos/emlurb-156/entupimento/parametros.json (emenda 1, bairro oficial)"
+entupimento_156,AV_RECIFE_IBURA,ultima_limpeza_conhecida,2023-08-17,data,MEDIDA,"projeto-mapi-api docs/extratos/emlurb-156/entupimento/parametros.json (emenda 1, bairro oficial); conhecida no fim da cobertura: True"
+entupimento_156,CIN_UFPE,bairro_oficial,CIDADE UNIVERSITARIA,,MEDIDA,"projeto-mapi-api docs/extratos/emlurb-156/entupimento/parametros.json (emenda 1, bairro oficial)"
+entupimento_156,CIN_UFPE,limpezas_casadas,0,contagem,MEDIDA,"projeto-mapi-api docs/extratos/emlurb-156/entupimento/parametros.json (emenda 1, bairro oficial)"
+entupimento_156,CIN_UFPE,λ_re,[pendente: sem limpeza casada no ponto],1/dia,PENDENTE,"projeto-mapi-api docs/extratos/emlurb-156/entupimento/parametros.json (emenda 1, bairro oficial)"
+entupimento_156,CIN_UFPE,tempo_medio_livre_1_sobre_λ_re,[pendente],h,PENDENTE,"projeto-mapi-api docs/extratos/emlurb-156/entupimento/parametros.json (emenda 1, bairro oficial); 24/λ_re"
+entupimento_156,CIN_UFPE,D_E,185.5,dias,MEDIDA,"projeto-mapi-api docs/extratos/emlurb-156/entupimento/parametros.json (emenda 1, bairro oficial) (fonte do D_E: bairro)"
+entupimento_156,CIN_UFPE,D_E_h,4452.0,h,MEDIDA,"projeto-mapi-api docs/extratos/emlurb-156/entupimento/parametros.json (emenda 1, bairro oficial); × 24"
+entupimento_156,CIN_UFPE,π_E_permanente,[pendente: sem λ_re],adim.,PENDENTE,"projeto-mapi-api docs/extratos/emlurb-156/entupimento/parametros.json (emenda 1, bairro oficial)"
+entupimento_156,CIN_UFPE,ultima_limpeza_conhecida,[nenhuma],data,MEDIDA,"projeto-mapi-api docs/extratos/emlurb-156/entupimento/parametros.json (emenda 1, bairro oficial); conhecida no fim da cobertura: False"
+entupimento_156,AGAMENON_DERBY,bairro_oficial,DERBY,,MEDIDA,"projeto-mapi-api docs/extratos/emlurb-156/entupimento/parametros.json (emenda 1, bairro oficial)"
+entupimento_156,AGAMENON_DERBY,limpezas_casadas,40,contagem,MEDIDA,"projeto-mapi-api docs/extratos/emlurb-156/entupimento/parametros.json (emenda 1, bairro oficial)"
+entupimento_156,AGAMENON_DERBY,λ_re,0.01068,1/dia,MEDIDA,"projeto-mapi-api docs/extratos/emlurb-156/entupimento/parametros.json (emenda 1, bairro oficial)"
+entupimento_156,AGAMENON_DERBY,tempo_medio_livre_1_sobre_λ_re,2247.191011235955,h,MEDIDA,"projeto-mapi-api docs/extratos/emlurb-156/entupimento/parametros.json (emenda 1, bairro oficial); 24/λ_re"
+entupimento_156,AGAMENON_DERBY,D_E,59.0,dias,MEDIDA,"projeto-mapi-api docs/extratos/emlurb-156/entupimento/parametros.json (emenda 1, bairro oficial) (fonte do D_E: ponto)"
+entupimento_156,AGAMENON_DERBY,D_E_h,1416.0,h,MEDIDA,"projeto-mapi-api docs/extratos/emlurb-156/entupimento/parametros.json (emenda 1, bairro oficial); × 24"
+entupimento_156,AGAMENON_DERBY,π_E_permanente,0.3867,adim.,MEDIDA,"projeto-mapi-api docs/extratos/emlurb-156/entupimento/parametros.json (emenda 1, bairro oficial)"
+entupimento_156,AGAMENON_DERBY,ultima_limpeza_conhecida,2024-08-21,data,MEDIDA,"projeto-mapi-api docs/extratos/emlurb-156/entupimento/parametros.json (emenda 1, bairro oficial); conhecida no fim da cobertura: False"
+entupimento_156,JABOATAO_CENTRO,λ_re,não se aplica,,REGISTRO,ponto fora do Recife (a 156 é da EMLURB)
+entupimento_156,MASCARENHAS_IMBIRIBEIRA,bairro_oficial,IMBIRIBEIRA,,MEDIDA,"projeto-mapi-api docs/extratos/emlurb-156/entupimento/parametros.json (emenda 1, bairro oficial)"
+entupimento_156,MASCARENHAS_IMBIRIBEIRA,limpezas_casadas,130,contagem,MEDIDA,"projeto-mapi-api docs/extratos/emlurb-156/entupimento/parametros.json (emenda 1, bairro oficial)"
+entupimento_156,MASCARENHAS_IMBIRIBEIRA,λ_re,0.03331,1/dia,MEDIDA,"projeto-mapi-api docs/extratos/emlurb-156/entupimento/parametros.json (emenda 1, bairro oficial)"
+entupimento_156,MASCARENHAS_IMBIRIBEIRA,tempo_medio_livre_1_sobre_λ_re,720.504353047133,h,MEDIDA,"projeto-mapi-api docs/extratos/emlurb-156/entupimento/parametros.json (emenda 1, bairro oficial); 24/λ_re"
+entupimento_156,MASCARENHAS_IMBIRIBEIRA,D_E,44.2,dias,MEDIDA,"projeto-mapi-api docs/extratos/emlurb-156/entupimento/parametros.json (emenda 1, bairro oficial) (fonte do D_E: ponto)"
+entupimento_156,MASCARENHAS_IMBIRIBEIRA,D_E_h,1060.8000000000002,h,MEDIDA,"projeto-mapi-api docs/extratos/emlurb-156/entupimento/parametros.json (emenda 1, bairro oficial); × 24"
+entupimento_156,MASCARENHAS_IMBIRIBEIRA,π_E_permanente,0.5957,adim.,MEDIDA,"projeto-mapi-api docs/extratos/emlurb-156/entupimento/parametros.json (emenda 1, bairro oficial)"
+entupimento_156,MASCARENHAS_IMBIRIBEIRA,ultima_limpeza_conhecida,2023-08-31,data,MEDIDA,"projeto-mapi-api docs/extratos/emlurb-156/entupimento/parametros.json (emenda 1, bairro oficial); conhecida no fim da cobertura: False"
+entupimento_156,TODOS,c_E (fração da capacidade com a galeria entupida),0.6,adim.,HIPOTESE,"f_E = 0,6: área de 20 cm de sedimento num tubo de 0,6 m (PRE-REGISTRO-FISICA-CANAIS.md, emenda 2); editável"
+entupimento_156,TODOS,carga_completa_da_156_no_banco,não,,MEDIDA,drainage_cleaning_coverage: anos carregados [2026] (consulta só leitura)
+bombas_comportas,AV_RECIFE_IBURA,n_bombas,3,contagem,MEDIDA,"projeto-mapi-api docs/extratos/bombas-comportas.csv; Preuss et al. (2011, XIX SBRH, p. 5); Silva Junior e Silva (2014), em Silva Junior (2019, slide 25)"
+bombas_comportas,AV_RECIFE_IBURA,vazao_total_bombas,3.0,m³/s,MEDIDA,"projeto-mapi-api docs/extratos/bombas-comportas.csv; Preuss et al. (2011, XIX SBRH, p. 5); Silva Junior e Silva (2014), em Silva Junior (2019, slide 25)"
+bombas_comportas,AV_RECIFE_IBURA,vazao_por_bomba,1.0,m³/s,MEDIDA,projeto-mapi-api docs/extratos/bombas-comportas.csv; total ÷ n_bombas
+bombas_comportas,AV_RECIFE_IBURA,vazao_pessimista_N-1,2.0,m³/s,HIPOTESE,projeto-mapi-api docs/extratos/bombas-comportas.csv; uma bomba parada (escolha do bombas-comportas.md)
+bombas_comportas,AV_RECIFE_IBURA,comporta,"presumida pela cota, sem fonte",,HIPOTESE,projeto-mapi-api docs/extratos/bombas-comportas.csv
+bombas_comportas,AV_RECIFE_IBURA,MTTF_bomba,[pendente: pedido 12],h,PENDENTE,docs/pedidos/12-lai-emlurb-operacao-bombas-av-recife.md
+bombas_comportas,AV_RECIFE_IBURA,MTTR_bomba,[pendente: pedido 12],h,PENDENTE,docs/pedidos/12-lai-emlurb-operacao-bombas-av-recife.md
+bombas_comportas,AGAMENON_DERBY,n_bombas,6,contagem,MEDIDA,"projeto-mapi-api docs/extratos/bombas-comportas.csv; Silva Junior (2019, slide 25); Rezende (2013)"
+bombas_comportas,AGAMENON_DERBY,vazao_total_bombas,6.0,m³/s,MEDIDA,"projeto-mapi-api docs/extratos/bombas-comportas.csv; Silva Junior (2019, slide 25); Rezende (2013)"
+bombas_comportas,AGAMENON_DERBY,vazao_por_bomba,1.0,m³/s,MEDIDA,projeto-mapi-api docs/extratos/bombas-comportas.csv; total ÷ n_bombas
+bombas_comportas,AGAMENON_DERBY,vazao_pessimista_N-1,5.0,m³/s,HIPOTESE,projeto-mapi-api docs/extratos/bombas-comportas.csv; uma bomba parada (escolha do bombas-comportas.md)
+bombas_comportas,AGAMENON_DERBY,comporta,"sim: Preuss et al. (2011, XIX SBRH, p. 5)",,MEDIDA,projeto-mapi-api docs/extratos/bombas-comportas.csv
+bombas_comportas,AGAMENON_DERBY,MTTF_bomba,[pendente: pedido 12],h,PENDENTE,docs/pedidos/12-lai-emlurb-operacao-bombas-av-recife.md
+bombas_comportas,AGAMENON_DERBY,MTTR_bomba,[pendente: pedido 12],h,PENDENTE,docs/pedidos/12-lai-emlurb-operacao-bombas-av-recife.md
+canal,AV_RECIFE_IBURA,area_bacia_regra_D,1.187288,km²,MEDIDA,"docs/terreno/canais/canal_ponto.json (Fase 13, regra D)"
+canal,AV_RECIFE_IBURA,trecho_ao_lado,"Canal Cabeceira do Aeroporto / Av. Recife, trecho A, 346.0 m",,MEDIDA,docs/terreno/canais/canais_trechos.csv
+canal,AV_RECIFE_IBURA,volume_trecho_secao_cadastro (i),553.6,m³,MEDIDA,docs/terreno/canais/canais_trechos.csv: largura 1.0 m × profundidade 1.6 m (média do canal; o trecho não tem) × 346.0 m
+canal,AV_RECIFE_IBURA,volume_trecho_MDT_acima_da_agua_2016 (ii),48.786,m³,MEDIDA,"docs/terreno/canais/canais_trechos.csv: (margem p50 1.401 − leito p50 1.26) × 1.0 × 346.0; o LiDAR vê a água do voo, não o fundo"
+canal,AV_RECIFE_IBURA,volume_corredor_50m_ate_a_margem (iii),6735.1800600000015,m³,REGISTRO,docs/terreno/canais/canal_ponto.json: curva do corredor (todos os trechos) em z = margem − base = 0.447 m
+canal,AV_RECIFE_IBURA,vazao_projeto_canal,2.55,m³/s,MEDIDA,docs/terreno/canais/canal_ponto.json (VAZAO do cadastro)
+canal,AV_RECIFE_IBURA,soleira_saida_galeria_MDT,-0.72,m (MDT),MEDIDA,"PV 31398 (Z − VLHFUNDO), AlertaProperties.java:143"
+canal,AV_RECIFE_IBURA,soleira_saida_galeria_NR,0.10099999999999998,m (NR),MEDIDA,"soleira_MDT + 0,821 (ADR 0009)"
+canal,AV_RECIFE_IBURA,margem_canal_MDT,1.36,m (MDT),MEDIDA,docs/terreno/canais/canal_ponto.json
+canal,AV_RECIFE_IBURA,margem_canal_NR,2.181,m (NR),MEDIDA,"docs/terreno/canais/canal_ponto.json + 0,821"
+canal,AV_RECIFE_IBURA,cota_rua_MDT,1.31,m (MDT),MEDIDA,docs/terreno/canais/canal_ponto.json
+canal,AV_RECIFE_IBURA,base_canal_agua_2016_MDT,0.913,m (MDT),MEDIDA,docs/terreno/canais/canal_ponto.json
+canal,AV_RECIFE_IBURA,h_trava (margem − soleira),2.08,m,MEDIDA,"altura de água no canal acima da soleira até a margem (definição do METODO.md, seção 6)"
