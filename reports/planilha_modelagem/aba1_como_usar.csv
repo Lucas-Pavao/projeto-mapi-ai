@@ -1,0 +1,35 @@
+secao,item,valor
+geral,o que é,dados da nova planilha da modelagem da galeria em rede de Petri estocástica (Mercury)
+geral,método,projeto-mapi-api docs/estudos/planilha-modelagem/METODO.md (escrito antes de rodar)
+geral,data da extração,2026-12-16
+geral,hora,todas as horas em UTC; dia local (America/Recife) só nas colunas dia_local
+geral,citação,"DADOS DA REDE OBSERVACIONAL DO CEMADEN/MCTIC (abas 2, 3, 4, 6 e 7)"
+geral,banco,"mapi_db, só SELECT, transação READ ONLY"
+commits,projeto-mapi-api,2790175
+commits,projeto-mapi-ai,c5d9e93
+commits,projeto-mapi-front,f8ec382
+regra,Chuva por hora,"estação válida mais próxima a cada 10 min (ADR 0037), QC OK/INFO (ADR 0041), hora só com 6 passos; classes SECA 0, FRACA (0;5), MODERADA [5;25,15), FORTE >= 25,15 mm/h; 01/09/2021 a 30/11/2026"
+regra,Transições,q_ij = N_ij/T_i entre horas válidas seguidas; atraso = T_i/N_ij; N < 5 instável
+regra,Base por ponto,"ficha do lugar e faixa de Q_cap; λ = C·I·A/v_ficha, μ = Q·3600/v_ficha, ρ = λ/μ (fórmulas vivas no .xlsx)"
+regra,Módulos,"156 (emenda 1), bombas e comportas (literatura), maré (tábua DHN no banco, cosseno), canal do Ibura"
+regra,Varredura,"ρ por classe em 6 valores de Q_cap; P(cheia) = ρ^5(1−ρ)/(1−ρ^6), K = 5"
+regra,Validação,só conferência: CKAN a 2 km (2021–2024) e catálogo de Ibura contra a chuva da aba 2
+regra,Resultados Mercury,"molde, sem valores"
+edição,células amarelas,"Q_cap, t_arm, C, A, V_dep (aba Base por ponto) e c_E (aba Módulos)"
+sha256,aba2_chuva_por_hora.csv,cf9ddde5bb3e6762d486699e4ddf4965fbcc6f2f7ab72eabc1347cc56062a96c
+sha256,aba2_cobertura_por_ano.csv,b8518a5ded381df48b2c013dce0a2180888ffc212c9463ab3855a828f8029c71
+sha256,aba2_estacao_da_hora.csv,492cebc784f2821b1762dc17e1d27f8bf7c6520ed299e926c0cab1b612b460e9
+sha256,aba2_qc_por_mes.csv,399da8708219c57f3b0164e5d0722459c1a9b6451f89155bfcff87c689bc6791
+sha256,aba2_serie_horaria.csv.gz,9a473bb65cf7f86a91dd911f90445c0c293b649c370d2d2c74c9fb72a05a924d
+sha256,aba3_estacionaria.csv,d40789c984a7ac57a3e28f6fcab86e03560f92d6a619bca11e550d33af748dcb
+sha256,aba3_transicoes.csv,93cd52c14e29eb54b00d51598aba4d5d217c005bcd1cfb5b539acd6f3401299b
+sha256,aba4_base_por_ponto.csv,9d61f6d7e5a8f442fb5f6aebce4c442af9e470af0275887fe9cedeb923255db4
+sha256,aba5_mare_acima_soleira.csv,04d044bbde621806cc98879388bb2b1b2fd8d6f6cf4ca77f72e7d9ca7614a56d
+sha256,aba5_mare_fases.csv,e95a7512e25273fbf28c375fcadd764db98e7f8a4a1fdbedb34f5d10b31b7957
+sha256,aba5_modulos.csv,ff62ead15750663c7516bdfbd438c0c8f07869b05ededa4ffa55ef02a505e8cc
+sha256,aba6_varredura.csv,d9bb404de633c0cae34afb2522f8237572cb42d5d186ddf3a585436354ad89fa
+sha256,aba7_ckan_dias_por_ano.csv,7728d79d68ba78bef3470f0a3e8c211fb6e2fb9d4ed37ebd4e1188ea6e15d88f
+sha256,aba7_ckan_dias_repetidos.csv,f5d4a790bd864c0e42094e01ed3235d741665a67cbcb86ae0664528476a31e10
+sha256,aba7_todos_os_dias.csv.gz,31dfe092e3abf4a10b27f48c51a107baee6eda3852df2ff897cc636ea609cfe4
+sha256,aba7_validacao.csv,2d7dcddb587c1fc9e09ef3d9b7bba8f60723c84faaaa187ed34de46abe41197e
+sha256,aba8_resultados_mercury.csv,cbf20d2a502ea153df76c694cc2602d05e771444c06fc26a0b9a59250454922a
